@@ -222,6 +222,37 @@ final historyProvider = FutureProvider<HistoryResponse?>((ref) async {
   }
 });
 
+/// What the server answered to tag writes, until `/history` reports it.
+/// One map for the session, shared by every [LibraryTags] built below.
+final _tagsOverlayProvider = Provider<Map<String, List<String>>>((ref) => {});
+
+/// **The library's tags, from the server** (Kill-Tube): `/history` carries
+/// each item's tags, and writes go to `POST /tags`. Items the server keeps
+/// no tags for, and favourites, stay on the phone in [tagsIndexProvider].
+/// Rebuilt on every `/history`, so whatever reads it sees tags changed on
+/// the web page too.
+final libraryTagsProvider = Provider<LibraryTags>((ref) {
+  final api = ref.watch(apiClientProvider);
+  return LibraryTags(
+    local: ref.watch(tagsIndexProvider),
+    history: ref.watch(historyProvider).valueOrNull,
+    writer: api?.setTags,
+    overlay: ref.watch(_tagsOverlayProvider),
+  );
+});
+
+/// Moves tags given on the phone to the server, for items the server now
+/// keeps tags for. Watched by the shell; a no-op once they have moved.
+final tagsMigrationProvider = FutureProvider<int>((ref) async {
+  final tags = ref.watch(libraryTagsProvider);
+  try {
+    return await tags.migrateLocalTags();
+  } on MTApiException catch (e) {
+    unawaited(logErrorOnce(ref.read(loggerProvider), 'tags-migration', e));
+    return 0;
+  }
+});
+
 /// Backups: writes the current format and reads the legacy ones.
 final backupServiceProvider = Provider(
   (ref) => BackupService(

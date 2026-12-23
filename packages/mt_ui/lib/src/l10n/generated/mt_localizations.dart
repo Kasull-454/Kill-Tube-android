@@ -2462,11 +2462,23 @@ abstract class MTLocalizations {
   /// **'Tags'**
   String get tags;
 
+  /// No description provided for @tagsOnServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on the server, beside the video: the web page and other apps see the same tags.'**
+  String get tagsOnServer;
+
   /// No description provided for @tagsOpenFiltered.
   ///
   /// In en, this message translates to:
   /// **'Opens the library filtered'**
   String get tagsOpenFiltered;
+
+  /// No description provided for @tagsSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the tags on the server'**
+  String get tagsSaveFailed;
 
   /// No description provided for @testingConnection.
   ///

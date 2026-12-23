@@ -17,7 +17,9 @@ import '../home/reception.dart';
 import '../library/library_enricher.dart';
 import '../library/library_models.dart' show MediaTypeFilter;
 import '../library/library_providers.dart'
-    show completionGlowProvider, libraryViewProvider;
+    show completionGlowProvider, libraryItemsProvider, libraryViewProvider;
+import '../playlists/playlists_providers.dart' show tagCountsProvider;
+import '../shared/membership.dart' show membershipIndexProvider;
 import '../library/quality_backfill.dart';
 import '../player/playback_providers.dart';
 import '../settings/resume_refresh.dart';
@@ -242,6 +244,15 @@ class _ShellScreenState extends ConsumerState<ShellScreen>
     // Returning to the app asks the server again; the card is not truthful
     // without this.
     ref.watch(resumeRefreshProvider);
+    // Tags given on the phone move to a Kill-Tube server once it keeps
+    // them; the screens that count tags re-read once they have moved.
+    ref.listen(tagsMigrationProvider, (_, next) {
+      if ((next.valueOrNull ?? 0) > 0) {
+        ref.invalidate(tagCountsProvider);
+        ref.invalidate(libraryItemsProvider);
+        ref.invalidate(membershipIndexProvider);
+      }
+    });
 
     return Scaffold(
       body: widget.navigationShell,

@@ -1373,7 +1373,14 @@ class MTLocalizationsEn extends MTLocalizations {
   String get tags => 'Tags';
 
   @override
+  String get tagsOnServer =>
+      'Saved on the server, beside the video: the web page and other apps see the same tags.';
+
+  @override
   String get tagsOpenFiltered => 'Opens the library filtered';
+
+  @override
+  String get tagsSaveFailed => 'Could not save the tags on the server';
 
   @override
   String get testingConnection => 'Testing connection…';

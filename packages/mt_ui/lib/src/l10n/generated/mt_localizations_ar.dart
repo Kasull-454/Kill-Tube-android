@@ -1389,7 +1389,14 @@ class MTLocalizationsAr extends MTLocalizations {
   String get tags => 'الوسوم';
 
   @override
+  String get tagsOnServer =>
+      'تُحفظ على السيرفر بجانب الفيديو: صفحة الويب والتطبيقات الأخرى ترى الوسوم نفسها.';
+
+  @override
   String get tagsOpenFiltered => 'تفتح المكتبة مصفّاة';
+
+  @override
+  String get tagsSaveFailed => 'تعذّر حفظ الوسوم على السيرفر';
 
   @override
   String get testingConnection => 'جارٍ اختبار الاتصال…';

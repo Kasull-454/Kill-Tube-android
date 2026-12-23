@@ -42,6 +42,7 @@ export 'src/storage/offline_index.dart';
 export 'src/storage/playlists_store.dart';
 export 'src/storage/probe_failure_index.dart';
 export 'src/storage/secret_store.dart';
+export 'src/storage/library_tags.dart';
 export 'src/storage/tags_index.dart';
 export 'src/storage/title_index.dart';
 export 'src/storage/url_keyed_index.dart';

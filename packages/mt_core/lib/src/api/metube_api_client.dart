@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 
 import '../constants/mt_constants.dart';
 import '../models/channel_subscription.dart';
+import '../models/history_item.dart';
 import '../models/history_response.dart';
 import '../models/quality.dart';
 import '../models/server_version.dart';
@@ -573,6 +574,47 @@ class MeTubeApiClient implements MeTubeApi {
       throw const ServerErrorException('folder index too large');
     }
     return html;
+  }
+
+  /// Kill-Tube's server-side tags: changes the tags of done items, keyed by
+  /// the canonicalUrl from `/history`. [mode] is `set` (replace), `add` or
+  /// `remove`. Returns each item's tags as the server stored them.
+  ///
+  /// An upstream MeTube has no `/tags` and answers 404, which surfaces as
+  /// [NoApiException]: the caller keeps the tags on the phone instead.
+  Future<Map<String, List<String>>> setTags(
+    List<String> canonicalUrls,
+    List<String> tags, {
+    String mode = 'set',
+  }) async {
+    if (canonicalUrls.isEmpty) return const {};
+    final response = await _request(
+      () => _dio.post<String>(
+        '${config.baseUrl}/tags',
+        data: jsonEncode({'ids': canonicalUrls, 'tags': tags, 'mode': mode}),
+        options: Options(contentType: 'application/json'),
+      ),
+    );
+    final decoded = _decode(response);
+    _throwIfBodyError(decoded);
+    final out = <String, List<String>>{};
+    String? firstError;
+    if (decoded is Map && decoded['results'] is List) {
+      for (final r in decoded['results'] as List) {
+        if (r is! Map) continue;
+        final id = r['id']?.toString();
+        if (id == null) continue;
+        if (r['status'] == 'ok') {
+          out[id] = HistoryItem.parseTags(r['tags']) ?? const [];
+        } else {
+          firstError ??= r['msg']?.toString();
+        }
+      }
+    }
+    if (out.isEmpty && firstError != null) {
+      throw ServerErrorException(firstError);
+    }
+    return out;
   }
 
   /// §2.5: deletion uses the canonicalUrl that came from `/history`, and

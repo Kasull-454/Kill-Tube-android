@@ -78,7 +78,7 @@ final playlistsProvider = FutureProvider<List<SavedPlaylist>>((ref) async {
 /// 2026-09-19 while staging screenshots: with one real tag in place, the
 /// library offered `# __favorites__ 2` as a filter beside it.
 final tagCountsProvider = FutureProvider<Map<String, int>>((ref) async {
-  final counts = await ref.watch(tagsIndexProvider).allTagsWithCounts();
+  final counts = await ref.watch(libraryTagsProvider).allTagsWithCounts();
   return {
     for (final entry in counts.entries)
       if (entry.key != MTConstants.favoritesSystemTag) entry.key: entry.value,

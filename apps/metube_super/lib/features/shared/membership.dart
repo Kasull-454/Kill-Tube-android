@@ -43,7 +43,7 @@ final membershipIndexProvider = FutureProvider<Map<String, ItemMembership>>((
   ref,
 ) async {
   final playlists = await ref.watch(playlistsProvider.future);
-  final allTags = await ref.watch(tagsIndexProvider).readAll();
+  final allTags = await ref.watch(libraryTagsProvider).readAll();
 
   final names = <String, List<String>>{};
   for (final playlist in playlists) {

@@ -1,3 +1,4 @@
+import '../constants/mt_constants.dart';
 import 'url_keyed_index.dart';
 
 /// The tags index (Super): canonicalUrl to the user's list of tags. Prefs
@@ -60,6 +61,18 @@ final class TagsIndex extends UrlKeyedIndex<List<String>> {
       } else {
         entry.value[idx] = newName;
       }
+    }
+  });
+
+  /// Drops the user's own tags from [canonicalUrls], keeping favourites:
+  /// once their tags live on the server, the phone's copy is only a ghost
+  /// that would come back on the next migration.
+  Future<void> dropUserTags(Iterable<String> canonicalUrls) => mutate((map) {
+    for (final url in canonicalUrls) {
+      final kept = (map[url] ?? const <String>[])
+          .where((t) => t == MTConstants.favoritesSystemTag)
+          .toList();
+      kept.isEmpty ? map.remove(url) : map[url] = kept;
     }
   });
 

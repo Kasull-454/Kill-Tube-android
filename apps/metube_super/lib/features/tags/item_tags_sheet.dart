@@ -76,7 +76,11 @@ class _ItemTagsSheetState extends ConsumerState<_ItemTagsSheet> {
     super.dispose();
   }
 
-  TagsIndex get _tags => ref.read(tagsIndexProvider);
+  LibraryTags get _tags => ref.read(libraryTagsProvider);
+
+  /// Whether any of the selection keeps its tags on the server, for the
+  /// line under the chips.
+  bool get _onServer => widget.canonicalUrls.any(_tags.isOnServer);
 
   Future<void> _load() async {
     final all = await _tags.readAll();
@@ -111,11 +115,20 @@ class _ItemTagsSheetState extends ConsumerState<_ItemTagsSheet> {
         _selected = {..._selected}..remove(tag);
       }
     });
-    for (final url in widget.canonicalUrls) {
-      final has = (await _tags.tagsOf(url)).contains(tag);
-      // `toggleTag` flips the state, so it is only called when the state
-      // differs from what is wanted.
-      if (has != adding) await _tags.toggleTag(url, tag);
+    try {
+      // One request for every item the server keeps tags for; the phone
+      // for the rest.
+      await _tags.setTag(widget.canonicalUrls, tag, adding: adding);
+    } on MTApiException {
+      // Undo the optimistic chip: the server did not take it.
+      if (!mounted) return;
+      setState(() {
+        _selected = adding
+            ? ({..._selected}..remove(tag))
+            : {..._selected, tag};
+      });
+      showMTSnack(context, context.mtl.tagsSaveFailed, type: MTSnackType.error);
+      return;
     }
     // **A missing guard:** tagging 30 items and then closing
     // the sheet before the loop finished called `ref.invalidate` on a dead
@@ -206,6 +219,25 @@ class _ItemTagsSheetState extends ConsumerState<_ItemTagsSheet> {
                   ),
                 ),
               ),
+            if (_onServer) ...[
+              const SizedBox(height: MTSpace.sm),
+              Row(
+                children: [
+                  Icon(
+                    Icons.dns_rounded,
+                    size: 14,
+                    color: MTThemeX.of(context).palette.ink3,
+                  ),
+                  const SizedBox(width: MTSpace.xs),
+                  Expanded(
+                    child: Text(
+                      l10n.tagsOnServer,
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ),
+                ],
+              ),
+            ],
             const SizedBox(height: MTSpace.md),
             Row(
               children: [

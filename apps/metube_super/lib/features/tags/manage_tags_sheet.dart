@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mt_core/mt_core.dart';
 import 'package:mt_ui/mt_ui.dart';
 
 import '../../di.dart';
 import '../library/library_providers.dart';
 import '../playlists/playlists_providers.dart';
+import '../shared/membership.dart';
 
 /// "Manage tags": renaming and deleting a tag only. **Deleting a tag never
 /// deletes media.**
@@ -125,7 +127,11 @@ class _TagRow extends ConsumerWidget {
       hintText: l10n.newTagHint,
     );
     if (name == null || name.isEmpty || name == tag) return;
-    await ref.read(tagsIndexProvider).renameTag(tag, name);
+    if (!context.mounted) return;
+    await _guard(
+      context,
+      () => ref.read(libraryTagsProvider).renameTag(tag, name),
+    );
     _refresh(ref);
   }
 
@@ -148,12 +154,33 @@ class _TagRow extends ConsumerWidget {
       ),
     );
     if (confirmed != true) return;
-    await ref.read(tagsIndexProvider).deleteTag(tag);
+    if (!context.mounted) return;
+    await _guard(context, () => ref.read(libraryTagsProvider).deleteTag(tag));
     _refresh(ref);
+  }
+
+  /// A server write can fail (offline, server down): say so rather than
+  /// leave a rename that silently did nothing.
+  Future<void> _guard(
+    BuildContext context,
+    Future<void> Function() write,
+  ) async {
+    try {
+      await write();
+    } on MTApiException {
+      if (context.mounted) {
+        showMTSnack(
+          context,
+          context.mtl.tagsSaveFailed,
+          type: MTSnackType.error,
+        );
+      }
+    }
   }
 
   void _refresh(WidgetRef ref) {
     ref.invalidate(tagCountsProvider);
     ref.invalidate(libraryItemsProvider);
+    ref.invalidate(membershipIndexProvider);
   }
 }

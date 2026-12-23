@@ -29,7 +29,7 @@ final libraryItemsProvider = FutureProvider<List<LibraryItem>>((ref) async {
     if (lastGood == null && offline.isEmpty) rethrow;
     history = lastGood;
   }
-  final tags = await ref.watch(tagsIndexProvider).readAll();
+  final tags = await ref.watch(libraryTagsProvider).readAll();
   final artwork = await ref.watch(artworkIndexProvider).readAll();
   final Map<String, MediaShape> shapes = await ref
       .watch(mediaShapeIndexProvider)

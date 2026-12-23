@@ -33,6 +33,7 @@ class HistoryItem {
     this.format,
     this.sizeBytes,
     this.downloadType,
+    this.tags,
   });
 
   final String id;
@@ -65,6 +66,13 @@ class HistoryItem {
   /// A subtitles-only job: its file is a transcript, not media, so it
   /// belongs in no library.
   bool get isCaptions => downloadType == 'captions';
+
+  /// The item's tags as the server keeps them (Kill-Tube: the
+  /// `<ID>.tags.json` sidecar beside the file), or **null from a server
+  /// that has no tags at all** (upstream MeTube). An empty list is a
+  /// server with tags and an item without any: the two must stay apart,
+  /// since only the first means "keep the tags on the phone".
+  final List<String>? tags;
 
   bool get isDownloading => status == ItemStatus.inProgress;
   bool get isCompleted => status == ItemStatus.completed;
@@ -99,7 +107,21 @@ class HistoryItem {
       format: _str(json['format']),
       sizeBytes: json['size'] is num ? (json['size'] as num).toInt() : null,
       downloadType: _str(json['download_type']),
+      tags: parseTags(json['tags']),
     );
+  }
+
+  /// A `tags` value: null when the key is absent or not a list, otherwise
+  /// the trimmed, non-empty strings in their order, without repeats.
+  static List<String>? parseTags(dynamic raw) {
+    if (raw is! List) return null;
+    final seen = <String>{};
+    final tags = <String>[];
+    for (final t in raw) {
+      final tag = t?.toString().trim() ?? '';
+      if (tag.isNotEmpty && seen.add(tag.toLowerCase())) tags.add(tag);
+    }
+    return tags;
   }
 
   /// Any value becomes a non-empty string or null; errors can arrive from
