@@ -247,13 +247,14 @@ class _TagChip extends StatelessWidget {
     final (bg, fg) = switch ((included, excluded)) {
       (true, _) => (p.accent, p.onAccent),
       (_, true) => (p.err.withValues(alpha: 0.14), p.err),
-      _ => (Colors.transparent, p.ink2),
+      // Filled grey like the scope chips above (Hazel), not outlined.
+      _ => (p.card, p.ink2),
     };
     return Material(
       color: bg,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(MTRadius.chip),
-        side: BorderSide(color: excluded ? p.err : p.line2),
+        side: excluded ? BorderSide(color: p.err) : BorderSide.none,
       ),
       child: InkWell(
         onTap: onTap,

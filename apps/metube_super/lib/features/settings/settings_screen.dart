@@ -80,27 +80,21 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     required String subtitle,
     required bool value,
     required ValueChanged<bool> onChanged,
-  }) => SwitchListTile(
-    contentPadding: EdgeInsets.zero,
-    title: Text(title, style: Theme.of(context).textTheme.bodyMedium),
-    subtitle: Text(subtitle, style: Theme.of(context).textTheme.bodySmall),
-    value: value,
-    onChanged: onChanged,
+  }) => MTSettingsTile(
+    title: title,
+    subtitle: subtitle,
+    onTap: () => onChanged(!value),
+    trailing: Switch(value: value, onChanged: onChanged),
   );
 
-  ListTile _navTile(
-    IconData icon,
-    String title,
-    String subtitle,
-    String route,
-  ) => ListTile(
-    contentPadding: EdgeInsets.zero,
-    leading: Icon(icon),
-    title: Text(title),
-    subtitle: Text(subtitle, style: Theme.of(context).textTheme.bodySmall),
-    trailing: const Icon(Icons.chevron_right_rounded),
-    onTap: () => context.go(route),
-  );
+  Widget _navTile(IconData icon, String title, String subtitle, String route) =>
+      MTSettingsTile(
+        icon: icon,
+        title: title,
+        subtitle: subtitle,
+        trailing: const Icon(Icons.chevron_right_rounded),
+        onTap: () => context.go(route),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -196,16 +190,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ),
           const SizedBox(height: MTSpace.sm),
           // Endpoint management (Super only).
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.lan_outlined),
-            title: Text(l10n.networkSettings),
-            subtitle: Text(
-              l10n.networkSettingsSubtitle,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-            trailing: const Icon(Icons.chevron_right_rounded),
-            onTap: () => context.go('/settings/network'),
+          _navTile(
+            Icons.lan_outlined,
+            l10n.networkSettings,
+            l10n.networkSettingsSubtitle,
+            '/settings/network',
           ),
           // Channels the server follows. It lives beside the network
           // row because it is the server's work, not the phone's.
