@@ -136,10 +136,10 @@ void main() {
   });
 
   group('MTLocalizations', () {
-    test('Arabic and English are both supported', () {
+    test('Arabic, English and Italian are supported', () {
       expect(
         MTLocalizations.supportedLocales.map((l) => l.languageCode),
-        containsAll(['ar', 'en']),
+        containsAll(['ar', 'en', 'it']),
       );
     });
 

@@ -575,6 +575,8 @@
   "madeOffline": "Saved for offline",
   "makeOffline": "Make available offline",
   "manageTags": "Manage tags",
+  "materialYou": "Material You colours",
+  "materialYouHelp": "Takes the accent from your wallpaper, as Android 12 and later choose it. The background stays black or white.",
   "mediaAccessBlockedMessage": "Android will not ask again. Turn on photos and videos for this app in the system settings, then come back.",
   "mediaAccessGrant": "Allow",
   "mediaAccessMessage": "Your downloads are kept in the phone's Download folder, and Android needs your permission before the app can list them.",

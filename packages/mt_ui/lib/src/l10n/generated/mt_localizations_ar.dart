@@ -737,6 +737,13 @@ class MTLocalizationsAr extends MTLocalizations {
   String get manageTags => 'إدارة الوسوم';
 
   @override
+  String get materialYou => 'ألوان Material You';
+
+  @override
+  String get materialYouHelp =>
+      'يأخذ لون التمييز من خلفية الشاشة كما يختاره أندرويد 12 وما بعده. تبقى الخلفية سوداء أو بيضاء.';
+
+  @override
   String get mediaAccessBlockedMessage =>
       'لن يسأل أندرويد مرة أخرى. فعّل «الصور ومقاطع الفيديو» لهذا التطبيق من إعدادات النظام ثم ارجع.';
 

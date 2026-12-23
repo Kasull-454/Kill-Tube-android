@@ -7,6 +7,7 @@ import 'package:intl/intl.dart' as intl;
 
 import 'mt_localizations_ar.dart';
 import 'mt_localizations_en.dart';
+import 'mt_localizations_it.dart';
 
 // ignore_for_file: type=lint
 
@@ -96,6 +97,7 @@ abstract class MTLocalizations {
   static const List<Locale> supportedLocales = <Locale>[
     Locale('ar'),
     Locale('en'),
+    Locale('it'),
   ];
 
   /// No description provided for @about.
@@ -1351,6 +1353,18 @@ abstract class MTLocalizations {
   /// In en, this message translates to:
   /// **'Manage tags'**
   String get manageTags;
+
+  /// No description provided for @materialYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Material You colours'**
+  String get materialYou;
+
+  /// No description provided for @materialYouHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes the accent from your wallpaper, as Android 12 and later choose it. The background stays black or white.'**
+  String get materialYouHelp;
 
   /// No description provided for @mediaAccessBlockedMessage.
   ///
@@ -3025,7 +3039,7 @@ class _MTLocalizationsDelegate extends LocalizationsDelegate<MTLocalizations> {
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['ar', 'en'].contains(locale.languageCode);
+      <String>['ar', 'en', 'it'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_MTLocalizationsDelegate old) => false;
@@ -3038,6 +3052,8 @@ MTLocalizations lookupMTLocalizations(Locale locale) {
       return MTLocalizationsAr();
     case 'en':
       return MTLocalizationsEn();
+    case 'it':
+      return MTLocalizationsIt();
   }
 
   throw FlutterError(

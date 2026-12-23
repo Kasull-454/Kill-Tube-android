@@ -142,4 +142,36 @@ void main() {
       expect(arb['noWarranty'], isNotNull, reason: name);
     }
   });
+
+  /// Kill-Tube's Italian: every key, no empty text, the same placeholders.
+  group('Italian', () {
+    late Map<String, dynamic> it;
+    setUpAll(() => it = load('app_it.arb'));
+
+    test('has exactly the English keys', () {
+      expect(
+        messageKeys(en).difference(messageKeys(it)).toList()..sort(),
+        isEmpty,
+      );
+      expect(
+        messageKeys(it).difference(messageKeys(en)).toList()..sort(),
+        isEmpty,
+      );
+    });
+
+    test('no empty text, and the placeholders match English', () {
+      for (final key in messageKeys(en)) {
+        final value = it[key] as String;
+        // `serverQueueCount` is empty on purpose for zero, in every language.
+        if (key != 'serverQueueCount') {
+          expect(value.trim(), isNotEmpty, reason: 'IT vuoto: $key');
+        }
+        expect(
+          placeholdersOf(value),
+          placeholdersOf(en[key] as String),
+          reason: 'segnaposto diversi in "$key"',
+        );
+      }
+    });
+  });
 }

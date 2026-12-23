@@ -5,10 +5,13 @@ import 'generated/mt_localizations.dart';
 
 export 'generated/mt_localizations.dart';
 
-/// Registers the relative-time locales; Arabic is registered explicitly.
+/// Registers the relative-time locales; timeago ships only English
+/// registered, so every other app language is registered here.
 void initMTL10n() {
   timeago.setLocaleMessages('ar', timeago.ArMessages());
   timeago.setLocaleMessages('ar_short', timeago.ArShortMessages());
+  timeago.setLocaleMessages('it', timeago.ItMessages());
+  timeago.setLocaleMessages('it_short', timeago.ItShortMessages());
 }
 
 /// Shorthand access: `context.mtl.libraryTitle`.

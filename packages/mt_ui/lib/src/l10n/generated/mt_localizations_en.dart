@@ -731,6 +731,13 @@ class MTLocalizationsEn extends MTLocalizations {
   String get manageTags => 'Manage tags';
 
   @override
+  String get materialYou => 'Material You colours';
+
+  @override
+  String get materialYouHelp =>
+      'Takes the accent from your wallpaper, as Android 12 and later choose it. The background stays black or white.';
+
+  @override
   String get mediaAccessBlockedMessage =>
       'Android will not ask again. Turn on photos and videos for this app in the system settings, then come back.';
 
