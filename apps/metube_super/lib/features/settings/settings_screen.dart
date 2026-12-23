@@ -310,6 +310,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 .read(settingsProvider.notifier)
                 .setThemeMode(selection.first),
           ),
+          const SizedBox(height: MTSpace.sm),
+          _switchTile(
+            title: l10n.materialYou,
+            subtitle: l10n.materialYouHelp,
+            value: settings.materialYou,
+            onChanged: ref.read(settingsProvider.notifier).setMaterialYou,
+          ),
           const SizedBox(height: MTSpace.lg),
           Text(l10n.language, style: Theme.of(context).textTheme.titleSmall),
           const SizedBox(height: MTSpace.xs),

@@ -27,8 +27,24 @@ class MTThemeX extends ThemeExtension<MTThemeX> {
 /// The Wahaj theme. **A documented lesson**: the five surfaceContainer*
 /// roles must be set explicitly, or Material 3 imposes its own greys over
 /// the cream ground.
-ThemeData mtTheme(MTVariant variant, Brightness brightness) {
-  final p = MTPalette.of(variant, brightness);
+///
+/// [dynamicScheme] is the system's Material You scheme for this
+/// brightness, when the user turned it on and the phone has one: its
+/// primary family replaces the accent (see [MTPalette.withAccent]).
+ThemeData mtTheme(
+  MTVariant variant,
+  Brightness brightness, {
+  ColorScheme? dynamicScheme,
+}) {
+  final base = MTPalette.of(variant, brightness);
+  final p = dynamicScheme == null
+      ? base
+      : base.withAccent(
+          accent: dynamicScheme.primary,
+          onAccent: dynamicScheme.onPrimary,
+          accentSoft: dynamicScheme.primaryContainer,
+          accentInk: dynamicScheme.onPrimaryContainer,
+        );
   final isDark = brightness == Brightness.dark;
 
   // The warm surface ladder, derived from bg to card to cardAlt at the
@@ -144,7 +160,7 @@ ThemeData mtTheme(MTVariant variant, Brightness brightness) {
     chipTheme: ChipThemeData(
       // Filled grey pills; the selected one turns to the ink colour.
       backgroundColor: p.card,
-      selectedColor: p.ink,
+      selectedColor: p.accent,
       side: BorderSide.none,
       // **Label colour follows the state** (full review 2026-09-02): a
       // selected chip is painted with `p.ink` as its background and its
@@ -154,10 +170,11 @@ ThemeData mtTheme(MTVariant variant, Brightness brightness) {
       // exposed it.
       labelStyle: body(12.5, FontWeight.w500).copyWith(
         color: WidgetStateColor.resolveWith(
-          (states) => states.contains(WidgetState.selected) ? p.bg : p.ink2,
+          (states) =>
+              states.contains(WidgetState.selected) ? p.onAccent : p.ink2,
         ),
       ),
-      checkmarkColor: p.bg,
+      checkmarkColor: p.onAccent,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(MTRadius.chip),
       ),
@@ -223,10 +240,10 @@ ThemeData mtTheme(MTVariant variant, Brightness brightness) {
     ),
     switchTheme: SwitchThemeData(
       thumbColor: WidgetStateProperty.resolveWith(
-        (states) => states.contains(WidgetState.selected) ? p.bg : p.ink3,
+        (states) => states.contains(WidgetState.selected) ? p.onAccent : p.ink3,
       ),
       trackColor: WidgetStateProperty.resolveWith(
-        (states) => states.contains(WidgetState.selected) ? p.ink : high,
+        (states) => states.contains(WidgetState.selected) ? p.accent : high,
       ),
       trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
     ),
@@ -254,10 +271,11 @@ ThemeData mtTheme(MTVariant variant, Brightness brightness) {
     segmentedButtonTheme: SegmentedButtonThemeData(
       style: ButtonStyle(
         backgroundColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.selected) ? p.ink : p.card,
+          (states) => states.contains(WidgetState.selected) ? p.accent : p.card,
         ),
         foregroundColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.selected) ? p.bg : p.ink2,
+          (states) =>
+              states.contains(WidgetState.selected) ? p.onAccent : p.ink2,
         ),
         side: const WidgetStatePropertyAll(BorderSide.none),
         shape: const WidgetStatePropertyAll(StadiumBorder()),
@@ -267,7 +285,9 @@ ThemeData mtTheme(MTVariant variant, Brightness brightness) {
     // Hazel's bar: icons only, the current one sitting in a grey circle.
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: p.bg,
-      indicatorColor: highest,
+      // The current tab's circle takes the accent's soft tone, so Material
+      // You shows there too; by default it is a neutral grey.
+      indicatorColor: dynamicScheme == null ? highest : p.accentSoft,
       indicatorShape: const CircleBorder(),
       labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
       height: 64,
@@ -276,7 +296,9 @@ ThemeData mtTheme(MTVariant variant, Brightness brightness) {
       ),
       iconTheme: WidgetStateProperty.resolveWith(
         (states) => IconThemeData(
-          color: states.contains(WidgetState.selected) ? p.ink : p.ink3,
+          color: states.contains(WidgetState.selected)
+              ? (dynamicScheme == null ? p.ink : p.accentInk)
+              : p.ink3,
         ),
       ),
     ),

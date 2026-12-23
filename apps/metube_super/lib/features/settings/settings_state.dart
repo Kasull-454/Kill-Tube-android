@@ -22,6 +22,7 @@ class SuperSettings {
     this.compatiblePlayback = true,
     this.notifyArrivals = true,
     this.themeMode = ThemeMode.system,
+    this.materialYou = false,
     this.localeCode,
   });
 
@@ -70,6 +71,11 @@ class SuperSettings {
   final bool notifyArrivals;
   final ThemeMode themeMode;
 
+  /// **Material You** (after Hazel's "Wallpaper" style): the accent comes
+  /// from the wallpaper on Android 12 and later; the ground stays black or
+  /// white. Off by default, for Kill-Tube's monochrome look.
+  final bool materialYou;
+
   /// null means the system language (detected on first run).
   final String? localeCode;
 
@@ -104,6 +110,7 @@ class SuperSettings {
     bool? compatiblePlayback,
     bool? notifyArrivals,
     ThemeMode? themeMode,
+    bool? materialYou,
     String? localeCode,
     bool clearCredentials = false,
 
@@ -125,6 +132,7 @@ class SuperSettings {
     compatiblePlayback: compatiblePlayback ?? this.compatiblePlayback,
     notifyArrivals: notifyArrivals ?? this.notifyArrivals,
     themeMode: themeMode ?? this.themeMode,
+    materialYou: materialYou ?? this.materialYou,
     localeCode: clearLocale ? null : (localeCode ?? this.localeCode),
   );
 
@@ -154,6 +162,7 @@ class SuperSettings {
         (m) => m.name == themeName,
         orElse: () => ThemeMode.system,
       ),
+      materialYou: await store.getBool('material_you') ?? false,
       localeCode: await store.getString('app_locale'),
     );
   }
@@ -245,6 +254,11 @@ class SettingsNotifier extends Notifier<SuperSettings> {
   Future<void> setCompatiblePlayback(bool enabled) async {
     await _mutex.run(() => _store.setBool('compatible_playback', enabled));
     state = state.copyWith(compatiblePlayback: enabled);
+  }
+
+  Future<void> setMaterialYou(bool enabled) async {
+    await _mutex.run(() => _store.setBool('material_you', enabled));
+    state = state.copyWith(materialYou: enabled);
   }
 
   Future<void> setThemeMode(ThemeMode mode) async {

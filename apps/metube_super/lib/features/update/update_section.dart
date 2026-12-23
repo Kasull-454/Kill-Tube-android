@@ -96,12 +96,14 @@ class UpdateSection extends ConsumerWidget {
           trailing: const Icon(Icons.chevron_right_rounded),
           onTap: () => showWhatsNewNow(context, ref),
         ),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: Text(l10n.autoCheckUpdates, style: text.bodyMedium),
-          subtitle: Text(l10n.autoCheckUpdatesHelp, style: text.bodySmall),
-          value: state.autoCheck,
-          onChanged: controller.setAutoCheck,
+        MTSettingsTile(
+          title: l10n.autoCheckUpdates,
+          subtitle: l10n.autoCheckUpdatesHelp,
+          onTap: () => controller.setAutoCheck(!state.autoCheck),
+          trailing: Switch(
+            value: state.autoCheck,
+            onChanged: controller.setAutoCheck,
+          ),
         ),
       ],
     );

@@ -105,6 +105,41 @@ class MTPalette {
   /// no `context` and no `MTThemeX`, so it has to be an explicit constant.
   static const Color notificationError = Color(0xFFB3261E);
 
+  /// The same palette with another accent: Material You's colours from the
+  /// wallpaper. Only the accent family changes; ground, ink and the status
+  /// colours stay, so the picture and the meaning of each colour do not.
+  MTPalette withAccent({
+    required Color accent,
+    required Color onAccent,
+    required Color accentSoft,
+    required Color accentInk,
+  }) => MTPalette(
+    bg: bg,
+    card: card,
+    cardAlt: cardAlt,
+    ink: ink,
+    ink2: ink2,
+    ink3: ink3,
+    line: line,
+    line2: line2,
+    accent: accent,
+    accentDeep: accent,
+    accentSoft: accentSoft,
+    accentInk: accentInk,
+    onAccent: onAccent,
+    offline: offline,
+    offlineSoft: offlineSoft,
+    offlineInk: offlineInk,
+    onServerSoft: onServerSoft,
+    onServerInk: onServerInk,
+    ok: ok,
+    err: err,
+    favorite: favorite,
+    favoriteSoft: favoriteSoft,
+    grainOpacity: grainOpacity,
+    night: night,
+  );
+
   static MTPalette of(MTVariant variant, Brightness brightness) =>
       switch ((variant, brightness)) {
         (MTVariant.superApp, Brightness.light) => superDay,

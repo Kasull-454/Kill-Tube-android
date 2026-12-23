@@ -38,13 +38,15 @@ class TranscriptsSection extends ConsumerWidget {
             body: l10n.transcriptsHelp,
           ),
         ),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: Text(l10n.transcriptsSearch, style: text.bodyMedium),
-          subtitle: Text(l10n.transcriptsSearchHelp, style: text.bodySmall),
-          value: enabled,
-          onChanged: (on) =>
-              on ? _turnOn(context, ref) : _turnOff(context, ref),
+        MTSettingsTile(
+          title: l10n.transcriptsSearch,
+          subtitle: l10n.transcriptsSearchHelp,
+          onTap: () => enabled ? _turnOff(context, ref) : _turnOn(context, ref),
+          trailing: Switch(
+            value: enabled,
+            onChanged: (on) =>
+                on ? _turnOn(context, ref) : _turnOff(context, ref),
+          ),
         ),
         if (enabled && stats != null) ...[
           Text(

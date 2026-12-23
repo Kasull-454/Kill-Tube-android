@@ -256,10 +256,7 @@ void main() {
 
         expect(find.text(l10n.checkForUpdates), findsOneWidget);
         expect(find.text(l10n.updateAvailable), findsNothing);
-        expect(
-          tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
-          isTrue,
-        );
+        expect(tester.widget<Switch>(find.byType(Switch)).value, isTrue);
       },
     );
 

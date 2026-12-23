@@ -23,6 +23,9 @@ dependencies:
   audio_service: ^0.18.15
   cached_network_image: ^3.4.1
   connectivity_plus: ^6.1.0
+  # Material You: the wallpaper's accent on Android 12+. The 1.x line, since
+  # 2.x is built on the separate material_ui package, not Flutter's own.
+  dynamic_color: ^1.7.0
   # The system file picker (SAF). Android 11+ forbids reading a file the app
   # did not create, so importing a backup from another device cannot work
   # from a fixed path.
