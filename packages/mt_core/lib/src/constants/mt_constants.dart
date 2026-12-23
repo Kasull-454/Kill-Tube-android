@@ -116,7 +116,10 @@ abstract final class MTConstants {
   /// it is private GitHub answers 404, which is read as "no update" in
   /// silence (fail-safe). To separate releases from the code, changing this
   /// one line to an independent public releases repository is enough.
-  static const String updateRepo = 'sagheerys/metube-mobile';
+  ///
+  /// Kill-Tube's fork: its own releases, so the app never offers the
+  /// upstream build, which would replace the fork (and its server tags).
+  static const String updateRepo = 'Kasull-454/MeTube-android';
 
   /// How often the automatic check runs. Checking at every launch floods
   /// GitHub for nothing, and releases arrive in weeks rather than hours.
