@@ -87,8 +87,8 @@ class MTPalette {
   Color get miniInkMuted => (night ? ink : bg).withValues(alpha: 0.55);
 
   /// The server status card stays espresso-dark in both themes (log §4).
-  static const Color serverCardBg = Color(0xFF241B15);
-  static const Color serverCardInk = Color(0xFFF4EBDF);
+  static const Color serverCardBg = Color(0xFF151517);
+  static const Color serverCardInk = Color(0xFFF5F5F7);
 
   // Always-dark constants. Full review 2026-09-02 found these hard-coded in
   // the screens, against rule 5: every colour comes from tokens, no
@@ -96,10 +96,10 @@ class MTPalette {
 
   /// The far end of the espresso playlist-card gradient, lighter than
   /// [serverCardBg].
-  static const Color serverCardBgLift = Color(0xFF443327);
+  static const Color serverCardBgLift = Color(0xFF2A2A2E);
 
   /// The immersive landscape player scrim: near-opaque espresso over video.
-  static const Color fullscreenScrim = Color(0xEB140F0C);
+  static const Color fullscreenScrim = Color(0xEB000000);
 
   /// System notification red. Used outside the widget tree, where there is
   /// no `context` and no `MTThemeX`, so it has to be an explicit constant.
@@ -113,64 +113,62 @@ class MTPalette {
         (MTVariant.lite, Brightness.dark) => liteNight,
       };
 
-  // The shared daylight base.
+  // Kill-Tube's day, after Hazel: plain white ground, pale grey surfaces,
+  // near-black ink, and the ink itself as the accent, so the primary
+  // button is a black pill. The status colours keep their meaning.
   static const MTPalette superDay = MTPalette(
-    bg: Color(0xFFFBF6EE),
-    card: Color(0xFFFFFDF9),
-    cardAlt: Color(
-      0xFFF6EFE2,
-    ), // derived: between bg and card, for a secondary ground
-    ink: Color(0xFF2B211B),
-    ink2: Color(0xAD2B211B), // rgba(43,33,27,.68)
-    ink3: Color(0x732B211B), // rgba(43,33,27,.45)
-    line: Color(0x1F2B211B), // rgba(43,33,27,.12)
-    line2: Color(0x332B211B), // rgba(43,33,27,.20)
-    accent: Color(0xFFC25E2E),
-    accentDeep: Color(0xFF9E4517),
-    accentSoft: Color(0xFFF6E4D6),
-    accentInk: Color(0xFF8A3D14),
-    onAccent: Color(0xFFFFF8F2),
-    offline: Color(0xFF6B7A3F),
-    offlineSoft: Color(0xFFEBEDDD),
-    offlineInk: Color(0xFF4E5A2B),
-    onServerSoft: Color(0xFFF6E4D6),
-    onServerInk: Color(0xFF8A3D14),
-    ok: Color(0xFF4E7A3F),
-    err: Color(0xFFB0402F),
+    bg: Color(0xFFFFFFFF),
+    card: Color(0xFFF2F2F3),
+    cardAlt: Color(0xFFE8E8EA),
+    ink: Color(0xFF111113),
+    ink2: Color(0xB3111113),
+    ink3: Color(0x80111113),
+    line: Color(0x14111113),
+    line2: Color(0x26111113),
+    accent: Color(0xFF111113),
+    accentDeep: Color(0xFF000000),
+    accentSoft: Color(0xFFE8E8EA),
+    accentInk: Color(0xFF111113),
+    onAccent: Color(0xFFFFFFFF),
+    offline: Color(0xFF2E7D4F),
+    offlineSoft: Color(0xFFE1F1E7),
+    offlineInk: Color(0xFF1F5C39),
+    onServerSoft: Color(0xFFE8E8EA),
+    onServerInk: Color(0xFF111113),
+    ok: Color(0xFF2E7D4F),
+    err: Color(0xFFC62828),
     favorite: Color(0xFFA83A3A),
-    favoriteSoft: Color(0xFFFBE3E0),
-    grainOpacity: 0.035,
+    favoriteSoft: Color(0xFFFCE4E8),
+    grainOpacity: 0,
   );
 
-  // Espresso night.
+  // Kill-Tube's night, after Hazel: true black (AMOLED), lifted grey
+  // cards, white ink, and white as the accent, so the primary button is a
+  // white pill with black text.
   static const MTPalette superNight = MTPalette(
-    bg: Color(0xFF1A130F),
-    card: Color(0xFF241B15),
-    cardAlt: Color(0xFF2B211A),
-    ink: Color(0xFFF4EBDF),
-    ink2: Color(0xA8F4EBDF), // rgba(.66)
-    ink3: Color(0x6BF4EBDF), // rgba(.42)
-    line: Color(0x17F4EBDF), // rgba(.09)
-    line2: Color(0x2BF4EBDF), // rgba(.17)
-    accent: Color(0xFFE0784A),
-    accentDeep: Color(0xFFC25E2E),
-    accentSoft: Color(0x24E0784A), // rgba(224,120,74,.14)
-    accentInk: Color(0xFFF0A981),
-    onAccent: Color(
-      0xFF2B1207,
-    ), // text over the accent is dark at night, not white
-    offline: Color(0xFF95A55E),
-    offlineSoft: Color(0x2695A55E), // rgba(.15)
-    offlineInk: Color(0xFFC9D49A),
-    onServerSoft: Color(0x24E0784A),
-    onServerInk: Color(0xFFF0A981),
-    ok: Color(0xFF7FAF6A),
-    err: Color(0xFFE07A66),
-    favorite: Color(0xFFFF9AA0),
-    favoriteSoft: Color(
-      0x24FF9AA0,
-    ), // derived: a night soft in the same pattern as the rest
-    grainOpacity: 0.04,
+    bg: Color(0xFF000000),
+    card: Color(0xFF151517),
+    cardAlt: Color(0xFF222225),
+    ink: Color(0xFFF5F5F7),
+    ink2: Color(0xB3F5F5F7),
+    ink3: Color(0x75F5F5F7),
+    line: Color(0x14F5F5F7),
+    line2: Color(0x29F5F5F7),
+    accent: Color(0xFFF5F5F7),
+    accentDeep: Color(0xFFD9D9DE),
+    accentSoft: Color(0xFF2A2A2E),
+    accentInk: Color(0xFFFFFFFF),
+    onAccent: Color(0xFF000000),
+    offline: Color(0xFF6FCF97),
+    offlineSoft: Color(0x266FCF97),
+    offlineInk: Color(0xFFA8E6C1),
+    onServerSoft: Color(0xFF2A2A2E),
+    onServerInk: Color(0xFFF5F5F7),
+    ok: Color(0xFF6FCF97),
+    err: Color(0xFFFF6B6B),
+    favorite: Color(0xFFFF6B81),
+    favoriteSoft: Color(0x26FF6B81),
+    grainOpacity: 0,
     night: true,
   );
 

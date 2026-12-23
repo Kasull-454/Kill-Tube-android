@@ -29,15 +29,15 @@ void main() {
     }
 
     test(
-      'the accent colour: the warm glow for Super and the teal for Lite',
+      'the accent colour: ink for Kill-Tube (Hazel look) and teal for Lite',
       () {
         expect(
           mtTheme(MTVariant.superApp, Brightness.light).colorScheme.primary,
-          const Color(0xFFC25E2E),
+          const Color(0xFF111113),
         );
         expect(
           mtTheme(MTVariant.superApp, Brightness.dark).colorScheme.primary,
-          const Color(0xFFE0784A),
+          const Color(0xFFF5F5F7),
         );
         expect(
           mtTheme(MTVariant.lite, Brightness.light).colorScheme.primary,

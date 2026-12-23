@@ -38,8 +38,8 @@ void main() {
   }
 
   group('the view mode: four modes under one key', () {
-    test('nothing saved means the list', () async {
-      expect((await restored(container())).mode, LibraryViewMode.list);
+    test('nothing saved means cards (Kill-Tube default)', () async {
+      expect((await restored(container())).mode, LibraryViewMode.cards);
     });
 
     /// **The guard**: someone updating the app while on grid must find it

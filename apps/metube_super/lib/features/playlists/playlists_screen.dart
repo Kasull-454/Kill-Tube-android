@@ -27,10 +27,11 @@ class PlaylistsScreen extends ConsumerWidget {
     final tags = ref.watch(tagCountsProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.navPlaylists),
+      appBar: MTPillAppBar(
+        icon: Icons.queue_music_rounded,
+        title: l10n.navPlaylists,
         actions: [
-          IconButton(
+          MTBarAction(
             tooltip: l10n.createPlaylist,
             onPressed: () => showCreatePlaylistDialog(context, ref),
             icon: const Icon(Icons.add_rounded),

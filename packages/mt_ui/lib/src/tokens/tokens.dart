@@ -8,16 +8,16 @@ export 'palette.dart';
 /// cards, 12 to 13 for fields and icon buttons. Full pills only for round
 /// chips.
 abstract final class MTRadius {
-  static const double sheet = 28;
-  static const double card = 16;
-  static const double cardLg = 18;
-  static const double field = 13;
-  static const double iconButton = 13;
-  static const double thumb = 12;
-  static const double chip = 10;
-  static const double fab = 16;
-  static const double mini = 18;
-  static const double badge = 6;
+  static const double sheet = 32;
+  static const double card = 24;
+  static const double cardLg = 28;
+  static const double field = 22;
+  static const double iconButton = 999;
+  static const double thumb = 20;
+  static const double chip = 999;
+  static const double fab = 999;
+  static const double mini = 24;
+  static const double badge = 999;
   static const double pill = 999;
 }
 
@@ -132,9 +132,9 @@ abstract final class MTShadow {
   /// Daylight card shadow: 0 3 6 at 5% plus 0 30 60 -22 at 22%, in a warm
   /// brown.
   static const List<BoxShadow> card = [
-    BoxShadow(color: Color(0x0D50371E), blurRadius: 6, offset: Offset(0, 3)),
+    BoxShadow(color: Color(0x14000000), blurRadius: 6, offset: Offset(0, 3)),
     BoxShadow(
-      color: Color(0x3850371E),
+      color: Color(0x33000000),
       blurRadius: 60,
       offset: Offset(0, 30),
       spreadRadius: -22,
@@ -144,7 +144,7 @@ abstract final class MTShadow {
   /// FAB shadow: 0 16 32 -10 in accentDeep at 55%, built from the palette.
   static List<BoxShadow> fab(MTPalette p) => [
     BoxShadow(
-      color: p.accentDeep.withValues(alpha: 0.55),
+      color: const Color(0xFF000000).withValues(alpha: 0.45),
       blurRadius: 32,
       offset: const Offset(0, 16),
       spreadRadius: -10,

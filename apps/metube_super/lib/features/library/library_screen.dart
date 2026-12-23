@@ -83,7 +83,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     return Scaffold(
       appBar: options.selecting
           ? _selectionAppBar(l10n, options)
-          : _mainAppBar(l10n, active.length),
+          : _mainAppBar(l10n, active.length) as PreferredSizeWidget,
       body: !settings.isConfigured
           ? MTEmptyState(
               icon: Icons.cloud_off_rounded,
@@ -112,18 +112,19 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
     );
   }
 
-  AppBar _mainAppBar(MTLocalizations l10n, int activeCount) {
-    return AppBar(
-      title: Text(l10n.navLibrary),
+  MTPillAppBar _mainAppBar(MTLocalizations l10n, int activeCount) {
+    return MTPillAppBar(
+      icon: Icons.video_library_rounded,
+      title: l10n.navLibrary,
       actions: [
         // The active downloads badge, which opens the management sheet.
-        IconButton(
+        MTBarAction(
           tooltip: l10n.activeDownloadsSheet,
           onPressed: () => showDownloadsSheet(context),
           icon: MTDownloadsIcon(active: activeCount),
         ),
         // One button for sorting and the view mode.
-        IconButton(
+        MTBarAction(
           tooltip: l10n.sortBy,
           onPressed: () => showSortSheet(context, ref),
           icon: const Icon(Icons.tune_rounded),

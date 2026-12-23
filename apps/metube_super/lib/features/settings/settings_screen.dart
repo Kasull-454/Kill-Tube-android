@@ -108,7 +108,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final settings = ref.watch(settingsProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.settings)),
+      appBar: MTPillAppBar(icon: Icons.tune_rounded, title: l10n.settings),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(
           MTSpace.pagePad,

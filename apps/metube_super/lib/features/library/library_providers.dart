@@ -132,7 +132,7 @@ class LibraryViewOptions {
     this.platform,
     this.channel,
     this.sort = LibrarySort.newest,
-    this.mode = LibraryViewMode.list,
+    this.mode = LibraryViewMode.cards,
     this.selection = const {},
   });
 
@@ -243,7 +243,7 @@ class LibraryViewNotifier extends Notifier<LibraryViewOptions> {
     if (await store.getBool('library_compact_view') ?? false) {
       return LibraryViewMode.compact;
     }
-    return LibraryViewMode.list;
+    return LibraryViewMode.cards;
   }
 
   void setScope(LibraryScope scope) => state = state.copyWith(scope: scope);

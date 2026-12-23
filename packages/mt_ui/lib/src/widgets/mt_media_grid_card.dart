@@ -95,6 +95,21 @@ class MTMediaGridCard extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final (titleDirection, titleAlign) = mtForeignLine(context, title);
 
+    if (feed) {
+      return Semantics(
+        button: onTap != null,
+        selected: selected,
+        label: _semanticsLabel(l10n),
+        explicitChildNodes: true,
+        child: MTHighlightSurface(
+          selected: selected,
+          highlighted: highlighted,
+          borderRadius: BorderRadius.circular(MTRadius.card),
+          child: _FeedCard(card: this),
+        ),
+      );
+    }
+
     return Semantics(
       button: onTap != null,
       selected: selected,
@@ -325,4 +340,192 @@ class _CoverButton extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// **Cards mode after Hazel**: the cover fills the card edge to edge, the
+/// title and the meta line sit over its top on a dark fade, the running
+/// time and where the file lives over its bottom start, and the heart and a
+/// round white "more" button over its bottom end.
+class _FeedCard extends StatelessWidget {
+  const _FeedCard({required this.card});
+
+  final MTMediaGridCard card;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = MTThemeX.of(context).palette;
+    final l10n = context.mtl;
+    final text = Theme.of(context).textTheme;
+    final (titleDirection, titleAlign) = mtForeignLine(context, card.title);
+    final radius = BorderRadius.circular(MTRadius.card);
+    // Always light over the cover's fade, in either theme.
+    const onCover = Color(0xFFFFFFFF);
+    const shadow = [Shadow(color: Color(0x99000000), blurRadius: 6)];
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: MTSpace.xs),
+      child: Material(
+        color: p.card,
+        borderRadius: radius,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: card.onTap,
+          onLongPress: card.onLongPress == null
+              ? null
+              : () {
+                  HapticFeedback.selectionClick();
+                  card.onLongPress!();
+                },
+          child: AspectRatio(
+            aspectRatio: 16 / 9,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                card.thumbnail ??
+                    ColoredBox(
+                      color: p.cardAlt,
+                      child: Icon(
+                        Icons.music_note_rounded,
+                        size: 36,
+                        color: p.ink3,
+                      ),
+                    ),
+                const DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      stops: [0, 0.45, 0.7, 1],
+                      colors: [
+                        Color(0xB3000000),
+                        Color(0x00000000),
+                        Color(0x00000000),
+                        Color(0x8C000000),
+                      ],
+                    ),
+                  ),
+                ),
+                PositionedDirectional(
+                  top: MTSpace.md,
+                  start: MTSpace.lg,
+                  end: MTSpace.lg,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        card.title,
+                        textDirection: titleDirection,
+                        textAlign: titleAlign,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: text.titleMedium!.copyWith(
+                          color: onCover,
+                          fontSize: 15.5,
+                          height: 1.3,
+                          shadows: shadow,
+                        ),
+                      ),
+                      if (card.subtitle != null)
+                        Text(
+                          card.subtitle!,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: text.bodySmall!.copyWith(
+                            color: onCover.withValues(alpha: 0.85),
+                            shadows: shadow,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                if (card.playing)
+                  Align(
+                    child: DecoratedBox(
+                      decoration: const BoxDecoration(
+                        color: Color(0x8C000000),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(MTSpace.sm),
+                        child: MTEqualizer(animate: !card.paused),
+                      ),
+                    ),
+                  ),
+                PositionedDirectional(
+                  bottom: MTSpace.md,
+                  start: MTSpace.md,
+                  child: Row(
+                    children: [
+                      if (card.duration != null)
+                        MTThumbPill.duration(card.duration!),
+                      if (card.audio && card.thumbnail != null) ...[
+                        const SizedBox(width: MTSpace.xxs),
+                        MTThumbPill.audio(),
+                      ],
+                      if (card.platform != MTPlatformKind.other) ...[
+                        const SizedBox(width: MTSpace.xxs),
+                        MTPlatformChip(kind: card.platform),
+                      ],
+                      if (card.location != MTMediaLocation.none &&
+                          card.locationLabel != null) ...[
+                        const SizedBox(width: MTSpace.xxs),
+                        MTLocationBadge(
+                          location: card.location,
+                          label: card.locationLabel!,
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+                PositionedDirectional(
+                  bottom: MTSpace.sm,
+                  end: MTSpace.sm,
+                  child: Row(
+                    children: [
+                      if (card.onFavoriteToggle != null)
+                        _CoverButton(
+                          icon: card.favorite
+                              ? Icons.favorite_rounded
+                              : Icons.favorite_border_rounded,
+                          tooltip: card.favorite
+                              ? l10n.removeFromFavorites
+                              : l10n.addToFavorites,
+                          color: card.favorite ? p.favorite : onCover,
+                          onTap: () {
+                            HapticFeedback.selectionClick();
+                            card.onFavoriteToggle!();
+                          },
+                        ),
+                      if (card.onMore != null) ...[
+                        const SizedBox(width: MTSpace.xxs),
+                        Tooltip(
+                          message: l10n.itemOptions,
+                          child: Material(
+                            color: onCover,
+                            shape: const CircleBorder(),
+                            child: InkWell(
+                              customBorder: const CircleBorder(),
+                              onTap: card.onMore,
+                              child: const Padding(
+                                padding: EdgeInsets.all(MTSpace.sm),
+                                child: Icon(
+                                  Icons.more_horiz_rounded,
+                                  size: 20,
+                                  color: Color(0xFF000000),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

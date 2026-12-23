@@ -33,28 +33,22 @@ ThemeData mtTheme(MTVariant variant, Brightness brightness) {
 
   // The warm surface ladder, derived from bg to card to cardAlt at the
   // palette's own hue.
+  // A neutral grey ladder from the ground up (Hazel's look: no hue in the
+  // greys, so the thumbnails carry all the colour).
   final (lowest, low, container, high, highest) = isDark
-      ? variant == MTVariant.lite
-            ? (
-                const Color(0xFF101516),
-                const Color(0xFF1A2122),
-                const Color(0xFF1E2627),
-                const Color(0xFF253030),
-                const Color(0xFF2C3839),
-              )
-            : (
-                const Color(0xFF16100C),
-                const Color(0xFF1F1712),
-                const Color(0xFF241B15),
-                const Color(0xFF2B211A),
-                const Color(0xFF332720),
-              )
+      ? (
+          const Color(0xFF000000),
+          const Color(0xFF0E0E10),
+          const Color(0xFF151517),
+          const Color(0xFF1C1C1F),
+          const Color(0xFF242428),
+        )
       : (
-          const Color(0xFFFFFDF9),
-          const Color(0xFFFAF3E7),
-          const Color(0xFFF6EFE2),
-          const Color(0xFFF1E8D8),
-          const Color(0xFFECE1CE),
+          const Color(0xFFFFFFFF),
+          const Color(0xFFF7F7F8),
+          const Color(0xFFF2F2F3),
+          const Color(0xFFEBEBED),
+          const Color(0xFFE3E3E6),
         );
 
   final scheme = ColorScheme(
@@ -84,7 +78,7 @@ ThemeData mtTheme(MTVariant variant, Brightness brightness) {
     inverseSurface: p.miniBg,
     onInverseSurface: p.miniInk,
     inversePrimary: p.accentSoft,
-    shadow: const Color(0xFF50371E),
+    shadow: const Color(0xFF000000),
     scrim: p.ink.withValues(alpha: 0.5),
   );
 
@@ -141,16 +135,17 @@ ThemeData mtTheme(MTVariant variant, Brightness brightness) {
     cardTheme: CardThemeData(
       color: p.card,
       elevation: 0,
+      // Surfaces are told apart by their grey, not by an outline.
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(MTRadius.card),
-        side: BorderSide(color: p.line),
       ),
       margin: EdgeInsets.zero,
     ),
     chipTheme: ChipThemeData(
-      backgroundColor: Colors.transparent,
+      // Filled grey pills; the selected one turns to the ink colour.
+      backgroundColor: p.card,
       selectedColor: p.ink,
-      side: BorderSide(color: p.line2),
+      side: BorderSide.none,
       // **Label colour follows the state** (full review 2026-09-02): a
       // selected chip is painted with `p.ink` as its background and its
       // label was `p.ink2`, dark ink on dark ink, so **a selected tag could
@@ -181,11 +176,11 @@ ThemeData mtTheme(MTVariant variant, Brightness brightness) {
       ),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(MTRadius.field),
-        borderSide: BorderSide(color: p.line2),
+        borderSide: BorderSide.none,
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(MTRadius.field),
-        borderSide: BorderSide(color: p.line2),
+        borderSide: BorderSide.none,
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(MTRadius.field),
@@ -206,39 +201,87 @@ ThemeData mtTheme(MTVariant variant, Brightness brightness) {
         ),
       ),
     ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        foregroundColor: p.ink,
+        backgroundColor: p.card,
+        side: BorderSide.none,
+        textStyle: body(13.5, FontWeight.w700),
+        shape: const StadiumBorder(),
+        padding: const EdgeInsets.symmetric(
+          horizontal: MTSpace.xl,
+          vertical: MTSpace.md,
+        ),
+      ),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        foregroundColor: p.ink,
+        textStyle: body(13.5, FontWeight.w700),
+        shape: const StadiumBorder(),
+      ),
+    ),
+    switchTheme: SwitchThemeData(
+      thumbColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected) ? p.bg : p.ink3,
+      ),
+      trackColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected) ? p.ink : high,
+      ),
+      trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
+    ),
+    listTileTheme: ListTileThemeData(
+      iconColor: p.ink2,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(MTRadius.card),
+      ),
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: p.card,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(MTRadius.cardLg),
+      ),
+    ),
+    progressIndicatorTheme: ProgressIndicatorThemeData(
+      color: p.ink,
+      linearTrackColor: high,
+      circularTrackColor: Colors.transparent,
+    ),
     // Material 3 tints the selected state with secondaryContainer, which is
     // the olive that means "offline" in this design language (log §4).
     // Corrected to the accent colour.
     segmentedButtonTheme: SegmentedButtonThemeData(
       style: ButtonStyle(
         backgroundColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.selected)
-              ? p.accentSoft
-              : Colors.transparent,
+          (states) => states.contains(WidgetState.selected) ? p.ink : p.card,
         ),
         foregroundColor: WidgetStateProperty.resolveWith(
-          (states) =>
-              states.contains(WidgetState.selected) ? p.accentInk : p.ink2,
+          (states) => states.contains(WidgetState.selected) ? p.bg : p.ink2,
         ),
-        side: WidgetStatePropertyAll(BorderSide(color: p.line2)),
+        side: const WidgetStatePropertyAll(BorderSide.none),
+        shape: const WidgetStatePropertyAll(StadiumBorder()),
         textStyle: WidgetStatePropertyAll(body(13, FontWeight.w500)),
       ),
     ),
+    // Hazel's bar: icons only, the current one sitting in a grey circle.
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: p.bg,
-      indicatorColor: Colors.transparent,
-      height: 68,
+      indicatorColor: highest,
+      indicatorShape: const CircleBorder(),
+      labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
+      height: 64,
       labelTextStyle: WidgetStatePropertyAll(
         body(11.5, FontWeight.w500, color: p.ink2),
       ),
       iconTheme: WidgetStateProperty.resolveWith(
         (states) => IconThemeData(
-          color: states.contains(WidgetState.selected) ? p.accent : p.ink3,
+          color: states.contains(WidgetState.selected) ? p.ink : p.ink3,
         ),
       ),
     ),
     bottomSheetTheme: BottomSheetThemeData(
-      backgroundColor: p.card,
+      backgroundColor: isDark ? low : p.bg,
       surfaceTintColor: Colors.transparent,
       // **One drag handle for all eighteen sheets** (review 2026-09-02: not
       // a single sheet had one). Setting it in the theme rather than in

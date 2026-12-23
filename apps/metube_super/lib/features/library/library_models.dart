@@ -139,8 +139,8 @@ enum MediaTypeFilter { all, video, audio, shorts }
 /// three flags with eight states, half of them impossible. One value
 /// eliminates the impossible state at the root.
 enum LibraryViewMode {
-  /// A row with a thumbnail beside it. The default, and the best fit for
-  /// long titles and for audio.
+  /// A row with a thumbnail beside it: the best fit for long titles and
+  /// for audio.
   list,
 
   /// The same row with a smaller thumbnail and a single title line: more
@@ -152,7 +152,8 @@ enum LibraryViewMode {
 
   /// **One column with a wide cover** (asked 2026-09-08, the YouTube
   /// pattern): the largest cover possible for the fewest items — for
-  /// unhurried browsing, not for searching.
+  /// unhurried browsing, not for searching. Kill-Tube's default, drawn
+  /// after Hazel with the title over the cover.
   cards,
 }
 
