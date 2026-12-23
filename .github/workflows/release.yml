@@ -1,9 +1,13 @@
 name: Release
 
 # Every push to main builds a signed APK and publishes it as a GitHub release,
-# so Obtainium (or any updater) can follow this repository. The tag is
-# `build-<run number>`, which also becomes the Android versionCode: it grows
-# on every run, so each build installs over the previous one.
+# so the app's own update check (and Obtainium) can follow this repository.
+# The version is pubspec's major.minor plus the run number as the patch
+# (2.4.0 in pubspec gives 2.4.17 on run 17), the tag is that version with a
+# `v` (v2.4.17), and the run number is also the Android versionCode. All
+# three grow on every run, so each build installs over the previous one and
+# the app sees it as newer: its update check compares the tag with the
+# installed version name, and only reads tags shaped like `v2.4.17`.
 #
 # Needs four repository secrets (Settings > Secrets and variables > Actions),
 # all describing ONE keystore that is created once and then never changed:
@@ -74,20 +78,34 @@ jobs:
             echo "keyPassword=$KEY_PASS"
           } > key.properties
 
+      - name: Work out the version
+        id: version
+        run: |
+          base=$(sed -nE 's/^version: *([0-9]+\.[0-9]+)\..*/\1/p' \
+            apps/metube_super/pubspec.yaml)
+          if [ -z "$base" ]; then
+            echo "::error::Could not read major.minor from apps/metube_super/pubspec.yaml"
+            exit 1
+          fi
+          echo "name=$base.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+
       - name: Build the release APK
         run: >
           flutter build apk --release
+          --build-name=${{ steps.version.outputs.name }}
           --build-number=${{ github.run_number }}
         working-directory: apps/metube_super
 
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.name }}
         run: |
-          tag="build-${{ github.run_number }}"
-          cp apps/metube_super/build/app/outputs/flutter-apk/app-release.apk \
-            "metube-super-$tag.apk"
-          gh release create "$tag" "metube-super-$tag.apk" \
-            --title "Build ${{ github.run_number }}" \
+          tag="v$VERSION"
+          # The name must contain "super": the app picks its own APK by it.
+          apk="metube-super-$tag.apk"
+          cp apps/metube_super/build/app/outputs/flutter-apk/app-release.apk "$apk"
+          gh release create "$tag" "$apk" \
+            --title "Kill-Tube $VERSION" \
             --notes "Automatic build of ${GITHUB_SHA::7}." \
             --target "$GITHUB_SHA"

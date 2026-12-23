@@ -202,4 +202,45 @@ void main() {
       expect(UpdateChecker.isDue(future, now), isTrue);
     });
   });
+
+  /// Kill-Tube's release workflow names each build `v<major.minor>.<run>`
+  /// with an APK called `metube-super-v<version>.apk`; its first builds were
+  /// tagged `build-<run>`, which the app cannot compare with anything.
+  group("the fork's releases", () {
+    List<Map<String, Object?>> forkApk(String tag) => [
+      {
+        'name': 'metube-super-$tag.apk',
+        'browser_download_url': 'https://x/$tag.apk',
+        'size': 66000000,
+      },
+    ];
+
+    test('a workflow build is offered over the pubspec version', () async {
+      final found = await checkerOf(
+        release(tag: 'v2.4.5', assets: forkApk('v2.4.5')),
+      ).check(currentVersion: '2.4.0');
+      expect(found?.tag, 'v2.4.5');
+      expect(found?.apkUrl, 'https://x/v2.4.5.apk');
+    });
+
+    test('the next run is newer than the one installed', () async {
+      final found = await checkerOf(
+        release(tag: 'v2.4.6', assets: forkApk('v2.4.6')),
+      ).check(currentVersion: '2.4.5');
+      expect(found?.tag, 'v2.4.6');
+      expect(
+        await checkerOf(release(tag: 'v2.4.6', assets: forkApk('v2.4.6')))
+            .check(currentVersion: '2.4.6'),
+        isNull,
+      );
+    });
+
+    test('an old build-N tag is ignored, not offered', () async {
+      expect(
+        await checkerOf(release(tag: 'build-3', assets: forkApk('build-3')))
+            .check(currentVersion: '2.4.0'),
+        isNull,
+      );
+    });
+  });
 }
