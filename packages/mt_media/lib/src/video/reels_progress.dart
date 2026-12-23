@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 import 'package:mt_ui/mt_ui.dart';
 import 'package:video_player/video_player.dart';
@@ -24,7 +25,13 @@ class ReelsProgressBar extends StatefulWidget {
     this.onScrubStart,
     this.onScrubEnd,
     this.padding = EdgeInsets.zero,
+    this.preview,
   });
+
+  /// A position being chosen somewhere else (a horizontal swipe on the
+  /// picture), shown on the bar exactly as a drag on the bar itself would
+  /// be: thicker line and the time beside it. Null when nothing is chosen.
+  final ValueListenable<double?>? preview;
 
   final VideoPlayerController? controller;
 
@@ -118,9 +125,10 @@ class _ReelsProgressBarState extends State<ReelsProgressBar> {
             child: SizedBox(
               height: kMinInteractiveDimension,
               child: Center(
-                child: ValueListenableBuilder<VideoPlayerValue>(
-                  valueListenable: controller,
-                  builder: (context, state, _) {
+                child: ListenableBuilder(
+                  listenable: Listenable.merge([controller, ?widget.preview]),
+                  builder: (context, _) {
+                    final state = controller.value;
                     final total = state.duration.inMilliseconds;
                     final playedFraction = total <= 0
                         ? 0.0
@@ -128,8 +136,9 @@ class _ReelsProgressBarState extends State<ReelsProgressBar> {
                             0.0,
                             1.0,
                           );
-                    final dragging = _dragFraction != null;
-                    final shown = _dragFraction ?? playedFraction;
+                    final chosen = _dragFraction ?? widget.preview?.value;
+                    final dragging = chosen != null;
+                    final shown = chosen ?? playedFraction;
                     // **The whole row, not only its order.** A Row's
                     // `textDirection` places its children but does not
                     // reach inside them: LinearProgressIndicator reads the
@@ -178,4 +187,42 @@ class _ReelsProgressBarState extends State<ReelsProgressBar> {
       },
     );
   }
+}
+
+/// The time a swipe on the picture is taking the clip to, shown large in
+/// the middle of the screen: "1:23 / 3:45".
+class ReelsSeekLabel extends StatelessWidget {
+  const ReelsSeekLabel({
+    super.key,
+    required this.position,
+    required this.total,
+  });
+
+  final Duration position;
+  final Duration total;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: const Color(0xA6000000),
+      borderRadius: BorderRadius.circular(MTRadius.pill),
+    ),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: MTSpace.xl,
+        vertical: MTSpace.sm,
+      ),
+      child: Directionality(
+        textDirection: TextDirection.ltr,
+        child: Text(
+          '${mtFormatDuration(position)} / ${mtFormatDuration(total)}',
+          style: const TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.w700,
+            color: MTPalette.serverCardInk,
+          ).tabular,
+        ),
+      ),
+    ),
+  );
 }

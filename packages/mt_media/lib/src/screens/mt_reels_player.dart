@@ -172,6 +172,7 @@ class _MTReelsPlayerState extends State<MTReelsPlayer> {
     if (controller != null) unawaited(_shutdownController(controller));
     unawaited(_setWakelock(false));
     _pages.dispose();
+    _swipeFraction.dispose();
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     // Returns the system icons to whatever the theme decides; reels alone
     // is always dark.
@@ -210,6 +211,61 @@ class _MTReelsPlayerState extends State<MTReelsPlayer> {
   /// audio came back so two sources were heard.
   bool _resumeAfterScrub = false;
 
+  /// **Seeking with a horizontal swipe anywhere on the picture**
+  /// (requested 2026-12-23), the way the bar seeks but without aiming for
+  /// it: the swipe starts from where the clip is and moves it by how far
+  /// the finger travels. The fraction being chosen, or null.
+  final ValueNotifier<double?> _swipeFraction = ValueNotifier(null);
+
+  /// How much of the clip one screen width covers: all of it for a short
+  /// clip, [_swipeSpanCap] of it for a long one, so a long video can still
+  /// be placed to the second.
+  static const _swipeSpanCap = Duration(minutes: 2);
+
+  double _swipeSpan(Duration total) => total <= _swipeSpanCap
+      ? 1
+      : _swipeSpanCap.inMilliseconds / total.inMilliseconds;
+
+  void _onSwipeStart(DragStartDetails _) {
+    final controller = _controller;
+    if (_disposed || controller == null || !controller.value.isInitialized) {
+      return;
+    }
+    final total = controller.value.duration.inMilliseconds;
+    if (total <= 0) return;
+    _swipeFraction.value = (controller.value.position.inMilliseconds / total)
+        .clamp(0.0, 1.0);
+    _onScrubStart();
+  }
+
+  void _onSwipeUpdate(DragUpdateDetails details, double width) {
+    final fraction = _swipeFraction.value;
+    final controller = _controller;
+    if (fraction == null || controller == null || width <= 0) return;
+    // Left to right in every language: media time runs that way (see
+    // ReelsProgressBar).
+    final step =
+        details.delta.dx / width * _swipeSpan(controller.value.duration);
+    _swipeFraction.value = (fraction + step).clamp(0.0, 1.0);
+  }
+
+  void _onSwipeEnd() {
+    final fraction = _swipeFraction.value;
+    final controller = _controller;
+    _swipeFraction.value = null;
+    if (fraction == null) return;
+    if (controller != null && controller.value.isInitialized) {
+      unawaited(controller.seekTo(controller.value.duration * fraction));
+    }
+    unawaited(_onScrubEnd());
+  }
+
+  void _onSwipeCancel() {
+    if (_swipeFraction.value == null) return;
+    _swipeFraction.value = null;
+    unawaited(_onScrubEnd());
+  }
+
   @override
   Widget build(BuildContext context) {
     final item = _current;
@@ -239,30 +295,42 @@ class _MTReelsPlayerState extends State<MTReelsPlayer> {
         body: Stack(
           fit: StackFit.expand,
           children: [
-            PageView.builder(
-              controller: _pages,
-              scrollDirection: Axis.vertical,
-              // One extra page is the "shorts finished" card, shown after the
-              // swipe bounces.
-              itemCount: widget.lane.length + 1,
-              onPageChanged: _onPageChanged,
-              itemBuilder: (context, page) => page >= widget.lane.length
-                  ? const SizedBox.expand()
-                  : ReelsVideoLayer(
-                      controller: page == _index ? _controller : null,
-                      failed: page == _index && _failed,
-                      onTap: _togglePlay,
-                      onDoubleTap: () {
-                        final target = widget.lane.items[page];
-                        // A double tap is a blind gesture, so the pulse is
-                        // the only confirmation that the toggle actually
-                        // happened.
-                        HapticFeedback.selectionClick();
-                        (widget.onDoubleTapFavorite ?? widget.onToggleFavorite)
-                            ?.call(target);
-                        setState(() {});
-                      },
-                    ),
+            // The vertical PageView changes clip; a horizontal swipe on the
+            // same picture seeks. The two axes never compete for one drag.
+            LayoutBuilder(
+              builder: (context, constraints) => GestureDetector(
+                onHorizontalDragStart: _onSwipeStart,
+                onHorizontalDragUpdate: (d) =>
+                    _onSwipeUpdate(d, constraints.maxWidth),
+                onHorizontalDragEnd: (_) => _onSwipeEnd(),
+                onHorizontalDragCancel: _onSwipeCancel,
+                child: PageView.builder(
+                  controller: _pages,
+                  scrollDirection: Axis.vertical,
+                  // One extra page is the "shorts finished" card, shown after the
+                  // swipe bounces.
+                  itemCount: widget.lane.length + 1,
+                  onPageChanged: _onPageChanged,
+                  itemBuilder: (context, page) => page >= widget.lane.length
+                      ? const SizedBox.expand()
+                      : ReelsVideoLayer(
+                          controller: page == _index ? _controller : null,
+                          failed: page == _index && _failed,
+                          onTap: _togglePlay,
+                          onDoubleTap: () {
+                            final target = widget.lane.items[page];
+                            // A double tap is a blind gesture, so the pulse is
+                            // the only confirmation that the toggle actually
+                            // happened.
+                            HapticFeedback.selectionClick();
+                            (widget.onDoubleTapFavorite ??
+                                    widget.onToggleFavorite)
+                                ?.call(target);
+                            setState(() {});
+                          },
+                        ),
+                ),
+              ),
             ),
             if (_endReached)
               MTReelsEndCard(
@@ -310,6 +378,27 @@ class _MTReelsPlayerState extends State<MTReelsPlayer> {
                   ),
                   onScrubStart: _onScrubStart,
                   onScrubEnd: () => unawaited(_onScrubEnd()),
+                  preview: _swipeFraction,
+                ),
+              ),
+              // Where the swipe is taking the clip, large in the middle:
+              // the finger covers the bar's own label.
+              IgnorePointer(
+                child: Center(
+                  child: ValueListenableBuilder<double?>(
+                    valueListenable: _swipeFraction,
+                    builder: (context, fraction, _) {
+                      final controller = _controller;
+                      if (fraction == null || controller == null) {
+                        return const SizedBox.shrink();
+                      }
+                      final total = controller.value.duration;
+                      return ReelsSeekLabel(
+                        position: total * fraction,
+                        total: total,
+                      );
+                    },
+                  ),
                 ),
               ),
             ],

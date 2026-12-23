@@ -91,8 +91,12 @@ class FakeVideoPlatform extends VideoPlayerPlatform {
   @override
   Future<void> setPlaybackSpeed(int playerId, double speed) async {}
 
+  /// Every seek the player asked for, in order.
+  final List<Duration> seeks = [];
+
   @override
-  Future<void> seekTo(int playerId, Duration position) async {}
+  Future<void> seekTo(int playerId, Duration position) async =>
+      seeks.add(position);
 
   @override
   Future<Duration> getPosition(int playerId) async => Duration.zero;

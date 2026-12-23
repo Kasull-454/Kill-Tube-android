@@ -101,4 +101,41 @@ void main() {
     expect(platform.playing, isEmpty);
     await finish(tester);
   });
+
+  /// **Requested 2026-12-23:** a horizontal swipe anywhere on the picture
+  /// moves the position, starting from where the clip is.
+  testWidgets('a horizontal swipe on the picture seeks forward', (
+    tester,
+  ) async {
+    await load(tester);
+    final gesture = await tester.startGesture(
+      const Offset(width * 0.2, height / 2),
+    );
+    await gesture.moveBy(const Offset(40, 0));
+    await gesture.moveBy(const Offset(width * 0.25, 0));
+    await tester.pump();
+    expect(find.textContaining(' / 0:30'), findsOneWidget);
+    expect(platform.playing, isEmpty, reason: 'paused while choosing');
+    await gesture.up();
+    await tester.pumpAndSettle();
+    expect(platform.seeks, isNotEmpty);
+    // A 30-second clip spans the width: ~29% of the width is ~9 seconds.
+    expect(platform.seeks.last.inSeconds, inInclusiveRange(7, 11));
+    expect(platform.playing, hasLength(1), reason: 'plays again after');
+    expect(find.textContaining(' / 0:30'), findsNothing);
+    await finish(tester);
+  });
+
+  testWidgets('a vertical swipe still changes clip, not position', (
+    tester,
+  ) async {
+    await load(tester);
+    await tester.dragFrom(
+      const Offset(width / 2, height * 0.7),
+      const Offset(0, -300),
+    );
+    await tester.pumpAndSettle();
+    expect(platform.seeks, isEmpty);
+    await finish(tester);
+  });
 }
