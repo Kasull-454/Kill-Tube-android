@@ -1829,4 +1829,13 @@ class MTLocalizationsAr extends MTLocalizations {
 
   @override
   String get activitySearch => 'ابحث في النشاط…';
+
+  @override
+  String get uploadLocalVideo => 'رفع فيديو محلي';
+
+  @override
+  String get uploadBadge => 'رفع';
+
+  @override
+  String get uploadSaving => 'جارٍ الحفظ على الخادم';
 }

@@ -595,5 +595,8 @@
   "activityEmptyWaiting": "لا شيء بالانتظار",
   "activityEmptySaved": "لم يُحفظ شيء بعد",
   "activityEmptyFailed": "لا تنزيلات فاشلة",
-  "activitySearch": "ابحث في النشاط…"
+  "activitySearch": "ابحث في النشاط…",
+  "uploadLocalVideo": "رفع فيديو محلي",
+  "uploadBadge": "رفع",
+  "uploadSaving": "جارٍ الحفظ على الخادم"
 }

@@ -576,6 +576,48 @@ class KillTubeApiClient implements KillTubeApi {
     return html;
   }
 
+  /// Kill-Tube's manual upload: streams the files at [paths] to
+  /// `POST /upload`, named [names] (the same length), where the server sorts
+  /// `creator.ID.ext` names into `creator/ID.ext` and then lists the videos
+  /// as finished downloads. [onProgress] gets the bytes sent and the total.
+  /// Returns how many files the server saved.
+  ///
+  /// Only the `files` parts are sent, not the web page's `path` fields: the
+  /// server pairs each `path` with the part after it, and a form sends all
+  /// its plain fields before its files, which would mismatch them.
+  Future<int> uploadFiles(
+    List<String> paths, {
+    required List<String> names,
+    void Function(int sent, int total)? onProgress,
+    CancelToken? cancelToken,
+  }) async {
+    if (paths.isEmpty) return 0;
+    final form = FormData();
+    for (var i = 0; i < paths.length; i++) {
+      form.files.add(
+        MapEntry(
+          'files',
+          await MultipartFile.fromFile(paths[i], filename: names[i]),
+        ),
+      );
+    }
+    final response = await _request(
+      () => _dio.post<String>(
+        '${config.baseUrl}/upload',
+        data: form,
+        cancelToken: cancelToken,
+        onSendProgress: onProgress,
+        // A video takes as long as it takes; the server answers once every
+        // file is in place.
+        options: Options(receiveTimeout: const Duration(minutes: 10)),
+      ),
+    );
+    final body = _decode(response);
+    _throwIfBodyError(body);
+    final saved = body is Map ? body['saved'] : null;
+    return saved is int ? saved : 0;
+  }
+
   /// Kill-Tube's server-side tags: changes the tags of done items, keyed by
   /// the canonicalUrl from `/history`. [mode] is `set` (replace), `add` or
   /// `remove`. Returns each item's tags as the server stored them.

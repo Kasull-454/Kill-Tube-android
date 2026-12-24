@@ -11,6 +11,8 @@ import 'package:mt_ui/mt_ui.dart';
 
 import '../../di.dart';
 import '../home/add_flow.dart';
+import '../shared/error_text.dart';
+import 'uploads.dart';
 
 enum ActivityTab { running, waiting, saved, failed }
 
@@ -100,12 +102,40 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
     final history = ref.watch(historyProvider).valueOrNull;
     final lists = activityLists(history, query: _query);
     final items = lists[_tab]!;
+    // Uploads from this phone: in flight under Running, failed under Failed.
+    final uploads = ref.watch(uploadsProvider);
+    final uploadsFor = <ActivityTab, List<UploadJob>>{
+      ActivityTab.running: [
+        for (final u in uploads)
+          if (u.phase != UploadPhase.failed) u,
+      ],
+      ActivityTab.failed: [
+        for (final u in uploads)
+          if (u.phase == UploadPhase.failed) u,
+      ],
+    };
+    final tabUploads = uploadsFor[_tab] ?? const <UploadJob>[];
+    int count(ActivityTab t) => lists[t]!.length + (uploadsFor[t]?.length ?? 0);
 
     return Scaffold(
       appBar: MTPillAppBar(
         icon: Icons.history_rounded,
         title: l10n.activityTitle,
         actions: [
+          MTBarAction(
+            tooltip: l10n.uploadLocalVideo,
+            onPressed: () async {
+              if (ref.read(apiClientProvider) == null) {
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text(l10n.noServerMessage)));
+                return;
+              }
+              setState(() => _tab = ActivityTab.running);
+              await ref.read(uploadsProvider.notifier).pickAndUpload();
+            },
+            icon: const Icon(Icons.upload_rounded),
+          ),
           MTBarAction(
             tooltip: l10n.activitySearch,
             onPressed: () => setState(() {
@@ -145,7 +175,7 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
                   Padding(
                     padding: const EdgeInsetsDirectional.only(end: MTSpace.sm),
                     child: ChoiceChip(
-                      label: Text('${_label(l10n, t)} · ${lists[t]!.length}'),
+                      label: Text('${_label(l10n, t)} · ${count(t)}'),
                       selected: _tab == t,
                       showCheckmark: false,
                       onSelected: (_) => setState(() => _tab = t),
@@ -156,7 +186,7 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
           ),
           const SizedBox(height: MTSpace.sm),
           Expanded(
-            child: items.isEmpty
+            child: items.isEmpty && tabUploads.isEmpty
                 ? _Empty(tab: _tab)
                 : RefreshIndicator(
                     onRefresh: () => ref.refresh(historyProvider.future),
@@ -167,20 +197,34 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
                         MTSpace.lg,
                         MTSpace.xxl,
                       ),
-                      itemCount: items.length,
+                      itemCount: tabUploads.length + items.length,
                       separatorBuilder: (_, _) =>
                           const SizedBox(height: MTSpace.sm),
-                      itemBuilder: (_, i) => _ActivityCard(
-                        item: items[i],
-                        tab: _tab,
-                        onRetry: _tab == ActivityTab.failed
-                            ? () => openAddSheet(
-                                context,
-                                ref,
-                                initialUrl: items[i].canonicalUrl,
-                              )
-                            : null,
-                      ),
+                      itemBuilder: (_, index) {
+                        if (index < tabUploads.length) {
+                          final job = tabUploads[index];
+                          return _UploadCard(
+                            job: job,
+                            onDismiss: job.phase == UploadPhase.failed
+                                ? () => ref
+                                      .read(uploadsProvider.notifier)
+                                      .dismiss(job.id)
+                                : null,
+                          );
+                        }
+                        final i = index - tabUploads.length;
+                        return _ActivityCard(
+                          item: items[i],
+                          tab: _tab,
+                          onRetry: _tab == ActivityTab.failed
+                              ? () => openAddSheet(
+                                  context,
+                                  ref,
+                                  initialUrl: items[i].canonicalUrl,
+                                )
+                              : null,
+                        );
+                      },
                     ),
                   ),
           ),
@@ -301,6 +345,114 @@ class _ActivityCard extends StatelessWidget {
               tooltip: l10n.retry,
               onPressed: onRetry,
               icon: const Icon(Icons.refresh_rounded),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// An upload from this phone: its progress, then "saving on the server",
+/// or the error with a dismiss button.
+class _UploadCard extends StatelessWidget {
+  const _UploadCard({required this.job, this.onDismiss});
+
+  final UploadJob job;
+  final VoidCallback? onDismiss;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.mtl;
+    final scheme = Theme.of(context).colorScheme;
+    final text = Theme.of(context).textTheme;
+    final failed = job.phase == UploadPhase.failed;
+    final saving = job.phase == UploadPhase.saving;
+    return Container(
+      padding: const EdgeInsets.all(MTSpace.md),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerHigh,
+        borderRadius: BorderRadius.circular(MTRadius.card),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 2,
+                      ),
+                      decoration: BoxDecoration(
+                        color: scheme.primaryContainer,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.upload_rounded,
+                            size: 14,
+                            color: scheme.onPrimaryContainer,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            l10n.uploadBadge,
+                            style: text.labelSmall?.copyWith(
+                              color: scheme.onPrimaryContainer,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: MTSpace.sm),
+                    Expanded(
+                      child: Text(
+                        job.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: text.titleSmall,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: MTSpace.sm),
+                if (failed)
+                  Text(
+                    errorText(l10n, job.error ?? ''),
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                    style: text.bodySmall?.copyWith(color: scheme.error),
+                  )
+                else ...[
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(4),
+                    child: LinearProgressIndicator(
+                      value: saving ? null : job.progress,
+                      minHeight: 6,
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(
+                      saving
+                          ? l10n.uploadSaving
+                          : '${((job.progress ?? 0) * 100).round()}% · ${mtFormatSize(job.sent)} / ${mtFormatSize(job.total)}',
+                      style: text.labelSmall,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          if (onDismiss != null)
+            IconButton(
+              tooltip: l10n.dismiss,
+              onPressed: onDismiss,
+              icon: const Icon(Icons.close_rounded),
             ),
         ],
       ),

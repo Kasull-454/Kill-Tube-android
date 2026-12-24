@@ -1813,4 +1813,13 @@ class MTLocalizationsIt extends MTLocalizations {
 
   @override
   String get activitySearch => 'Cerca nell\'attività…';
+
+  @override
+  String get uploadLocalVideo => 'Carica video locale';
+
+  @override
+  String get uploadBadge => 'Upload';
+
+  @override
+  String get uploadSaving => 'Salvataggio sul server';
 }

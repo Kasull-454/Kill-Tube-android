@@ -3195,6 +3195,24 @@ abstract class MTLocalizations {
   /// In en, this message translates to:
   /// **'Search activity…'**
   String get activitySearch;
+
+  /// No description provided for @uploadLocalVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload local video'**
+  String get uploadLocalVideo;
+
+  /// No description provided for @uploadBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload'**
+  String get uploadBadge;
+
+  /// No description provided for @uploadSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving on the server'**
+  String get uploadSaving;
 }
 
 class _MTLocalizationsDelegate extends LocalizationsDelegate<MTLocalizations> {

@@ -888,5 +888,8 @@
   "activityEmptyWaiting": "Nothing is waiting",
   "activityEmptySaved": "Nothing saved yet",
   "activityEmptyFailed": "No failed downloads",
-  "activitySearch": "Search activity…"
+  "activitySearch": "Search activity…",
+  "uploadLocalVideo": "Upload local video",
+  "uploadBadge": "Upload",
+  "uploadSaving": "Saving on the server"
 }

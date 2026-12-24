@@ -515,5 +515,8 @@
   "activityEmptyWaiting": "Niente in attesa",
   "activityEmptySaved": "Ancora niente salvato",
   "activityEmptyFailed": "Nessun download fallito",
-  "activitySearch": "Cerca nell'attività…"
+  "activitySearch": "Cerca nell'attività…",
+  "uploadLocalVideo": "Carica video locale",
+  "uploadBadge": "Upload",
+  "uploadSaving": "Salvataggio sul server"
 }
