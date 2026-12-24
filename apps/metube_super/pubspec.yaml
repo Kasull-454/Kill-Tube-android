@@ -66,10 +66,9 @@ flutter_launcher_icons:
   android: true
   ios: false
   image_path: assets/icons/icon.png
-  # The background is **the solid accent colour**, not the cream: the design is
-  # a film frame filling the plate, so whatever the parallax effect reveals has
-  # to be an extension of its colour.
-  adaptive_icon_background: "#C25E2E"
+  # White, like the plate a video app's icon usually sits on: the blue
+  # rounded plate with its "K" is the foreground.
+  adaptive_icon_background: "#FFFFFF"
   adaptive_icon_foreground: assets/icons/icon_foreground.png
   # Android 13+ themed icons. Without this layer the system draws the
   # foreground as-is, which looks out of place among icons tinted to match the
