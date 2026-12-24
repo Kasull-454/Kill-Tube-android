@@ -57,7 +57,7 @@ ResponseBody _json(Object body, {int status = 200}) => ResponseBody.fromString(
 /// **The notice for what the server fetched on its own**.
 ///
 /// Every other notification here describes a task this app created. These
-/// have none: MeTube decides, downloads, and the clip turns up in
+/// have none: Kill-Tube decides, downloads, and the clip turns up in
 /// `/history`. The traps are all in deciding what counts as new.
 void main() {
   late MemoryKeyValueStore store;
@@ -91,7 +91,7 @@ void main() {
     int failFirst = 0,
   }) {
     var failures = failFirst;
-    final api = MeTubeApiClient(
+    final api = KillTubeApiClient(
       config: ServerConfig(baseUrl: 'https://srv.example.com'),
       dio: Dio()
         ..httpClientAdapter = _Adapter(
@@ -256,7 +256,7 @@ void main() {
 
   test(
     'with no subscription at all the watcher stays silent: a clip queued '
-    'from MeTube\'s own web page is not this app\'s news to report',
+    'from Kill-Tube\'s own web page is not this app\'s news to report',
     () async {
       final container = containerWith(subscribed: false);
       addTearDown(container.dispose);
@@ -287,7 +287,7 @@ void main() {
   });
 
   // Replaced on purpose (2026-09-24): "an item older than the watermark is
-  // not news" documented the defect. MeTube stamps an item when it is
+  // not news" documented the defect. Kill-Tube stamps an item when it is
   // queued, so "older" was never "already seen".
   test('a clip QUEUED before the last one but FINISHED after it is still '
       'news — the timestamp watermark this replaced skipped exactly this '

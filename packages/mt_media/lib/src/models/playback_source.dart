@@ -36,7 +36,7 @@ class ServerStreamEndpoint {
   final String Function(String serverFilename) buildUrl;
   final Map<String, String> headers;
 
-  factory ServerStreamEndpoint.fromApi(MeTubeApi api) => ServerStreamEndpoint(
+  factory ServerStreamEndpoint.fromApi(KillTubeApi api) => ServerStreamEndpoint(
     buildUrl: api.downloadUrl,
     headers: api.streamingHeaders,
   );

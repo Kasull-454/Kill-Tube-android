@@ -10,10 +10,10 @@ import 'package:test/test.dart';
 void main() {
   late List<RequestOptions> requests;
 
-  MeTubeApiClient client(ResponseBody Function(RequestOptions) handler) {
+  KillTubeApiClient client(ResponseBody Function(RequestOptions) handler) {
     requests = [];
     final dio = Dio()..httpClientAdapter = _Adapter(handler, requests);
-    return MeTubeApiClient(
+    return KillTubeApiClient(
       config: ServerConfig(baseUrl: 'https://metube.example.com'),
       dio: dio,
     );

@@ -11,7 +11,7 @@ import 'subscriptions_providers.dart';
 /// **What has already been accounted for**: the canonical URLs of every
 /// completed item on the server the last time `/history` was read.
 ///
-/// A set of keys and not a timestamp, because MeTube stamps an item when it
+/// A set of keys and not a timestamp, because Kill-Tube stamps an item when it
 /// is **created** and never again (`ytdl.py:506`), while an arrival is an
 /// item **finishing**. A subscription clip queued before a manual one and
 /// finished after it sits below any timestamp watermark and was skipped.
@@ -30,7 +30,7 @@ const arrivalNotificationId = 770001;
 ///
 /// Every other notification in this app is about a download **this app**
 /// started, and comes from the engine. A subscription download has no task
-/// here at all: MeTube decides, fetches, and the clip simply turns up in
+/// here at all: Kill-Tube decides, fetches, and the clip simply turns up in
 /// `/history`. Without this, files appear on the server's disk and in the
 /// library with nothing ever saying so.
 ///
@@ -124,7 +124,7 @@ class ArrivalWatcher {
 
     if (_ref.read(settingsProvider).notifyArrivals) {
       // **Only when a subscription could explain it.** Someone who queued a
-      // clip from MeTube's own web page should not be told their phone
+      // clip from Kill-Tube's own web page should not be told their phone
       // downloaded something; with no subscriptions at all, this app has
       // no business claiming to know where the file came from.
       //
@@ -135,7 +135,7 @@ class ArrivalWatcher {
       // marked seen, and no notice ever came (2026-09-23).
       final subs = await _ref.read(subscriptionsProvider.future);
       // **No answer is asked twice before it counts as "none".** The client
-      // reads a failed request and a MeTube without subscriptions alike,
+      // reads a failed request and a Kill-Tube without subscriptions alike,
       // as no list. A blip at start-up would otherwise stay cached for the
       // whole run and swallow every arrival in it; an old server costs one
       // extra request per batch.

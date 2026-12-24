@@ -4,7 +4,7 @@ import '../models/history_response.dart';
 import 'tags_index.dart';
 
 /// Writes tags on the server: `ids`, `tags`, `mode` (`set`/`add`/`remove`)
-/// in, each item's stored tags out. `MeTubeApiClient.setTags` in the app.
+/// in, each item's stored tags out. `KillTubeApiClient.setTags` in the app.
 typedef ServerTagWriter = Future<Map<String, List<String>>> Function(
   List<String> canonicalUrls,
   List<String> tags, {
@@ -22,7 +22,7 @@ typedef ServerTagWriter = Future<Map<String, List<String>>> Function(
 /// - an item the server reports tags for (even an empty list) takes **the
 ///   server's** tags, and changing them writes to the server;
 /// - an item the server knows nothing about (a clip only on the phone, or
-///   an upstream MeTube without tags) keeps its tags **on the phone**, as
+///   an upstream Kill-Tube without tags) keeps its tags **on the phone**, as
 ///   before;
 /// - favourites always stay on the phone: they are a personal mark, not a
 ///   tag, and the server's web page has no heart to show them with.

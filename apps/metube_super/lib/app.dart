@@ -7,7 +7,7 @@ import 'di.dart';
 import 'features/settings/auto_switch.dart';
 import 'router.dart';
 
-/// The MeTube Super root: the Wahaj theme in Super's identity, plus
+/// The Kill-Tube root: the Wahaj theme in Super's identity, plus
 /// localisation and the router.
 class SuperApp extends ConsumerWidget {
   const SuperApp({super.key});

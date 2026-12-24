@@ -1,4 +1,4 @@
-/// Transcripts for Super: fetched from MeTube before the clip itself,
+/// Transcripts for Super: fetched from Kill-Tube before the clip itself,
 /// stored one file per clip, and searched in memory.
 ///
 /// Super depends on this package and Lite does not, so Lite can never

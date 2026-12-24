@@ -4,7 +4,7 @@ import 'package:mt_transcripts/mt_transcripts.dart';
 import 'package:test/test.dart';
 
 void main() {
-  test('the SRT a real MeTube server returned reads whole', () {
+  test('the SRT a real Kill-Tube server returned reads whole', () {
     // Fetched from a real server on 2026-09-29 (a subtitles-only job).
     final srt = File('test/fixtures/me_at_the_zoo.en.srt').readAsStringSync();
     final segments = SubtitleParser.parse(srt);

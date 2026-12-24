@@ -23,10 +23,10 @@ final serverStatusProvider = FutureProvider<MTEndpointStatus?>((ref) async {
     unawaited(logErrorOnce(ref.read(loggerProvider), 'server-status', e));
     return switch (e) {
       AuthFailureException() => MTEndpointStatus.unauthorized,
-      // The address is alive but is not MeTube: an address mistake, not a
+      // The address is alive but is not Kill-Tube: an address mistake, not a
       // network one.
-      NotMeTubeServerException() ||
-      NoApiException() => MTEndpointStatus.notMeTube,
+      NotKillTubeServerException() ||
+      NoApiException() => MTEndpointStatus.notKillTube,
       _ => MTEndpointStatus.unreachable,
     };
   }
@@ -37,7 +37,7 @@ final serverStatusProvider = FutureProvider<MTEndpointStatus?>((ref) async {
 ///
 /// Read **once per visit to this screen** and never polled: the counts come
 /// from the `/history` the app fetches anyway, the version is a single
-/// extra request, and the newest MeTube release is one call to GitHub that
+/// extra request, and the newest Kill-Tube release is one call to GitHub that
 /// Riverpod caches for the session. Whoever presses refresh gets a fresh
 /// answer; nobody else pays for one.
 final serverDetailsProvider = FutureProvider<ServerDetails?>((ref) async {
@@ -50,10 +50,10 @@ final serverDetailsProvider = FutureProvider<ServerDetails?>((ref) async {
   final history = await api.fetchHistory();
   final version = await api.fetchVersion();
   // **Last, and only if it can be compared.** Asking GitHub what the newest
-  // MeTube is, for a server that will not say what it runs, is a request
+  // Kill-Tube is, for a server that will not say what it runs, is a request
   // whose answer nobody could use.
   final latest = version != null && version.isKnown
-      ? await const MeTubeReleaseChecker(fetch: ioHttpGetString).latestTag()
+      ? await const KillTubeReleaseChecker(fetch: ioHttpGetString).latestTag()
       : null;
   return ServerDetails(
     // Failed items sit in `done` too; a file count that counts them is
@@ -81,7 +81,7 @@ class ServerDetails {
   /// The newest tag on `alexta69/metube`, when it was worth asking.
   final String? latestRelease;
 
-  /// **Only ever true for two real dated versions**; `dev`, an old MeTube
+  /// **Only ever true for two real dated versions**; `dev`, an old Kill-Tube
   /// with no `/version`, and a fork numbering releases its own way all
   /// answer false. Saying "out of date" to someone whose server is fine is
   /// worse than saying nothing.
@@ -114,13 +114,13 @@ class ServerStatusCard extends ConsumerWidget {
         MTPalette.serverCardInk,
         l10n.signInRequired,
       ),
-      // "Not MeTube" is not an outage: the address is alive and answering,
+      // "Not Kill-Tube" is not an outage: the address is alive and answering,
       // and the cure is correcting the address rather than waiting for the
       // network.
-      AsyncData(value: MTEndpointStatus.notMeTube) => (
+      AsyncData(value: MTEndpointStatus.notKillTube) => (
         Icons.link_off_rounded,
         MTPalette.serverCardInk,
-        l10n.errNotMeTube,
+        l10n.errNotKillTube,
       ),
       AsyncData(value: MTEndpointStatus.unreachable) => (
         Icons.cloud_off_rounded,
@@ -220,7 +220,7 @@ class _ServerDetailsLines extends ConsumerWidget {
       if (details.queued > 0) l10n.serverQueueCount(details.queued),
     ].join(' · ');
 
-    // `dev`, or a MeTube too old to have the endpoint: named as unknown
+    // `dev`, or a Kill-Tube too old to have the endpoint: named as unknown
     // rather than passed over, so the absence is a fact and not a gap.
     final version = switch (details.version) {
       final ServerVersion v when v.isKnown => l10n.serverVersionLabel(

@@ -44,11 +44,11 @@ ResponseBody _json(String body, {int status = 200}) => ResponseBody.fromString(
   },
 );
 
-(MeTubeApiClient, _Adapter) _makeClient(
+(KillTubeApiClient, _Adapter) _makeClient(
   ResponseBody Function(RequestOptions) handler,
 ) {
   final adapter = _Adapter(handler);
-  final client = MeTubeApiClient(
+  final client = KillTubeApiClient(
     config: ServerConfig(baseUrl: 'https://metube.example.com'),
     dio: Dio()..httpClientAdapter = adapter,
   );
@@ -78,11 +78,14 @@ void main() {
       expect(await client.hasCookies(), isFalse);
     });
 
-    test('an older MeTube with no such endpoint gives NULL: "no cookies" and '
-        '"this server cannot say" must not look the same', () async {
-      final (client, _) = _makeClient((_) => _json('nope', status: 404));
-      expect(await client.hasCookies(), isNull);
-    });
+    test(
+      'an older Kill-Tube with no such endpoint gives NULL: "no cookies" and '
+      '"this server cannot say" must not look the same',
+      () async {
+        final (client, _) = _makeClient((_) => _json('nope', status: 404));
+        expect(await client.hasCookies(), isNull);
+      },
+    );
 
     test('a body without the field is unknown too', () async {
       final (client, _) = _makeClient((_) => _json('{"status":"ok"}'));

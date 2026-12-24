@@ -81,8 +81,8 @@ abstract final class MTConstants {
   ];
 
   // Local files (§2.4 and §5.3).
-  static const String liteFolderName = 'MeTube_Lite';
-  static const String superFolderName = 'MeTube_Super';
+  static const String liteFolderName = 'Kill-Tube_Lite';
+  static const String superFolderName = 'Kill-Tube';
   static const int filenameTitleMaxLength = 80;
   static const String defaultMediaExtension = 'mp4';
 

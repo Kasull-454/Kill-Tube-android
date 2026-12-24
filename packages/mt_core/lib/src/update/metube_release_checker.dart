@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import '../resolvers/http_fetch.dart';
 
-/// **The latest MeTube release, for telling the server owner their
+/// **The latest Kill-Tube release, for telling the server owner their
 /// container is behind.**
 ///
 /// Separate from [UpdateChecker] on purpose, though both read GitHub
@@ -11,7 +11,7 @@ import '../resolvers/http_fetch.dart';
 /// single string, has no asset and installs nothing. Sharing the code would
 /// mean one class serving two jobs whose only likeness is the URL.
 ///
-/// **Isolated from `MeTubeApiClient`** (rule 1): it borrows the same
+/// **Isolated from `KillTubeApiClient`** (rule 1): it borrows the same
 /// [HttpGetString] the platform resolvers use, so the server's Basic Auth
 /// header cannot travel to GitHub, and GitHub learns nothing about the
 /// server.
@@ -20,10 +20,10 @@ import '../resolvers/http_fetch.dart';
 /// limit, an unexpected shape — all of them are `null`, which the interface
 /// shows as "unknown" rather than as a failure. Nobody asked for this
 /// information; it must never cost them an error.
-class MeTubeReleaseChecker {
-  const MeTubeReleaseChecker({required this.fetch, this.repo = metubeRepo});
+class KillTubeReleaseChecker {
+  const KillTubeReleaseChecker({required this.fetch, this.repo = metubeRepo});
 
-  /// MeTube's own repository — the server this app is a client for.
+  /// Kill-Tube's own repository — the server this app is a client for.
   static const String metubeRepo = 'alexta69/metube';
 
   final HttpGetString fetch;

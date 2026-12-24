@@ -1,4 +1,4 @@
-/// The MTF core in pure Dart: the MeTube API client, the tolerant models,
+/// The MTF core in pure Dart: the Kill-Tube API client, the tolerant models,
 /// URL tools, the download engine, storage, backup and logging. Every
 /// behaviour follows `docs/plan/05-DATA-SCHEMA.md` exactly.
 library;
@@ -7,7 +7,7 @@ export 'src/api/api_exceptions.dart';
 export 'src/api/cookie_files.dart';
 export 'src/api/endpoint_resolver.dart';
 export 'src/api/metube_api.dart';
-export 'src/api/metube_api_client.dart' show MeTubeApiClient, ServerConfig;
+export 'src/api/metube_api_client.dart' show KillTubeApiClient, ServerConfig;
 export 'src/backup/backup_crypto.dart';
 export 'src/backup/backup_rotation.dart';
 export 'src/backup/backup_service.dart';

@@ -4,8 +4,8 @@ import 'dart:io';
 import 'package:dio/dio.dart' show CancelToken;
 import 'package:mt_core/mt_core.dart';
 
-/// A programmable fake MeTube server for the engine and transfer tests.
-class FakeApi implements MeTubeApi {
+/// A programmable fake Kill-Tube server for the engine and transfer tests.
+class FakeApi implements KillTubeApi {
   FakeApi({this.historyScript = const []});
 
   /// `/history` responses in order; the last one repeats once they run out.
@@ -115,7 +115,7 @@ class FakeApi implements MeTubeApi {
   Future<ServerVersion?> fetchVersion({Duration? timeout}) async => version;
 
   /// The subscriptions this fake server watches. **Null is the older
-  /// MeTube that has no such endpoint** (§2.7), and it is the default: the
+  /// Kill-Tube that has no such endpoint** (§2.7), and it is the default: the
   /// download engine knows nothing about subscriptions, so every test that
   /// does not care gets the server that cannot do them.
   List<ChannelSubscription>? subscriptions;
@@ -160,7 +160,7 @@ class FakeApi implements MeTubeApi {
     checkedSubscriptions.addAll(ids ?? const ['*']);
   }
 
-  /// Null is the older MeTube that cannot say (§2.8).
+  /// Null is the older Kill-Tube that cannot say (§2.8).
   bool? cookiesPresent;
   final List<int> uploadedCookies = [];
 

@@ -17,7 +17,7 @@ class MTLocalizationsAr extends MTLocalizations {
 
   @override
   String get aboutDescriptionLite =>
-      'تطبيق خفيف وسريع لتحميل الفيديوهات من مختلف المنصات عبر سيرفر MeTube، يسحبها إلى جهازك وينظّف السيرفر بعدها — مع مشغل مدمج وقوائم تشغيل.';
+      'تطبيق خفيف وسريع لتحميل الفيديوهات من مختلف المنصات عبر سيرفر Kill-Tube، يسحبها إلى جهازك وينظّف السيرفر بعدها — مع مشغل مدمج وقوائم تشغيل.';
 
   @override
   String get aboutDescriptionSuper =>
@@ -349,7 +349,7 @@ class MTLocalizationsAr extends MTLocalizations {
 
   @override
   String get cookiesUnknown =>
-      'نسخة MeTube هذه لا تستطيع إخبارك إن كان لديها كوكيز';
+      'نسخة Kill-Tube هذه لا تستطيع إخبارك إن كان لديها كوكيز';
 
   @override
   String get cookiesUpload => 'اختر ملفات الكوكيز';
@@ -458,7 +458,7 @@ class MTLocalizationsAr extends MTLocalizations {
 
   @override
   String get disclaimerText =>
-      'هذا التطبيق هو عميل لسيرفر MeTube. المطور غير مسؤول عن طريقة استخدام هذه الاداة. يرجى احترام حقوق الملكية الفكرية وشروط خدمة منصات المحتوى.';
+      'هذا التطبيق هو عميل لسيرفر Kill-Tube. المطور غير مسؤول عن طريقة استخدام هذه الاداة. يرجى احترام حقوق الملكية الفكرية وشروط خدمة منصات المحتوى.';
 
   @override
   String get dismiss => 'تجاهل';
@@ -526,10 +526,10 @@ class MTLocalizationsAr extends MTLocalizations {
   String get errNetwork => 'تعذر الوصول للسيرفر';
 
   @override
-  String get errNoApi => 'العنوان يستجيب لكن لا يوجد MeTube API عليه';
+  String get errNoApi => 'العنوان يستجيب لكن لا يوجد Kill-Tube API عليه';
 
   @override
-  String get errNotMeTube => 'هذا العنوان ليس سيرفر MeTube';
+  String get errNotKillTube => 'هذا العنوان ليس سيرفر Kill-Tube';
 
   @override
   String get errPlatformBlocked =>
@@ -853,7 +853,7 @@ class MTLocalizationsAr extends MTLocalizations {
 
   @override
   String get noServerMessage =>
-      'أدخل رابط سيرفر MeTube من الإعدادات لبدء التحميل';
+      'أدخل رابط سيرفر Kill-Tube من الإعدادات لبدء التحميل';
 
   @override
   String get noServerTitle => 'لا سيرفر بعد';
@@ -869,7 +869,7 @@ class MTLocalizationsAr extends MTLocalizations {
 
   @override
   String get notAffiliated =>
-      'عميل غير رسمي — لا يتبع مشروع MeTube ولا yt-dlp ولا يمثّلهما.';
+      'Kill-Tube نسخة شخصية غير رسمية — لا تتبع مطوّري التطبيقات والخادم التي اشتُقّت منها ولا yt-dlp، ولا يعتمدونها.';
 
   @override
   String get nothingHereYet => 'لا يوجد شيء بعد';
@@ -1203,7 +1203,7 @@ class MTLocalizationsAr extends MTLocalizations {
 
   @override
   String get serverKeepsFilesBody =>
-      'يُحذف سجل العنصر ويبقى الملف على القرص، فيمتلئ الخادم. اضبط DELETE_FILE_ON_TRASHCAN=true على حاوية MeTube.';
+      'يُحذف سجل العنصر ويبقى الملف على القرص، فيمتلئ الخادم. اضبط DELETE_FILE_ON_TRASHCAN=true على حاوية Kill-Tube.';
 
   @override
   String get serverKeepsFilesTitle => 'خادمك لا يحذف الملفات';
@@ -1239,11 +1239,11 @@ class MTLocalizationsAr extends MTLocalizations {
       'المقاطع المحفوظة على هاتفك ما زالت تعمل.';
 
   @override
-  String get serverUrl => 'رابط السيرفر (MeTube)';
+  String get serverUrl => 'رابط السيرفر (Kill-Tube)';
 
   @override
   String get serverUrlHelpBody =>
-      'عنوان خادم MeTube، مثل http://192.168.1.10:8081. استخدم عنوان IP المحلي لـ HTTP العادي في المنزل، أو عنوان HTTPS (مثل Cloudflare Tunnel) للوصول من الخارج.';
+      'عنوان خادم Kill-Tube، مثل http://192.168.1.10:8081. استخدم عنوان IP المحلي لـ HTTP العادي في المنزل، أو عنوان HTTPS (مثل Cloudflare Tunnel) للوصول من الخارج.';
 
   @override
   String get serverUrlHelpTitle => 'حول رابط السيرفر';
@@ -1256,7 +1256,7 @@ class MTLocalizationsAr extends MTLocalizations {
 
   @override
   String serverVersionLabel(String version) {
-    return 'MeTube $version';
+    return 'Kill-Tube $version';
   }
 
   @override
@@ -1383,11 +1383,12 @@ class MTLocalizationsAr extends MTLocalizations {
   String get subscriptionsSubtitle => 'قنوات يتابعها السيرفر نيابةً عنك';
 
   @override
-  String get subscriptionsUnsupported => 'نسخة MeTube لديك أقدم من الاشتراكات';
+  String get subscriptionsUnsupported =>
+      'نسخة Kill-Tube لديك أقدم من الاشتراكات';
 
   @override
   String get subscriptionsUnsupportedBody =>
-      'حدّث حاوية MeTube إلى إصدار فيه اشتراكات القنوات ثم عد إلى هنا. لا شيء آخر في التطبيق يتأثر.';
+      'حدّث حاوية Kill-Tube إلى إصدار فيه اشتراكات القنوات ثم عد إلى هنا. لا شيء آخر في التطبيق يتأثر.';
 
   @override
   String get tagActionsHint => 'اضغط مطوّلاً على وسم لإعادة تسميته أو حذفه.';
@@ -1742,5 +1743,5 @@ class MTLocalizationsAr extends MTLocalizations {
   String get yourTags => 'وسومك';
 
   @override
-  String get ytdlpCredit => 'أداة التنزيل التي يشغّلها MeTube';
+  String get ytdlpCredit => 'أداة التنزيل التي يشغّلها Kill-Tube';
 }

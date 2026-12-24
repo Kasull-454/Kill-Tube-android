@@ -11,7 +11,7 @@ import 'transcript_bundle.dart';
 /// Transcripts for clips downloaded before transcripts were turned on,
 /// gathered on a computer into one file that Super imports.
 ///
-/// The MeTube server cannot fetch these: it keys its records by URL, so a
+/// The Kill-Tube server cannot fetch these: it keys its records by URL, so a
 /// subtitles job for a clip already in the library replaces the clip's own
 /// record and hides it. The server is only read, for its list of clips.
 ///

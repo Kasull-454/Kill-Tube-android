@@ -150,7 +150,7 @@ void main() {
     expect(await tagsFor(server).migrateLocalTags(), 0);
   });
 
-  test('an upstream MeTube keeps everything on the phone', () async {
+  test('an upstream Kill-Tube keeps everything on the phone', () async {
     final tags = LibraryTags(
       local: local,
       history: HistoryResponse(

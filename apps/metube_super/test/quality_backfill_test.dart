@@ -31,7 +31,7 @@ void main() {
 
   ProviderContainer container({Object? serverError}) {
     probe = _FakeProbe(hd);
-    final api = MeTubeApiClient(
+    final api = KillTubeApiClient(
       config: ServerConfig(baseUrl: 'https://srv.example.com'),
     );
     final c = ProviderContainer(

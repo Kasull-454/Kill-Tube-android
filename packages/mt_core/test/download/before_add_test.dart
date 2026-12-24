@@ -5,7 +5,7 @@ import 'fake_api.dart';
 
 /// **Work before the add, and subtitles never taken for the clip**
 /// (2026-09-30). Super fetches a transcript before adding a clip, because
-/// MeTube keys finished jobs by URL alone.
+/// Kill-Tube keys finished jobs by URL alone.
 void main() {
   const canonical = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
 

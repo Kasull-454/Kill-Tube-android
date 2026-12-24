@@ -25,12 +25,12 @@ class _FakeAdapter implements HttpClientAdapter {
   void close({bool force = false}) {}
 }
 
-(MeTubeApiClient, _FakeAdapter) _makeClient(
+(KillTubeApiClient, _FakeAdapter) _makeClient(
   ResponseBody Function(RequestOptions) handler,
 ) {
   final adapter = _FakeAdapter(handler);
   final dio = Dio()..httpClientAdapter = adapter;
-  final client = MeTubeApiClient(
+  final client = KillTubeApiClient(
     config: ServerConfig(baseUrl: 'https://metube.example.com'),
     dio: dio,
   );
@@ -99,7 +99,7 @@ void main() {
       );
     });
 
-    test('an upstream MeTube answers 404', () async {
+    test('an upstream Kill-Tube answers 404', () async {
       final (client, _) = _makeClient((_) => _json('', status: 404));
       expect(
         () => client.setTags(['u1'], ['a']),

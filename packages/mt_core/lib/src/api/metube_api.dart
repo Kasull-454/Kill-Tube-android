@@ -5,10 +5,10 @@ import '../models/history_response.dart';
 import '../models/quality.dart';
 import '../models/server_version.dart';
 
-/// The abstract MeTube server contract. [MeTubeApiClient] is the only
+/// The abstract Kill-Tube server contract. [KillTubeApiClient] is the only
 /// production implementation (rule 1); the interface exists so the engine
 /// tests can fake a server.
-abstract interface class MeTubeApi {
+abstract interface class KillTubeApi {
   Future<void> testConnection({Duration? timeout});
   Future<HistoryResponse> fetchHistory();
 
@@ -40,7 +40,7 @@ abstract interface class MeTubeApi {
   /// **What the server says it is** (§2.6), or null when it will not say.
   ///
   /// Outside the download pipeline: nothing depends on the answer, and
-  /// every reason for not getting one — an older MeTube with no such
+  /// every reason for not getting one — an older Kill-Tube with no such
   /// endpoint, an image built by hand that reports `dev`, a deployment that
   /// does not expose it — is ordinary rather than an error. Hence null
   /// instead of a throw: "unknown" is a state the interface shows, not a
@@ -58,7 +58,7 @@ abstract interface class MeTubeApi {
   /// **The channels the server watches** (§2.7), or null when this server
   /// has no such endpoint.
   ///
-  /// Null is not an empty list: an older MeTube answers 404, and the
+  /// Null is not an empty list: an older Kill-Tube answers 404, and the
   /// difference between "no subscriptions yet" and "this server cannot do
   /// subscriptions" is the difference between an empty screen and no
   /// screen at all.

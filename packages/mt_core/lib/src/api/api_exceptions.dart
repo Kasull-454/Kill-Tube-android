@@ -30,11 +30,11 @@ final class AuthFailureException extends MTApiException {
 
 /// A 200 response that is not JSON carrying both `done` and `queue`,
 /// usually HTML.
-final class NotMeTubeServerException extends MTApiException {
-  const NotMeTubeServerException([super.detail]);
+final class NotKillTubeServerException extends MTApiException {
+  const NotKillTubeServerException([super.detail]);
 }
 
-/// 404: the address responds, but there is no MeTube API on it.
+/// 404: the address responds, but there is no Kill-Tube API on it.
 final class NoApiException extends MTApiException {
   const NoApiException([super.detail]);
 }

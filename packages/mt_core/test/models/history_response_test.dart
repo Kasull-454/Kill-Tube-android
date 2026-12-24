@@ -38,15 +38,15 @@ void main() {
       expect(r.active, hasLength(3));
     });
 
-    test('looksLikeMeTube requires both done and queue in a map', () {
+    test('looksLikeKillTube requires both done and queue in a map', () {
       expect(
-        HistoryResponse.looksLikeMeTube({'done': [], 'queue': []}),
+        HistoryResponse.looksLikeKillTube({'done': [], 'queue': []}),
         isTrue,
       );
-      expect(HistoryResponse.looksLikeMeTube({'done': []}), isFalse);
-      expect(HistoryResponse.looksLikeMeTube('<html></html>'), isFalse);
-      expect(HistoryResponse.looksLikeMeTube(null), isFalse);
-      expect(HistoryResponse.looksLikeMeTube([]), isFalse);
+      expect(HistoryResponse.looksLikeKillTube({'done': []}), isFalse);
+      expect(HistoryResponse.looksLikeKillTube('<html></html>'), isFalse);
+      expect(HistoryResponse.looksLikeKillTube(null), isFalse);
+      expect(HistoryResponse.looksLikeKillTube([]), isFalse);
     });
   });
 }

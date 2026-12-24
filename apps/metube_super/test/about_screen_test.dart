@@ -9,13 +9,13 @@ import 'device_matrix.dart';
 /// **The About screen after open-sourcing (field report 2026-09-09).**
 ///
 /// It said "all rights reserved", named neither the licence nor the absence
-/// of any affiliation with the MeTube project, and printed the build number
+/// of any affiliation with the Kill-Tube project, and printed the build number
 /// `+1` in the user's face.
 void main() {
   setUp(
     () => PackageInfo.setMockInitialValues(
-      appName: 'MeTube Super',
-      packageName: 'com.yasir.metubesuper',
+      appName: 'Kill-Tube',
+      packageName: 'com.kasull.killtube',
       version: '2.0.0',
       buildNumber: '7',
       buildSignature: '',
@@ -71,7 +71,7 @@ void main() {
 
     expect(find.text('sagheerys/metube-mobile'), findsOneWidget);
     expect(find.text('metube-mobile/issues'), findsOneWidget);
-    expect(find.text('MeTube'), findsOneWidget);
+    expect(find.text('Kill-Tube server'), findsOneWidget);
     expect(find.text('yt-dlp'), findsOneWidget);
   });
 

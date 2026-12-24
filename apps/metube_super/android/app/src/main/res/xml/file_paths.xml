@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The shared-storage root. Only the app's own files under
-     Download/MeTube_* are ever shared, and permission is granted for the one
+     Download/Kill-Tube* are ever shared, and permission is granted for the one
      file named in each call. -->
 <paths>
     <external-path name="shared" path="." />

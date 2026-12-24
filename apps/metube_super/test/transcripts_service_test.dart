@@ -170,7 +170,7 @@ void main() {
   });
 
   test('the history the screens read never holds a subtitles job', () async {
-    final api = MeTubeApiClient(
+    final api = KillTubeApiClient(
       config: ServerConfig(baseUrl: 'https://srv.example.com'),
       dio: Dio()
         ..httpClientAdapter = _HistoryAdapter({
@@ -218,9 +218,9 @@ void main() {
   });
 }
 
-/// A MeTube server that answers subtitles jobs at once: each finishes as a
+/// A Kill-Tube server that answers subtitles jobs at once: each finishes as a
 /// `done` entry named for its language, and is gone once deleted.
-class _FakeServer implements MeTubeApi {
+class _FakeServer implements KillTubeApi {
   int historyReads = 0;
   final captionsAsked = <String>[];
   final texts = <String, String>{};

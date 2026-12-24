@@ -22,7 +22,7 @@ class DownloadPoller {
     this.networkTolerance = 0,
   });
 
-  final MeTubeApi api;
+  final KillTubeApi api;
   final Duration pollInterval;
   final int maxAttempts;
 

@@ -11,7 +11,7 @@ import 'widgets/subscription_card.dart';
 
 /// **Channels the server follows** (Super only).
 ///
-/// Nothing here runs on the phone. MeTube keeps the list, checks it on its
+/// Nothing here runs on the phone. Kill-Tube keeps the list, checks it on its
 /// own schedule and downloads what is new; this screen is a remote control
 /// for that list, and whatever the server fetches reaches the library
 /// through `/history` like any other download.
@@ -65,7 +65,7 @@ class SubscriptionsScreen extends ConsumerWidget {
     );
   }
 
-  /// **The one case that is not an error and not an empty list**: a MeTube
+  /// **The one case that is not an error and not an empty list**: a Kill-Tube
   /// older than subscriptions. Saying so, with what to do about it, is
   /// worth more than a settings entry that quietly disappears.
   Widget _unsupported(BuildContext context) {

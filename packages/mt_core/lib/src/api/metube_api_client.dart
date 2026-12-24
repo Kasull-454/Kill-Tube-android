@@ -13,7 +13,7 @@ import '../urls/url_kit.dart';
 import 'api_exceptions.dart';
 import 'metube_api.dart';
 
-/// Connection settings for a MeTube server. The URL is normalised by
+/// Connection settings for a Kill-Tube server. The URL is normalised by
 /// stripping trailing slashes.
 class ServerConfig {
   ServerConfig({required String baseUrl, this.username, this.password})
@@ -46,11 +46,11 @@ class ServerConfig {
   int get hashCode => Object.hash(baseUrl, username, password);
 }
 
-/// The one MeTube client. **All** network traffic towards the server goes
+/// The one Kill-Tube client. **All** network traffic towards the server goes
 /// through here (rule 1). Every endpoint follows `docs/SERVER-API.md` §2
 /// exactly.
-class MeTubeApiClient implements MeTubeApi {
-  MeTubeApiClient({required this.config, Dio? dio}) : _dio = dio ?? Dio() {
+class KillTubeApiClient implements KillTubeApi {
+  KillTubeApiClient({required this.config, Dio? dio}) : _dio = dio ?? Dio() {
     _dio.options = BaseOptions(
       connectTimeout: MTConstants.connectTimeout,
       receiveTimeout: MTConstants.receiveTimeout,
@@ -90,8 +90,8 @@ class MeTubeApiClient implements MeTubeApi {
       ),
     );
     final decoded = _decode(response);
-    if (!HistoryResponse.looksLikeMeTube(decoded)) {
-      throw const NotMeTubeServerException();
+    if (!HistoryResponse.looksLikeKillTube(decoded)) {
+      throw const NotKillTubeServerException();
     }
   }
 
@@ -102,8 +102,8 @@ class MeTubeApiClient implements MeTubeApi {
       () => _dio.get<String>('${config.baseUrl}/history'),
     );
     final decoded = _decode(response);
-    if (!HistoryResponse.looksLikeMeTube(decoded)) {
-      throw const NotMeTubeServerException();
+    if (!HistoryResponse.looksLikeKillTube(decoded)) {
+      throw const NotKillTubeServerException();
     }
     return HistoryResponse.fromJson(Map<String, dynamic>.from(decoded as Map));
   }
@@ -111,7 +111,7 @@ class MeTubeApiClient implements MeTubeApi {
   /// §2.6: what the server says it is, or **null for every reason it might
   /// not say**.
   ///
-  /// Older MeTubes have no such endpoint (404), a proxy may answer with an
+  /// Older servers have no such endpoint (404), a proxy may answer with an
   /// HTML page, and an image built by hand reports `dev`. None of those is
   /// a fault worth a message: the status card shows "unknown" and the rest
   /// of the app never asks. So this swallows its errors rather than
@@ -137,7 +137,7 @@ class MeTubeApiClient implements MeTubeApi {
   /// **The name of the compatibility preset defined on the server**
   /// (measured 2026-09-08).
   ///
-  /// `codec:h264` alone is not enough for Facebook: MeTube's format chain
+  /// `codec:h264` alone is not enough for Facebook: Kill-Tube's format chain
   /// has three steps and the middle one carries **no codec filter**:
   /// `bestvideo[h264]+ba`, then `bestvideo+ba`, then `best`. Facebook's
   /// separate formats are all av01, so the first step fails and the
@@ -169,7 +169,7 @@ class MeTubeApiClient implements MeTubeApi {
   /// with it**, measured twice: without it the record comes back
   /// `codec:auto` with an av1 file; with it, `codec:h264` and an **h264
   /// Main / aac LC** file. So all three go together or none do, which is
-  /// exactly the set MeTube's own interface sends.
+  /// exactly the set Kill-Tube's own interface sends.
   ///
   /// **Never sent with `audio`**: `format:mp4` on an audio path changes the
   /// requested container. [compatPreset] covers what `codec` cannot.
@@ -262,7 +262,7 @@ class MeTubeApiClient implements MeTubeApi {
   };
 
   /// §2.7: the channels this server watches, or **null when it cannot
-  /// watch any** — an older MeTube has no such endpoint.
+  /// watch any** — an older Kill-Tube has no such endpoint.
   ///
   /// Like [fetchVersion] this swallows its errors, and for the same
   /// reason: the answer decides whether a screen exists at all, and an
@@ -440,7 +440,7 @@ class MeTubeApiClient implements MeTubeApi {
   /// §2.8: **does the server hold cookies at all**, or null when it
   /// cannot say.
   ///
-  /// Null like [fetchVersion]: an older MeTube has no such endpoint, and
+  /// Null like [fetchVersion]: an older Kill-Tube has no such endpoint, and
   /// the difference between "no cookies" and "this server cannot tell
   /// you" is the difference between offering a delete button and not.
   @override
@@ -580,7 +580,7 @@ class MeTubeApiClient implements MeTubeApi {
   /// the canonicalUrl from `/history`. [mode] is `set` (replace), `add` or
   /// `remove`. Returns each item's tags as the server stored them.
   ///
-  /// An upstream MeTube has no `/tags` and answers 404, which surfaces as
+  /// An upstream Kill-Tube has no `/tags` and answers 404, which surfaces as
   /// [NoApiException]: the caller keeps the tags on the phone instead.
   Future<Map<String, List<String>>> setTags(
     List<String> canonicalUrls,
@@ -728,7 +728,7 @@ class MeTubeApiClient implements MeTubeApi {
   // Internals.
 
   /// Defensive JSON decoding: HTML or broken text means this is not a
-  /// MeTube
+  /// Kill-Tube
   /// server.
   Future<Response<String>> _request(
     Future<Response<String>> Function() send,
@@ -753,10 +753,10 @@ class MeTubeApiClient implements MeTubeApi {
   }
 
   /// Defensive JSON decoding: HTML or broken text means this is not a
-  /// MeTube server.
+  /// Kill-Tube server.
   dynamic _decode(Response<String> response) {
     final decoded = _tryDecode(response.data);
-    if (decoded == null) throw const NotMeTubeServerException();
+    if (decoded == null) throw const NotKillTubeServerException();
     return decoded;
   }
 

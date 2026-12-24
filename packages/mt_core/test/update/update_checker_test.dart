@@ -12,7 +12,7 @@ String release({
   List<Map<String, Object?>>? assets,
 }) => json.encode({
   'tag_name': tag,
-  'name': 'MeTube Mobile $tag',
+  'name': 'Kill-Tube Mobile $tag',
   'body': 'إصلاحات وتحسينات',
   'draft': draft,
   'prerelease': prerelease,
@@ -22,12 +22,12 @@ String release({
       assets ??
       [
         {
-          'name': 'MeTube-Lite-$tag.apk',
+          'name': 'Kill-Tube-Lite-$tag.apk',
           'browser_download_url': 'https://x/lite.apk',
           'size': 21000000,
         },
         {
-          'name': 'MeTube-Super-$tag.apk',
+          'name': 'Kill-Tube-Super-$tag.apk',
           'browser_download_url': 'https://x/super.apk',
           'size': 24000000,
         },
@@ -61,7 +61,7 @@ void main() {
       final body = release(
         assets: [
           {
-            'name': 'MeTube-Lite-v2.1.0.apk',
+            'name': 'Kill-Tube-Lite-v2.1.0.apk',
             'browser_download_url': 'https://x/lite.apk',
             'size': 1,
           },
@@ -79,7 +79,7 @@ void main() {
             'size': 5,
           },
           {
-            'name': 'MeTube-Super-v2.1.0.apk',
+            'name': 'Kill-Tube-Super-v2.1.0.apk',
             'browser_download_url': 'https://x/super.apk',
             'size': 7,
           },

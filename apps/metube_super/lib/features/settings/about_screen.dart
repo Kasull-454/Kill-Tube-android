@@ -9,7 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 /// **Updated 2026-09-09 with the open-sourcing**: the screen used to say
 /// "all rights reserved", which is the literal opposite of GPL-3.0, and
 /// named neither the licence nor the absence of any affiliation with the
-/// MeTube project. The licence expects the user to find the copyright
+/// Kill-Tube project. The licence expects the user to find the copyright
 /// notice and the warranty disclaimer **inside the program**, not in the
 /// repository alone.
 class AboutScreen extends StatelessWidget {
@@ -19,7 +19,7 @@ class AboutScreen extends StatelessWidget {
   static const String _x = 'https://x.com/Sagheer700';
   static const String _repo = 'https://github.com/sagheerys/metube-mobile';
   static const String _issues = '$_repo/issues';
-  static const String _metube = 'https://github.com/alexta69/metube';
+  static const String _metube = 'https://github.com/Kasull-454/Kill-Tube';
   static const String _ytdlp = 'https://github.com/yt-dlp/yt-dlp';
 
   @override
@@ -120,7 +120,7 @@ class AboutScreen extends StatelessWidget {
           MTSectionHeader(title: l10n.builtWith),
           _LinkTile(
             icon: Icons.dns_outlined,
-            title: 'MeTube',
+            title: 'Kill-Tube server',
             subtitle: l10n.metubeCredit,
             url: _metube,
             ltrSubtitle: false,

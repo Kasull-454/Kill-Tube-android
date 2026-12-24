@@ -64,7 +64,7 @@ void main() {
     ResponseBody Function(RequestOptions) handler,
   ) {
     adapter = _Adapter(handler);
-    final api = MeTubeApiClient(
+    final api = KillTubeApiClient(
       config: ServerConfig(baseUrl: 'https://srv.example.com'),
       dio: Dio()..httpClientAdapter = adapter,
     );
@@ -153,13 +153,13 @@ void main() {
   );
 
   testWidgets(
-    'an older MeTube answering 404 explains itself instead of showing an '
+    'an older Kill-Tube answering 404 explains itself instead of showing an '
     'empty list nobody could fill',
     (tester) async {
       await open(tester, (_) => _json('not found', status: 404));
 
       expect(
-        find.text('This MeTube is older than subscriptions'),
+        find.text('This Kill-Tube is older than subscriptions'),
         findsOneWidget,
       );
       // **No way in**: the button would post to an endpoint that is not

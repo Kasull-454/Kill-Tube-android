@@ -19,7 +19,7 @@ List<String> cookiesIn(List<int>? merged) => const LineSplitter()
 void main() {
   group('CookieFiles.merge — one file for a server that keeps only one', () {
     test('two platforms picked together both survive: the reason this '
-        'exists, because MeTube replaces its cookies file whole', () {
+        'exists, because Kill-Tube replaces its cookies file whole', () {
       final merged = CookieFiles.merge([
         file([row('.youtube.com', 'SID', 'y1')]),
         file([row('.vimeo.com', 'vuid', 'v1')]),

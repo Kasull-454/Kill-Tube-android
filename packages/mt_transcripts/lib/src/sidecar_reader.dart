@@ -27,7 +27,7 @@ class SidecarResult {
 
 /// Subtitles the server wrote **beside** a clip, read back from `/download`.
 ///
-/// A MeTube whose `YTDL_OPTIONS` carries `writesubtitles` (docs/SERVER-SETUP.md
+/// A Kill-Tube whose `YTDL_OPTIONS` carries `writesubtitles` (docs/SERVER-SETUP.md
 /// shows the line) has yt-dlp save each clip's subtitles next to its file,
 /// whoever asked for the clip: the app, a subscription, the web page. That
 /// covers what [CaptionsFetcher] cannot: it only acts before a clip the app
@@ -36,7 +36,7 @@ class SidecarResult {
 ///
 /// yt-dlp names the subtitle file after the media file, with the extension
 /// replaced by `<track>.<format>`, so the name is derived from the clip's
-/// `filename` in `/history`. Measured on a real server (MeTube 2026.09.25)
+/// `filename` in `/history`. Measured on a real server (Kill-Tube 2026.09.25)
 /// for a video and for an audio download alike: `Me at the zoo
 /// [jNQXAC9IVRw].en.vtt` beside the `.webm` and beside the `.m4a`.
 ///
@@ -48,7 +48,7 @@ class SidecarResult {
 class SidecarReader {
   const SidecarReader(this.api, {this.listing});
 
-  final MeTubeApi api;
+  final KillTubeApi api;
   final SidecarListing? listing;
 
   /// The names the file can have when the track is the plain language,

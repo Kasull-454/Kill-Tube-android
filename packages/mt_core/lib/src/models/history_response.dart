@@ -40,8 +40,8 @@ class HistoryResponse {
   );
 
   /// The discovery check (§2.1): a map carrying both `done` and `queue`.
-  /// Anything else is not a MeTube server, an HTML response for example.
-  static bool looksLikeMeTube(dynamic decoded) =>
+  /// Anything else is not a Kill-Tube server, an HTML response for example.
+  static bool looksLikeKillTube(dynamic decoded) =>
       decoded is Map &&
       decoded.containsKey('done') &&
       decoded.containsKey('queue');

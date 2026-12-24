@@ -54,7 +54,7 @@ void main() {
 
   ProviderContainer containerWith(int status, MediaProbe probe) {
     final dio = Dio()..httpClientAdapter = _StatusAdapter(status);
-    final api = MeTubeApiClient(
+    final api = KillTubeApiClient(
       config: ServerConfig(baseUrl: 'https://srv.example.com'),
       dio: dio,
     );

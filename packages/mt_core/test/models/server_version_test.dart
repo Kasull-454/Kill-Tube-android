@@ -1,13 +1,13 @@
 import 'package:mt_core/mt_core.dart';
 import 'package:test/test.dart';
 
-/// **§2.6, read from MeTube's own source 2026-09-19.** The endpoint exists
+/// **§2.6, read from Kill-Tube's own source 2026-09-19.** The endpoint exists
 /// (`app/main.py`), the official image stamps the build date into
 /// `METUBE_VERSION`, and the GitHub release tags are the same dated shape —
 /// so "is there a newer one" is a string comparison and nothing more.
 ///
 /// The care here is all about **refusing to answer** rather than answering:
-/// a hand-built image says `dev`, an older MeTube 404s, and a proxy may
+/// a hand-built image says `dev`, an older Kill-Tube 404s, and a proxy may
 /// return an HTML page. Each of those must come out as "unknown", because
 /// the alternative is telling someone their server is out of date when it
 /// is not.

@@ -198,7 +198,7 @@ void main() {
       // Builds the file with exactly the old BackupHelper layout.
       final legacyKey = BackupCrypto.generateKeyBase64();
       final legacyPayload = json.encode({
-        'app': 'MeTube Lite',
+        'app': 'Kill-Tube Lite',
         'version': '2.0.0',
         'backupDate': '2025-12-01T10:00:00.000',
         'settings': {
@@ -217,7 +217,7 @@ void main() {
           {
             'name': 'قديمة',
             'createdAt': '2025-01-01T00:00:00',
-            'videoPaths': ['/storage/emulated/0/Download/MeTube_Lite/a.mp4'],
+            'videoPaths': ['/storage/emulated/0/Download/Kill-Tube_Lite/a.mp4'],
           },
         ],
         'stats': {'totalVideos': 1},
@@ -263,7 +263,7 @@ void main() {
       await service.importFromString(
         BackupCrypto.encrypt(
           plaintext: json.encode({
-            'app': 'MeTube Lite',
+            'app': 'Kill-Tube Lite',
             'settings': {'playMode': 1},
             'playbackPositions': {
               'https://youtu.be/abc': '12',
@@ -289,7 +289,7 @@ void main() {
       await secrets.write(SecretKeys.backupAesKey, key);
       final file = BackupCrypto.encrypt(
         plaintext: json.encode({
-          'app': 'MeTube Lite',
+          'app': 'Kill-Tube Lite',
           'settings': {'videoQuality': '4k'},
         }),
         keyBase64: key,
@@ -306,7 +306,7 @@ void main() {
       await secrets.write(SecretKeys.backupAesKey, key);
       final file = BackupCrypto.encrypt(
         plaintext: json.encode({
-          'app': 'MeTube Super',
+          'app': 'Kill-Tube',
           'version': '1.0.0',
           'prefs': {
             'server_url': {'t': 's', 'v': 'https://truenas.local:8081'},
@@ -340,7 +340,7 @@ void main() {
         await secrets.write(SecretKeys.backupAesKey, key);
         await service.importFromString(
           BackupCrypto.encrypt(
-            plaintext: json.encode({'app': 'MeTube Super', 'prefs': prefs}),
+            plaintext: json.encode({'app': 'Kill-Tube', 'prefs': prefs}),
             keyBase64: key,
             header: BackupCrypto.headerLegacySuper,
           ),

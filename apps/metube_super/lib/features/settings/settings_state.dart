@@ -194,7 +194,7 @@ class SettingsNotifier extends Notifier<SuperSettings> {
       username: username,
       password: password,
     );
-    final client = MeTubeApiClient(config: config);
+    final client = KillTubeApiClient(config: config);
     try {
       await client.testConnection();
     } finally {

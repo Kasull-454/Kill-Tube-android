@@ -52,7 +52,7 @@ class DownloadEngine {
        _transfer = transfer ?? Transfer(api: api),
        _matcher = HistoryMatcher(api);
 
-  final MeTubeApi api;
+  final KillTubeApi api;
   final DeletePolicy policy;
   final SavePathBuilder savePathBuilder;
   final Duration pollInterval;
@@ -96,7 +96,7 @@ class DownloadEngine {
 
   /// **Playback compatibility** (field report 2026-09-03): asked on every
   /// add, requesting H.264/AAC instead of whatever the server picks (AV1 or
-  /// VP9). See [MeTubeApiClient.add]. Read **at add time** like [pullGate],
+  /// VP9). See [KillTubeApiClient.add]. Read **at add time** like [pullGate],
   /// on purpose, so toggling the setting does not require rebuilding the
   /// engine.
   final bool Function()? compatibleVideo;
@@ -123,7 +123,7 @@ class DownloadEngine {
   final Map<String, Set<String>> _snapshots = {};
 
   /// The whole server as it was before the add, per task, so the poller can
-  /// name the item by the key MeTube filed it under. Null when the history
+  /// name the item by the key Kill-Tube filed it under. Null when the history
   /// could not be read, which simply means matching stays as it was.
   final Map<String, Map<String, String>?> _fingerprints = {};
 

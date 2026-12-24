@@ -15,7 +15,7 @@ import 'library_providers.dart';
 import 'quality_cache.dart';
 
 /// Super's "offline" media folder (§5.3).
-const superMediaDir = '/storage/emulated/0/Download/MeTube_Super';
+const superMediaDir = '/storage/emulated/0/Download/Kill-Tube';
 
 /// The `detail` marker that distinguishes a "Wi-Fi only" refusal from a
 /// real network outage; `errorText` reads it to show the right message.
@@ -35,7 +35,7 @@ class LibraryActions {
 
   final Ref _ref;
 
-  MeTubeApiClient get _api {
+  KillTubeApiClient get _api {
     final api = _ref.read(apiClientProvider);
     if (api == null) throw const NetworkException('no server configured');
     return api;

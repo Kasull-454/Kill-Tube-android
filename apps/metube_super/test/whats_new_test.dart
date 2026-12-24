@@ -23,13 +23,13 @@ A feature release.
 ## Added
 
 - **Read along while you listen.**
-- **MeTube Lite: a family thing.**
+- **Kill-Tube Lite: a family thing.**
 
 ## Which file
 
 | | |
 |---|---|
-| **MeTube-Super-2.3.0.apk** | The server owner's build. |
+| **Kill-Tube-Super-2.3.0.apk** | The server owner's build. |
 
 ---
 
@@ -45,7 +45,7 @@ void main() {
   setUp(() {
     store = MemoryKeyValueStore();
     PackageInfo.setMockInitialValues(
-      appName: 'MeTube',
+      appName: 'Kill-Tube',
       packageName: 'com.yasir.test',
       version: '2.0.0',
       buildNumber: '1',
@@ -68,7 +68,7 @@ void main() {
                     'body': 'Newer notes',
                     'assets': [
                       {
-                        'name': 'MeTube-Super-v9.9.9.apk',
+                        'name': 'Kill-Tube-Super-v9.9.9.apk',
                         'browser_download_url': 'https://example.invalid/a',
                       },
                     ],

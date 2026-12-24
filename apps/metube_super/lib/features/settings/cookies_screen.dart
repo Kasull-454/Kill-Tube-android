@@ -9,7 +9,7 @@ import '../shared/error_report.dart';
 import 'widgets/help_button.dart';
 
 /// Whether the server holds cookies — null while unknown, and null again
-/// for a MeTube too old to answer (§2.8).
+/// for a Kill-Tube too old to answer (§2.8).
 final cookieStatusProvider = FutureProvider<bool?>((ref) async {
   final api = ref.watch(apiClientProvider);
   return api?.hasCookies();
@@ -141,7 +141,7 @@ class _CookiesScreenState extends ConsumerState<CookiesScreen> {
                   child: Text(switch (has) {
                     true => l10n.cookiesPresent,
                     false => l10n.cookiesAbsent,
-                    // A MeTube too old to answer, or one that has not
+                    // A Kill-Tube too old to answer, or one that has not
                     // answered yet. "Unknown" is shown rather than
                     // guessed at, exactly as with the version (§2.6).
                     null => l10n.cookiesUnknown,

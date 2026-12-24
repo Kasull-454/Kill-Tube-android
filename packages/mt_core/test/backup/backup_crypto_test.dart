@@ -28,7 +28,7 @@ void main() {
     test('an unknown header raises BackupFormatException: no json.decode before decrypting', () {
       expect(
         () => BackupCrypto.decrypt(
-          contents: '{"app": "MeTube Lite"}',
+          contents: '{"app": "Kill-Tube Lite"}',
           keyBase64: BackupCrypto.generateKeyBase64(),
         ),
         throwsA(isA<BackupFormatException>()),

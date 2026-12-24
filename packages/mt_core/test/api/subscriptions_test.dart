@@ -27,12 +27,12 @@ class _FakeAdapter implements HttpClientAdapter {
   void close({bool force = false}) {}
 }
 
-(MeTubeApiClient, _FakeAdapter) _makeClient(
+(KillTubeApiClient, _FakeAdapter) _makeClient(
   ResponseBody Function(RequestOptions) handler,
 ) {
   final adapter = _FakeAdapter(handler);
   final dio = Dio()..httpClientAdapter = adapter;
-  final client = MeTubeApiClient(
+  final client = KillTubeApiClient(
     config: ServerConfig(baseUrl: 'https://metube.example.com'),
     dio: dio,
   );
@@ -153,7 +153,7 @@ void main() {
       expect(adapter.requests.single.path, contains('/subscriptions'));
     });
 
-    test('an older MeTube answering 404 gives NULL, not an empty list: the '
+    test('an older Kill-Tube answering 404 gives NULL, not an empty list: the '
         'screen must be hidden rather than shown empty', () async {
       final (client, _) = _makeClient((o) => _json('not found', status: 404));
       expect(await client.fetchSubscriptions(), isNull);

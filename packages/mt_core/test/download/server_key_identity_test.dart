@@ -6,7 +6,7 @@ import 'fake_api.dart';
 /// **Following the item by the key the server filed it under**.
 ///
 /// Three field reports in two days had one shape: the clip downloaded
-/// perfectly and the app never noticed, because MeTube files an item under
+/// perfectly and the app never noticed, because Kill-Tube files an item under
 /// the URL yt-dlp ended at and we were watching the URL we sent. Reddit's
 /// share links, then Vimeo's author-page links — and each fix was one more
 /// platform on a list, never the end of the list.

@@ -17,7 +17,7 @@ class MTLocalizationsIt extends MTLocalizations {
 
   @override
   String get aboutDescriptionLite =>
-      'Un\'app leggera e veloce che scarica video da molte piattaforme tramite il tuo server MeTube, li porta sul dispositivo e poi ripulisce il server, con player e playlist integrati.';
+      'Un\'app leggera e veloce che scarica video da molte piattaforme tramite il tuo server Kill-Tube, li porta sul dispositivo e poi ripulisce il server, con player e playlist integrati.';
 
   @override
   String get aboutDescriptionSuper =>
@@ -348,7 +348,7 @@ class MTLocalizationsIt extends MTLocalizations {
       'Il file supera 1 MB, più di quanto il server accetti.';
 
   @override
-  String get cookiesUnknown => 'Questo MeTube non sa dire se ha i cookie';
+  String get cookiesUnknown => 'Questo Kill-Tube non sa dire se ha i cookie';
 
   @override
   String get cookiesUpload => 'Scegli i file dei cookie';
@@ -457,7 +457,7 @@ class MTLocalizationsIt extends MTLocalizations {
 
   @override
   String get disclaimerText =>
-      'Questa app è un client per il server MeTube. Lo sviluppatore non è responsabile dell\'uso che ne fanno gli utenti. Rispetta le leggi sul diritto d\'autore e i termini di servizio delle piattaforme.';
+      'Questa app è un client per il server Kill-Tube. Lo sviluppatore non è responsabile dell\'uso che ne fanno gli utenti. Rispetta le leggi sul diritto d\'autore e i termini di servizio delle piattaforme.';
 
   @override
   String get dismiss => 'Chiudi';
@@ -526,10 +526,10 @@ class MTLocalizationsIt extends MTLocalizations {
   String get errNetwork => 'Impossibile raggiungere il server';
 
   @override
-  String get errNoApi => 'L\'indirizzo risponde ma non ha l\'API di MeTube';
+  String get errNoApi => 'L\'indirizzo risponde ma non ha l\'API di Kill-Tube';
 
   @override
-  String get errNotMeTube => 'Questo indirizzo non è un server MeTube';
+  String get errNotKillTube => 'Questo indirizzo non è un server Kill-Tube';
 
   @override
   String get errPlatformBlocked =>
@@ -850,7 +850,7 @@ class MTLocalizationsIt extends MTLocalizations {
 
   @override
   String get noServerMessage =>
-      'Inserisci l\'indirizzo del tuo server MeTube nelle Impostazioni per iniziare a scaricare';
+      'Inserisci l\'indirizzo del tuo server Kill-Tube nelle Impostazioni per iniziare a scaricare';
 
   @override
   String get noServerTitle => 'Ancora nessun server';
@@ -866,7 +866,7 @@ class MTLocalizationsIt extends MTLocalizations {
 
   @override
   String get notAffiliated =>
-      'Client non ufficiale: non affiliato al progetto MeTube né a yt-dlp, e non approvato da loro.';
+      'Kill-Tube è un fork personale non ufficiale: non affiliato né approvato dagli autori delle app e del server da cui deriva, né da yt-dlp.';
 
   @override
   String get nothingHereYet => 'Ancora niente qui';
@@ -1195,7 +1195,7 @@ class MTLocalizationsIt extends MTLocalizations {
 
   @override
   String get serverKeepsFilesBody =>
-      'La voce della cronologia viene rimossa ma il file resta su disco, e il server si riempie. Imposta DELETE_FILE_ON_TRASHCAN=true sul container di MeTube.';
+      'La voce della cronologia viene rimossa ma il file resta su disco, e il server si riempie. Imposta DELETE_FILE_ON_TRASHCAN=true sul container di Kill-Tube.';
 
   @override
   String get serverKeepsFilesTitle => 'Il tuo server non elimina i file';
@@ -1229,11 +1229,11 @@ class MTLocalizationsIt extends MTLocalizations {
       'I video salvati su questo telefono si possono ancora riprodurre.';
 
   @override
-  String get serverUrl => 'URL del server (MeTube)';
+  String get serverUrl => 'URL del server (Kill-Tube)';
 
   @override
   String get serverUrlHelpBody =>
-      'L\'indirizzo del tuo server MeTube, per esempio http://192.168.1.10:8081. Usa l\'IP della rete locale per l\'HTTP semplice a casa, o un indirizzo HTTPS (per esempio un Cloudflare Tunnel) per l\'accesso da fuori.';
+      'L\'indirizzo del tuo server Kill-Tube, per esempio http://192.168.1.10:8081. Usa l\'IP della rete locale per l\'HTTP semplice a casa, o un indirizzo HTTPS (per esempio un Cloudflare Tunnel) per l\'accesso da fuori.';
 
   @override
   String get serverUrlHelpTitle => 'Informazioni sull\'URL del server';
@@ -1246,7 +1246,7 @@ class MTLocalizationsIt extends MTLocalizations {
 
   @override
   String serverVersionLabel(String version) {
-    return 'MeTube $version';
+    return 'Kill-Tube $version';
   }
 
   @override
@@ -1375,11 +1375,11 @@ class MTLocalizationsIt extends MTLocalizations {
 
   @override
   String get subscriptionsUnsupported =>
-      'Questo MeTube è più vecchio delle iscrizioni';
+      'Questo Kill-Tube è più vecchio delle iscrizioni';
 
   @override
   String get subscriptionsUnsupportedBody =>
-      'Aggiorna il container di MeTube a una versione con le iscrizioni ai canali, poi torna qui. Il resto dell\'app non cambia.';
+      'Aggiorna il container di Kill-Tube a una versione con le iscrizioni ai canali, poi torna qui. Il resto dell\'app non cambia.';
 
   @override
   String get tagActionsHint =>
@@ -1726,5 +1726,5 @@ class MTLocalizationsIt extends MTLocalizations {
   String get yourTags => 'I tuoi tag';
 
   @override
-  String get ytdlpCredit => 'Il downloader usato da MeTube';
+  String get ytdlpCredit => 'Il downloader usato da Kill-Tube';
 }

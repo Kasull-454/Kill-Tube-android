@@ -115,7 +115,7 @@ abstract class MTLocalizations {
   /// No description provided for @aboutDescriptionLite.
   ///
   /// In en, this message translates to:
-  /// **'A light, fast app that downloads videos from many platforms through your MeTube server, pulls them to your device and cleans the server afterwards — with a built-in player and playlists.'**
+  /// **'A light, fast app that downloads videos from many platforms through your Kill-Tube server, pulls them to your device and cleans the server afterwards — with a built-in player and playlists.'**
   String get aboutDescriptionLite;
 
   /// No description provided for @aboutDescriptionSuper.
@@ -691,7 +691,7 @@ abstract class MTLocalizations {
   /// No description provided for @cookiesUnknown.
   ///
   /// In en, this message translates to:
-  /// **'This MeTube cannot say whether it has cookies'**
+  /// **'This Kill-Tube cannot say whether it has cookies'**
   String get cookiesUnknown;
 
   /// No description provided for @cookiesUpload.
@@ -877,7 +877,7 @@ abstract class MTLocalizations {
   /// No description provided for @disclaimerText.
   ///
   /// In en, this message translates to:
-  /// **'This app is a client for MeTube server. The developer is not responsible for how users utilize this tool. Please respect copyright laws and terms of service of content platforms.'**
+  /// **'This app is a client for Kill-Tube server. The developer is not responsible for how users utilize this tool. Please respect copyright laws and terms of service of content platforms.'**
   String get disclaimerText;
 
   /// No description provided for @dismiss.
@@ -1009,14 +1009,14 @@ abstract class MTLocalizations {
   /// No description provided for @errNoApi.
   ///
   /// In en, this message translates to:
-  /// **'The address responds but has no MeTube API'**
+  /// **'The address responds but has no Kill-Tube API'**
   String get errNoApi;
 
-  /// No description provided for @errNotMeTube.
+  /// No description provided for @errNotKillTube.
   ///
   /// In en, this message translates to:
-  /// **'This address is not a MeTube server'**
-  String get errNotMeTube;
+  /// **'This address is not a Kill-Tube server'**
+  String get errNotKillTube;
 
   /// No description provided for @errPlatformBlocked.
   ///
@@ -1555,7 +1555,7 @@ abstract class MTLocalizations {
   /// No description provided for @noServerMessage.
   ///
   /// In en, this message translates to:
-  /// **'Enter your MeTube server address in Settings to start downloading'**
+  /// **'Enter your Kill-Tube server address in Settings to start downloading'**
   String get noServerMessage;
 
   /// No description provided for @noServerTitle.
@@ -1585,7 +1585,7 @@ abstract class MTLocalizations {
   /// No description provided for @notAffiliated.
   ///
   /// In en, this message translates to:
-  /// **'Unofficial client — not affiliated with the MeTube project or yt-dlp, and not endorsed by them.'**
+  /// **'Kill-Tube is an unofficial personal fork — not affiliated with or endorsed by the authors of the apps and server it derives from, nor by yt-dlp.'**
   String get notAffiliated;
 
   /// No description provided for @nothingHereYet.
@@ -2143,7 +2143,7 @@ abstract class MTLocalizations {
   /// No description provided for @serverKeepsFilesBody.
   ///
   /// In en, this message translates to:
-  /// **'The history entry is removed but the file stays on disk, so the server fills up. Set DELETE_FILE_ON_TRASHCAN=true on the MeTube container.'**
+  /// **'The history entry is removed but the file stays on disk, so the server fills up. Set DELETE_FILE_ON_TRASHCAN=true on the Kill-Tube container.'**
   String get serverKeepsFilesBody;
 
   /// No description provided for @serverKeepsFilesTitle.
@@ -2191,13 +2191,13 @@ abstract class MTLocalizations {
   /// No description provided for @serverUrl.
   ///
   /// In en, this message translates to:
-  /// **'Server URL (MeTube)'**
+  /// **'Server URL (Kill-Tube)'**
   String get serverUrl;
 
   /// No description provided for @serverUrlHelpBody.
   ///
   /// In en, this message translates to:
-  /// **'The address of your MeTube server, e.g. http://192.168.1.10:8081. Use the LAN IP for plain HTTP at home, or an HTTPS address (e.g. a Cloudflare Tunnel) for access from outside.'**
+  /// **'The address of your Kill-Tube server, e.g. http://192.168.1.10:8081. Use the LAN IP for plain HTTP at home, or an HTTPS address (e.g. a Cloudflare Tunnel) for access from outside.'**
   String get serverUrlHelpBody;
 
   /// No description provided for @serverUrlHelpTitle.
@@ -2221,7 +2221,7 @@ abstract class MTLocalizations {
   /// No description provided for @serverVersionLabel.
   ///
   /// In en, this message translates to:
-  /// **'MeTube {version}'**
+  /// **'Kill-Tube {version}'**
   String serverVersionLabel(String version);
 
   /// No description provided for @serverVersionOutdated.
@@ -2455,13 +2455,13 @@ abstract class MTLocalizations {
   /// No description provided for @subscriptionsUnsupported.
   ///
   /// In en, this message translates to:
-  /// **'This MeTube is older than subscriptions'**
+  /// **'This Kill-Tube is older than subscriptions'**
   String get subscriptionsUnsupported;
 
   /// No description provided for @subscriptionsUnsupportedBody.
   ///
   /// In en, this message translates to:
-  /// **'Update the MeTube container to a release that has channel subscriptions, then come back here. Nothing else in the app is affected.'**
+  /// **'Update the Kill-Tube container to a release that has channel subscriptions, then come back here. Nothing else in the app is affected.'**
   String get subscriptionsUnsupportedBody;
 
   /// No description provided for @tagActionsHint.
@@ -3025,7 +3025,7 @@ abstract class MTLocalizations {
   /// No description provided for @ytdlpCredit.
   ///
   /// In en, this message translates to:
-  /// **'The downloader MeTube runs'**
+  /// **'The downloader Kill-Tube runs'**
   String get ytdlpCredit;
 }
 

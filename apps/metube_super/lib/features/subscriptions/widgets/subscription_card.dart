@@ -23,7 +23,7 @@ class SubscriptionCard extends StatelessWidget {
   final ValueChanged<bool> onToggle;
 
   /// Opens the channel's own page. The only place its clips can be listed:
-  /// MeTube keeps which videos a subscription fetched to itself, and
+  /// Kill-Tube keeps which videos a subscription fetched to itself, and
   /// `/history` carries no channel name, so the library cannot filter by it.
   final VoidCallback onOpen;
   final VoidCallback onEdit;

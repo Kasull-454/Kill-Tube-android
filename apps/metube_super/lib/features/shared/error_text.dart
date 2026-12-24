@@ -8,7 +8,7 @@ import '../library/library_actions.dart' show wifiOnlyRejection;
 /// strings.
 String errorText(MTLocalizations l10n, Object error) => switch (error) {
   AuthFailureException() => l10n.errAuth,
-  NotMeTubeServerException() => l10n.errNotMeTube,
+  NotKillTubeServerException() => l10n.errNotKillTube,
   NoApiException() => l10n.errNoApi,
   // A refusal by the user's own choice ("Wi-Fi only") is not a network
   // fault. "Could not reach the server" here is a wrong diagnosis that

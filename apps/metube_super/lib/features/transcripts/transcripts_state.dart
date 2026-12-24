@@ -74,7 +74,9 @@ final transcriptStatsProvider = FutureProvider<({int clips, int bytes})>((
 /// How a fetcher is made for the engine's API; a test swaps in one that
 /// does not wait between readings.
 final captionsFetcherFactoryProvider =
-    Provider<CaptionsFetcher Function(MeTubeApi)>((ref) => CaptionsFetcher.new);
+    Provider<CaptionsFetcher Function(KillTubeApi)>(
+      (ref) => CaptionsFetcher.new,
+    );
 
 final transcriptsServiceProvider = Provider((ref) => TranscriptsService(ref));
 
@@ -89,7 +91,7 @@ class TranscriptsService {
   /// forty seconds per clip. So is anything that is not a single YouTube video,
   /// which [CaptionsFetcher] would refuse anyway. It never throws: the
   /// engine adds the clip whatever happens here.
-  Future<void> fetchBeforeAdd(DownloadTask task, MeTubeApi api) async {
+  Future<void> fetchBeforeAdd(DownloadTask task, KillTubeApi api) async {
     if (task.isBatchMember) return;
     if (!(_ref.read(transcriptsEnabledProvider).valueOrNull ?? false)) return;
     final url = task.effectiveUrl;

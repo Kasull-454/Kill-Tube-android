@@ -1,4 +1,4 @@
-/// **What MeTube reports about itself** (§2.6): its own version and the
+/// **What Kill-Tube reports about itself** (§2.6): its own version and the
 /// yt-dlp it carries.
 ///
 /// The official image stamps the version with the build date, in the same

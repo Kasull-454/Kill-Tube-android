@@ -1,6 +1,6 @@
 /// **A channel the server watches on the user's behalf** (§2.7).
 ///
-/// The app owns none of the mechanism: MeTube runs the check loop, keeps
+/// The app owns none of the mechanism: Kill-Tube runs the check loop, keeps
 /// the list of ids it has already seen, and queues whatever is new. This
 /// class is the shape of one row in that list, and every field it carries
 /// is one the interface actually shows — the server returns a dozen more

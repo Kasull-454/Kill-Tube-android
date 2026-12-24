@@ -153,7 +153,7 @@ void main() {
   });
 }
 
-class _FakeServer implements MeTubeApi {
+class _FakeServer implements KillTubeApi {
   final texts = <String, String>{};
   final asked = <String>[];
   MTApiException? failure;

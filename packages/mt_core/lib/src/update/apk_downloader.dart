@@ -1,6 +1,6 @@
 import 'dart:io';
 
-/// An update download failure. **A type of its own, separate from MeTube
+/// An update download failure. **A type of its own, separate from Kill-Tube
 /// server errors**: it comes from GitHub, not the server, and its message
 /// never passes through the server error classifier.
 class UpdateDownloadException implements Exception {

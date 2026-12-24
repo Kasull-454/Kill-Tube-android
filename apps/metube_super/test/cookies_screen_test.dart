@@ -87,7 +87,7 @@ void main() {
     ResponseBody Function(RequestOptions) handler,
   ) {
     adapter = _Adapter(handler);
-    final api = MeTubeApiClient(
+    final api = KillTubeApiClient(
       config: ServerConfig(baseUrl: 'https://srv.example.com'),
       dio: Dio()..httpClientAdapter = adapter,
     );
@@ -154,13 +154,13 @@ void main() {
   );
 
   testWidgets(
-    'a MeTube too old to answer says "cannot say" rather than "no", and '
+    'a Kill-Tube too old to answer says "cannot say" rather than "no", and '
     'still lets the owner try the upload',
     (tester) async {
       await open(tester, (_) => _json('nope', status: 404));
 
       expect(
-        find.text('This MeTube cannot say whether it has cookies'),
+        find.text('This Kill-Tube cannot say whether it has cookies'),
         findsOneWidget,
       );
       // Upload is still offered: the status endpoint being absent does not

@@ -32,10 +32,10 @@ class CaptionsResult {
   final String? detail;
 }
 
-/// Fetches a clip's subtitles through MeTube **without disturbing the
+/// Fetches a clip's subtitles through Kill-Tube **without disturbing the
 /// library**, before the clip itself is downloaded.
 ///
-/// MeTube keys finished jobs by URL alone, so a subtitles job for a clip
+/// Kill-Tube keys finished jobs by URL alone, so a subtitles job for a clip
 /// already in the history replaces that clip's entry: it vanishes from the
 /// library and its file is orphaned (measured, SERVER-API.md §2.2). Three
 /// rules follow, and each has a test that fails without it:
@@ -62,7 +62,7 @@ class CaptionsFetcher {
   }) : _wait = wait ?? Future<void>.delayed,
        _clock = clock ?? DateTime.now;
 
-  final MeTubeApi api;
+  final KillTubeApi api;
   final Duration pollInterval;
 
   /// A subtitles job took 20 seconds on a real server; three times that

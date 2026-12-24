@@ -28,14 +28,14 @@ class _FakeAdapter implements HttpClientAdapter {
   void close({bool force = false}) {}
 }
 
-(MeTubeApiClient, _FakeAdapter) makeClient(
+(KillTubeApiClient, _FakeAdapter) makeClient(
   ResponseBody Function(RequestOptions) handler, {
   String? username,
   String? password,
 }) {
   final adapter = _FakeAdapter(handler);
   final dio = Dio()..httpClientAdapter = adapter;
-  final client = MeTubeApiClient(
+  final client = KillTubeApiClient(
     config: ServerConfig(
       baseUrl: 'https://metube.example.com/',
       username: username,
@@ -94,16 +94,22 @@ void main() {
       },
     );
 
-    test('HTML ⇒ NotMeTubeServerException', () async {
+    test('HTML ⇒ NotKillTubeServerException', () async {
       final (client, _) = makeClient(
         (o) => _json('<html><body></body></html>'),
       );
-      expect(client.testConnection(), throwsA(isA<NotMeTubeServerException>()));
+      expect(
+        client.testConnection(),
+        throwsA(isA<NotKillTubeServerException>()),
+      );
     });
 
-    test('JSON without queue raises NotMeTubeServerException', () async {
+    test('JSON without queue raises NotKillTubeServerException', () async {
       final (client, _) = makeClient((o) => _json('{"done": []}'));
-      expect(client.testConnection(), throwsA(isA<NotMeTubeServerException>()));
+      expect(
+        client.testConnection(),
+        throwsA(isA<NotKillTubeServerException>()),
+      );
     });
 
     test('401 ⇒ AuthFailureException', () async {
@@ -177,7 +183,7 @@ void main() {
     );
 
     /// **Facebook guards (ffprobe and yt-dlp measurements 2026-09-08).**
-    /// `codec:h264` arrived and was recorded, and then MeTube's middle
+    /// `codec:h264` arrived and was recorded, and then Kill-Tube's middle
     /// step, which carries **no codec filter**, picked av1 at 1440x2560,
     /// while `hd`, h264 at 720x1280, sat right behind it. The preset skips
     /// that step.
@@ -191,7 +197,7 @@ void main() {
           compatibleVideo: true,
         );
         final body = json.decode(adapter.requests.single.data as String) as Map;
-        expect(body['ytdl_options_presets'], [MeTubeApiClient.compatPreset]);
+        expect(body['ytdl_options_presets'], [KillTubeApiClient.compatPreset]);
       },
     );
 

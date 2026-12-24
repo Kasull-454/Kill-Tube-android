@@ -196,7 +196,7 @@ abstract final class UrlKit {
   /// before building a `/download/<filename>` URL. It rejects the empty
   /// string, backslashes, empty path segments, the components `.` and `..`
   /// as a whole segment, and the NUL character. Forward slashes between
-  /// valid segments are allowed (subfolders from MeTube's OUTPUT_TEMPLATE).
+  /// valid segments are allowed (subfolders from Kill-Tube's OUTPUT_TEMPLATE).
   ///
   /// **`..` inside a name is not traversal** (field report 2026-09-03). The
   /// condition used to be `contains('..')`, and yt-dlp truncates long
@@ -209,7 +209,7 @@ abstract final class UrlKit {
     if (name.isEmpty) return false;
     if (name.contains('\\') || name.contains('\u0000')) return false;
     // A relative path is allowed ("creator/clip [id]/clip [id].mp4"), which
-    // is what MeTube reports when its OUTPUT_TEMPLATE writes subfolders.
+    // is what Kill-Tube reports when its OUTPUT_TEMPLATE writes subfolders.
     // Every segment must be a real name: no empty segment (a leading,
     // trailing or doubled slash) and no `.` or `..` component.
     for (final segment in name.split('/')) {
@@ -222,7 +222,7 @@ abstract final class UrlKit {
   /// (`docs/SERVER-API.md` §4.)
   ///
   /// **This list is correctness, not convenience** (field report 2026-09-20,
-  /// Reddit). MeTube files an item under the URL **yt-dlp ended at**, and
+  /// Reddit). Kill-Tube files an item under the URL **yt-dlp ended at**, and
   /// keys every list by it; when extraction returns `_type: url` it re-adds
   /// the redirect target and nothing in the item remembers what was sent. So
   /// a short link left unresolved is a download that succeeds on the server

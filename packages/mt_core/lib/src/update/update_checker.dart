@@ -7,7 +7,7 @@ import 'update_release.dart';
 
 /// Checking for updates through GitHub Releases.
 ///
-/// **Completely isolated from `MeTubeApiClient`** (rule 1): it uses the
+/// **Completely isolated from `KillTubeApiClient`** (rule 1): it uses the
 /// same [HttpGetString] the platform resolvers use, so the server's
 /// credential header never leaks to GitHub, and GitHub learns nothing
 /// about the server.

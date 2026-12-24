@@ -53,7 +53,7 @@ void main() {
       const raw =
           'Authorization: Basic dXNlcjpwQHNz fetching '
           'https://metube.example.com/history from 192.168.1.10:8081 saved '
-          '/storage/emulated/0/Download/MeTube_Lite/فيديو خاص.mp4 done';
+          '/storage/emulated/0/Download/Kill-Tube_Lite/فيديو خاص.mp4 done';
       final clean = MTLogger.sanitizeForShare(raw);
       expect(clean, isNot(contains('dXNlcjpw')));
       expect(clean, isNot(contains('metube.example.com')));

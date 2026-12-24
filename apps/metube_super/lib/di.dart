@@ -37,10 +37,10 @@ final settingsProvider = NotifierProvider<SettingsNotifier, SuperSettings>(
 );
 
 /// The one Dio. It is rebuilt only when the server settings change.
-final apiClientProvider = Provider<MeTubeApiClient?>((ref) {
+final apiClientProvider = Provider<KillTubeApiClient?>((ref) {
   final config = ref.watch(settingsProvider.select((s) => s.serverConfig));
   if (config == null) return null;
-  final client = MeTubeApiClient(config: config);
+  final client = KillTubeApiClient(config: config);
   ref.onDispose(client.close);
   return client;
 });
@@ -332,7 +332,7 @@ final endpointResolverProvider = Provider((ref) {
     settingsProvider.select((s) => (s.username ?? '', s.password ?? '')),
   );
   return EndpointResolver.withClientFactory(
-    (baseUrl) => MeTubeApiClient(
+    (baseUrl) => KillTubeApiClient(
       config: ServerConfig(
         baseUrl: baseUrl,
         username: credentials.$1,

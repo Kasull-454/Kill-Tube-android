@@ -69,7 +69,7 @@ class HistoryItem {
 
   /// The item's tags as the server keeps them (Kill-Tube: the
   /// `<ID>.tags.json` sidecar beside the file), or **null from a server
-  /// that has no tags at all** (upstream MeTube). An empty list is a
+  /// that has no tags at all** (upstream Kill-Tube). An empty list is a
   /// server with tags and an item without any: the two must stay apart,
   /// since only the first means "keep the tags on the phone".
   final List<String>? tags;
@@ -171,7 +171,7 @@ class HistoryItem {
     return null; // not YouTube: nothing is invented; ArtworkIndex fills it later.
   }
 
-  /// MeTube's `percent` is **always 0 to 100**, so it is always divided.
+  /// Kill-Tube's `percent` is **always 0 to 100**, so it is always divided.
   ///
   /// The two keys used to share one guess, "above 1 means a percentage",
   /// and a download at its first percent (`percent: 1.0`, or `0.5`) read as

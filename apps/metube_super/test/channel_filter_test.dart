@@ -4,7 +4,7 @@ import 'package:metube_super/features/library/library_providers.dart';
 
 /// **Filtering and searching by the channel**.
 ///
-/// Stock MeTube leaves the channel out of `/history`, so on most servers
+/// Stock Kill-Tube leaves the channel out of `/history`, so on most servers
 /// only local items, and servers that do send an uploader, carry one.
 /// Where it exists it was printed on the card and usable for nothing:
 /// search covered the title alone and no filter existed. These tests pin

@@ -28,7 +28,7 @@ String releaseJson({String tag = 'v9.9.9'}) => json.encode({
   'html_url': 'https://example.invalid/r',
   'assets': [
     {
-      'name': 'MeTube-Super-$tag.apk',
+      'name': 'Kill-Tube-Super-$tag.apk',
       'browser_download_url': 'https://example.invalid/app.apk',
       'size': 12582912,
     },
@@ -46,7 +46,7 @@ void main() {
       if (cacheDir.existsSync()) cacheDir.deleteSync(recursive: true);
     });
     PackageInfo.setMockInitialValues(
-      appName: 'MeTube',
+      appName: 'Kill-Tube',
       packageName: 'com.yasir.test',
       version: '2.0.0',
       buildNumber: '1',

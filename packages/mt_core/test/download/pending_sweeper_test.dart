@@ -346,7 +346,7 @@ class _RecordingTransfer implements Transfer {
   _RecordingTransfer({required this.api, required this.pulled, this.fail});
 
   @override
-  final MeTubeApi api;
+  final KillTubeApi api;
   final List<String> pulled;
   final Object? fail;
 

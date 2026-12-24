@@ -6,7 +6,7 @@ import '../../di.dart';
 /// **What the server says about subscriptions**, in the one shape the
 /// screen needs.
 ///
-/// Null [subscriptions] is not an empty list: it is a MeTube older than
+/// Null [subscriptions] is not an empty list: it is a Kill-Tube older than
 /// the feature (§2.7), and the screen says so rather than showing an
 /// empty list that no button could ever fill.
 class SubscriptionsState {
@@ -51,7 +51,7 @@ class SubscriptionsController {
 
   final Ref _ref;
 
-  MeTubeApi? get _api => _ref.read(apiClientProvider);
+  KillTubeApi? get _api => _ref.read(apiClientProvider);
 
   /// Returns the channel's own title, as the server resolved it, so the
   /// confirmation can name what was followed rather than echo the URL the

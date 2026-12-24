@@ -26,7 +26,7 @@ class Transfer {
   /// library scan (`isMediaFile`) skips it.
   static const partSuffix = '.part';
 
-  final MeTubeApi api;
+  final KillTubeApi api;
   final int retries;
 
   /// The waits between attempts, zeroed in tests.

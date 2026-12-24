@@ -13,9 +13,9 @@ Future<void> main(List<String> args) async {
       ? ['http://192.168.1.10:8086', 'https://metube.example.com']
       : args;
 
-  MeTubeApiClient? working;
+  KillTubeApiClient? working;
   for (final url in urls) {
-    final client = MeTubeApiClient(config: ServerConfig(baseUrl: url));
+    final client = KillTubeApiClient(config: ServerConfig(baseUrl: url));
     final watch = Stopwatch()..start();
     try {
       await client.testConnection();

@@ -17,7 +17,7 @@ import '../urls/url_kit.dart';
 class HistoryMatcher {
   const HistoryMatcher(this.api);
 
-  final MeTubeApi api;
+  final KillTubeApi api;
 
   /// An item's fingerprint: URL, file, status, error. Any real progress by
   /// the new operation changes it, and an old item sitting unchanged does
@@ -50,7 +50,7 @@ class HistoryMatcher {
 
   /// **Every item on the server as key → fingerprint.**
   ///
-  /// The key is the URL MeTube filed the item under, which is the identity
+  /// The key is the URL Kill-Tube filed the item under, which is the identity
   /// the server itself answers to: `PersistentQueue` is keyed by it, and
   /// `/delete` and `/start` take it in their `ids`. It is **not** always the
   /// URL we sent — when extraction ends somewhere else, the server files
@@ -95,7 +95,7 @@ class HistoryMatcher {
 
   /// Removes the item filed under [key], wherever it sits.
   ///
-  /// The key **is** the id MeTube's lists are indexed by, so this cannot
+  /// The key **is** the id Kill-Tube's lists are indexed by, so this cannot
   /// hit a neighbour. Which list it is in still has to be read, because
   /// `where` is not optional and a wrong one is a silent no-op. Best
   /// effort, like [deleteOrphan]: a cancellation that cannot reach the

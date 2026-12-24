@@ -5,7 +5,7 @@ import 'fake_api.dart';
 
 /// **`DELETE_FILE_ON_TRASHCAN`, the silent one** (audit 2026-09-19).
 ///
-/// It is off by default in MeTube — read from its source: the file is
+/// It is off by default in Kill-Tube — read from its source: the file is
 /// removed only when that variable is true. Lite's promise rests on it, and
 /// without it everything looks right: the row goes, the app reports
 /// success, the library is correct, and the disk fills up for months.

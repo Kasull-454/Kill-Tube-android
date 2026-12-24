@@ -1,4 +1,4 @@
-// Gathers transcripts for the clips a MeTube server downloaded before
+// Gathers transcripts for the clips a Kill-Tube server downloaded before
 // "Search inside clips" was turned on, into one file for Super's Import
 // (Settings, Transcripts). The server is only read; subtitles come from yt-dlp here.
 //
@@ -16,7 +16,7 @@ import 'package:mt_transcripts/src/yt_dlp_source.dart';
 
 const _usage = '''
 Options:
-  --server URL        the MeTube server (required)
+  --server URL        the Kill-Tube server (required)
   --languages ar,en   languages to keep, as in the app (default: en)
   --translations      also ask for machine translations (often refused)
   --pause SECONDS     between two videos (default: 10)
@@ -53,7 +53,7 @@ Future<void> main(List<String> args) async {
     log: print,
   );
 
-  final client = MeTubeApiClient(config: ServerConfig(baseUrl: server));
+  final client = KillTubeApiClient(config: ServerConfig(baseUrl: server));
   final HistoryResponse history;
   try {
     history = await client.fetchHistory();

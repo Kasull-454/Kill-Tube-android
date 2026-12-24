@@ -3,7 +3,7 @@ import '../storage/key_value_store.dart';
 
 /// **Is the server actually deleting the files, or only the rows?**
 ///
-/// `DELETE_FILE_ON_TRASHCAN` defaults to `false` in MeTube (read from its
+/// `DELETE_FILE_ON_TRASHCAN` defaults to `false` in Kill-Tube (read from its
 /// source, `ytdl.py`: the file is removed **only** when that variable is
 /// true). Lite's whole promise rests on it, and without it the promise
 /// fails in the quietest way there is: the history row goes, the app
@@ -27,7 +27,7 @@ class TrashcanProbe {
   /// their container gets the flag cleared by the next successful check.
   static const String prefsKey = 'server_keeps_files';
 
-  final MeTubeApi api;
+  final KillTubeApi api;
   final KeyValueStore store;
   final PrefsMutex mutex;
 

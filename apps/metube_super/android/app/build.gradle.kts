@@ -29,7 +29,7 @@ android {
     }
 
     defaultConfig {
-        // Kill-Tube's own id, so it never collides with MeTube Super (in a
+        // Kill-Tube's own id, so it never collides with the upstream app (in a
         // store, or installed side by side). The namespace, the Kotlin package
         // and the method channel names stay as they were: they are internal.
         // res/xml/shortcuts.xml repeats this id in targetPackage: keep them equal.

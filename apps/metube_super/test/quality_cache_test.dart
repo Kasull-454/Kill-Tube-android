@@ -22,7 +22,7 @@ void main() {
   setUp(() => store = MemoryKeyValueStore());
 
   ProviderContainer container() {
-    final api = MeTubeApiClient(
+    final api = KillTubeApiClient(
       config: ServerConfig(baseUrl: 'https://srv.example.com'),
     );
     final c = ProviderContainer(

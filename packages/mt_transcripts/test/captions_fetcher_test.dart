@@ -2,7 +2,7 @@ import 'package:mt_core/mt_core.dart';
 import 'package:mt_transcripts/mt_transcripts.dart';
 import 'package:test/test.dart';
 
-/// **Fetching subtitles must never cost the owner a clip.** MeTube keys
+/// **Fetching subtitles must never cost the owner a clip.** Kill-Tube keys
 /// finished jobs by URL alone, so a subtitles job for a clip already in the
 /// history replaces its entry (measured on a real server 2026-09-29). The
 /// tests marked GUARD fail if any of the three rules in [CaptionsFetcher]
@@ -232,9 +232,9 @@ void main() {
   });
 }
 
-/// A MeTube server whose history follows a script, one response per read,
+/// A Kill-Tube server whose history follows a script, one response per read,
 /// the last repeating. Every method the fetcher does not use throws.
-class _FakeServer implements MeTubeApi {
+class _FakeServer implements KillTubeApi {
   List<HistoryResponse> script = const [HistoryResponse()];
   int historyReads = 0;
   int? failReadNumber;

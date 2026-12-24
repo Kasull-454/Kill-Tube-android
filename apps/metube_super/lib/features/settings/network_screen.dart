@@ -42,7 +42,7 @@ class NetworkScreen extends ConsumerWidget {
       if (status == MTEndpointStatus.unauthorized) {
         return Icon(Icons.lock_outline_rounded, size: 14, color: p.accent);
       }
-      if (status == MTEndpointStatus.notMeTube) {
+      if (status == MTEndpointStatus.notKillTube) {
         return Icon(Icons.link_off_rounded, size: 14, color: p.accent);
       }
       final color = switch (status) {
@@ -58,7 +58,7 @@ class NetworkScreen extends ConsumerWidget {
     }
 
     /// **A line that says what the fault is and leads to its cure.** The
-    /// two cases, a rejected credential and an address that is not MeTube,
+    /// two cases, a rejected credential and an address that is not Kill-Tube,
     /// were one red dot, indistinguishable from each other and from a
     /// stopped server (measured on a real device 2026-09-06).
     Widget? statusHint(String url) {
@@ -66,7 +66,7 @@ class NetworkScreen extends ConsumerWidget {
       final message = switch (status) {
         MTEndpointStatus.unauthorized =>
           '${l10n.signInRequired} — ${l10n.updateCredentials}',
-        MTEndpointStatus.notMeTube => l10n.errNotMeTube,
+        MTEndpointStatus.notKillTube => l10n.errNotKillTube,
         _ => null,
       };
       if (message == null) return null;

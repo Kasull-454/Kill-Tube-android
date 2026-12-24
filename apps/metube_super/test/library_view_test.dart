@@ -183,7 +183,7 @@ void main() {
     test('fromOfflineOnly takes the title from the filename', () {
       final item = LibraryItem.fromOfflineOnly(
         'https://youtu.be/ccccccccccc',
-        '/storage/emulated/0/Download/MeTube_Super/درس التجويد_120000.mp4',
+        '/storage/emulated/0/Download/Kill-Tube/درس التجويد_120000.mp4',
       );
       expect(item.title, 'درس التجويد_120000');
       expect(item.isAudio, isFalse);

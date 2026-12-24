@@ -138,7 +138,11 @@ void main() {
         reason: name,
       );
       expect(arb['copyright'].toString(), contains('2026'), reason: name);
-      expect(arb['notAffiliated'].toString(), contains('MeTube'), reason: name);
+      expect(
+        arb['notAffiliated'].toString(),
+        contains('Kill-Tube'),
+        reason: name,
+      );
       expect(arb['noWarranty'], isNotNull, reason: name);
     }
   });

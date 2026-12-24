@@ -25,7 +25,7 @@ Future<void> main(List<String> args) async {
       : DeletePolicy.keepOnServer;
 
   // '-' means no credentials (Windows shells drop an empty "").
-  final client = MeTubeApiClient(
+  final client = KillTubeApiClient(
     config: ServerConfig(
       baseUrl: baseUrl,
       username: user == '-' ? null : user,
@@ -35,7 +35,7 @@ Future<void> main(List<String> args) async {
 
   print('▸ testConnection...');
   await client.testConnection();
-  print('✓ valid MeTube server');
+  print('✓ valid Kill-Tube server');
 
   final outDir = Directory('build/gate2')..createSync(recursive: true);
   final engine = DownloadEngine(

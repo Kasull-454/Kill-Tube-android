@@ -115,7 +115,7 @@ class SidecarBackfill {
   /// names, which is all a server that does not list its folder allows:
   /// it answers 403 (aiohttp without `show_index`), 404 or an error page.
   /// A network failure is left to the caller, which ends the run.
-  Future<SidecarListing?> _listing(MeTubeApi api) async {
+  Future<SidecarListing?> _listing(KillTubeApi api) async {
     if (_noListing) return null;
     try {
       return SidecarListing.parse(await api.fetchDownloadIndex());
@@ -137,7 +137,7 @@ class SidecarBackfill {
 
 /// The server the files are read from: the app's client, behind the
 /// interface so a test can stand in a fake.
-final sidecarApiProvider = Provider<MeTubeApi?>(
+final sidecarApiProvider = Provider<KillTubeApi?>(
   (ref) => ref.watch(apiClientProvider),
 );
 

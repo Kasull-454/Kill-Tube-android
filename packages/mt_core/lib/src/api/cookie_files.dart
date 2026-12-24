@@ -2,7 +2,7 @@ import 'dart:convert';
 
 /// **Several cookies files, sent as the one the server keeps.**
 ///
-/// MeTube holds a single `cookies.txt` and every upload replaces it whole
+/// Kill-Tube holds a single `cookies.txt` and every upload replaces it whole
 /// (`os.replace` in `upload-cookies`). So sending Vimeo's file after
 /// YouTube's signs YouTube out, and the only way to keep both is one file
 /// that carries both. This builds it in memory from files the user picked

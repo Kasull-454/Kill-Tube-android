@@ -12,7 +12,7 @@ import 'quality_cache.dart';
 ///
 /// Reading ahead on completion covers downloads added from this app, but
 /// not the library that existed before, nor what a subscription or the
-/// MeTube web page downloads. This walks those too, one item at a time
+/// Kill-Tube web page downloads. This walks those too, one item at a time
 /// with a pause between them, so the details sheet opens with the answer
 /// already there.
 ///

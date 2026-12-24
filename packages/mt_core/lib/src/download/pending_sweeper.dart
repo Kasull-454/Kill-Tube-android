@@ -75,7 +75,7 @@ class PendingSweeper {
     Transfer? transfer,
   }) : _transfer = transfer ?? Transfer(api: api);
 
-  final MeTubeApi api;
+  final KillTubeApi api;
   final PendingDownloadsStore store;
 
   /// Where the pulled file goes, given the record and the item as the

@@ -232,7 +232,7 @@ class MTGalleryScreen extends StatelessWidget {
           MTEmptyState(
             icon: Icons.cloud_off_rounded,
             title: 'لا سيرفر بعد',
-            message: 'أدخل رابط سيرفر MeTube من الإعدادات لبدء التحميل',
+            message: 'أدخل رابط سيرفر Kill-Tube من الإعدادات لبدء التحميل',
             actionLabel: 'فتح الإعدادات',
             onAction: () {},
           ),

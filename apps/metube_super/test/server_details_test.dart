@@ -15,7 +15,7 @@ import 'device_matrix.dart';
 /// whether a newer version of the server is out".
 ///
 /// The endpoint that makes the last part possible is `GET /version`, read
-/// from MeTube's source the same day and documented in `SERVER-API.md`
+/// from Kill-Tube's source the same day and documented in `SERVER-API.md`
 /// §2.6. The care in these tests is about **when to say nothing**: a server
 /// that reports `dev`, one too old to answer at all, or a fork numbering
 /// releases its own way must never be told it is out of date.

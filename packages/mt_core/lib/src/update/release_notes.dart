@@ -16,8 +16,8 @@
 /// With [app] (`lite` or `super`), the bullets written for the other app
 /// are left out: one page serves both apps, and a Lite user read about
 /// channels and cookies Lite does not have. A bullet belongs to one app
-/// when it opens with its name ("MeTube Lite finishes…", "Super —") or
-/// closes with it ("MeTube Super.", "(Super)", "Super only."), the way
+/// when it opens with its name ("Kill-Tube Lite finishes…", "Super —") or
+/// closes with it ("Kill-Tube Super.", "(Super)", "Super only."), the way
 /// every release page is written. Anything unmarked is for both and stays.
 String mtReleaseNotesFor(String body, {required bool arabic, String? app}) {
   final notes = _language(body, arabic: arabic);
@@ -78,11 +78,15 @@ bool _isLead(String line) {
 /// under it.
 String _withoutApp(String text, String app) {
   final opens = RegExp(
-    r'^(?:\*\*)?(?:metube\s+' + app + r'\b|' + app + r'\s*(?::|—|-))',
+    r'^(?:\*\*)?(?:(?:metube|kill-tube)\s+' +
+        app +
+        r'\b|' +
+        app +
+        r'\s*(?::|—|-))',
     caseSensitive: false,
   );
   final closes = RegExp(
-    r'(?:metube\s+' +
+    r'(?:(?:metube|kill-tube)\s+' +
         app +
         r'|\(' +
         app +

@@ -136,7 +136,7 @@ void main() {
             statusByHost[host] ?? 200,
             html: html.contains(host),
           );
-        return MeTubeApiClient(
+        return KillTubeApiClient(
           config: ServerConfig(baseUrl: baseUrl, username: 'u', password: 'p'),
           dio: dio,
         );
@@ -163,7 +163,7 @@ void main() {
     });
 
     test(
-      'an address that is not MeTube is notMeTube, not unreachable',
+      'an address that is not Kill-Tube is notKillTube, not unreachable',
       () async {
         // A 200 with an HTML body means another service lives at that
         // address. "Wrong address" is cured by correcting the address and
@@ -175,34 +175,37 @@ void main() {
           html: {'wrong.example.com'},
         );
         expect(await resolver.probeAll(['https://wrong.example.com']), {
-          'https://wrong.example.com': MTEndpointStatus.notMeTube,
+          'https://wrong.example.com': MTEndpointStatus.notKillTube,
         });
       },
     );
 
     test(
-      '404 on the path is notMeTube: a live server with no MeTube API',
+      '404 on the path is notKillTube: a live server with no Kill-Tube API',
       () async {
         final resolver = clientResolver({'bare.example.com': 404});
         expect(await resolver.probeAll(['https://bare.example.com']), {
-          'https://bare.example.com': MTEndpointStatus.notMeTube,
+          'https://bare.example.com': MTEndpointStatus.notKillTube,
         });
       },
     );
 
-    test('an address that is not MeTube is never adopted as active', () async {
-      final resolver = clientResolver(
-        {'wrong.example.com': 200},
-        html: {'wrong.example.com'},
-      );
-      expect(
-        await resolver.resolveActive(
-          localUrl: 'https://wrong.example.com',
-          externalUrls: ['https://open.example.com'],
-        ),
-        'https://open.example.com',
-      );
-    });
+    test(
+      'an address that is not Kill-Tube is never adopted as active',
+      () async {
+        final resolver = clientResolver(
+          {'wrong.example.com': 200},
+          html: {'wrong.example.com'},
+        );
+        expect(
+          await resolver.resolveActive(
+            localUrl: 'https://wrong.example.com',
+            externalUrls: ['https://open.example.com'],
+          ),
+          'https://open.example.com',
+        );
+      },
+    );
 
     test('every URL locked gives null, and no success is claimed', () async {
       final resolver = clientResolver({

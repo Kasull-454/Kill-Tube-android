@@ -96,7 +96,7 @@ void main() {
           ),
           loggerProvider.overrideWithValue(logger),
           apiClientProvider.overrideWithValue(
-            MeTubeApiClient(
+            KillTubeApiClient(
               config: ServerConfig(baseUrl: 'https://srv.example.com'),
               dio: dio,
             ),

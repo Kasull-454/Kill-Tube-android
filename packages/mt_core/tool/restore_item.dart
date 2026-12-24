@@ -9,7 +9,7 @@ import 'package:mt_core/mt_core.dart';
 
 Future<void> main(List<String> args) async {
   final [baseUrl, command, value, ...] = args;
-  final client = MeTubeApiClient(config: ServerConfig(baseUrl: baseUrl));
+  final client = KillTubeApiClient(config: ServerConfig(baseUrl: baseUrl));
   try {
     switch (command) {
       case 'add':

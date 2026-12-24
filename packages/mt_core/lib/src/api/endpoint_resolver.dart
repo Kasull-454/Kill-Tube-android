@@ -12,19 +12,19 @@ import 'metube_api_client.dart';
 /// in settings. (Field report 2026-09-05: the server was put behind
 /// Cloudflare Access and every endpoint went red with no stated reason.)
 enum MTEndpointStatus {
-  /// A valid MeTube server that responds with the current credentials.
+  /// A valid Kill-Tube server that responds with the current credentials.
   ok,
 
   /// 401 or 403: the endpoint is alive, but the credentials are missing or
   /// wrong.
   unauthorized,
 
-  /// The address responds but is **not MeTube**: an HTML page, JSON without
+  /// The address responds but is **not Kill-Tube**: an HTML page, JSON without
   /// `done`/`queue`, or a 404 on the path. Adopting it fails every
   /// operation afterwards.
-  notMeTube,
+  notKillTube,
 
-  /// A drop, a timeout, DNS, or an address with no MeTube on it.
+  /// A drop, a timeout, DNS, or an address with no Kill-Tube on it.
   unreachable;
 
   /// **Only `ok` may become the active endpoint**: one that answers 401
@@ -45,10 +45,10 @@ class EndpointResolver {
     this.probeTimeout = MTConstants.probeTimeout,
   });
 
-  /// The practical constructor: probes with a real MeTube client using the
+  /// The practical constructor: probes with a real Kill-Tube client using the
   /// same credentials for every endpoint.
   factory EndpointResolver.withClientFactory(
-    MeTubeApiClient Function(String baseUrl) clientFactory,
+    KillTubeApiClient Function(String baseUrl) clientFactory,
   ) {
     return EndpointResolver(
       probe: (baseUrl) async {
@@ -58,12 +58,12 @@ class EndpointResolver {
           return MTEndpointStatus.ok;
         } on AuthFailureException {
           return MTEndpointStatus.unauthorized;
-        } on NotMeTubeServerException {
-          return MTEndpointStatus.notMeTube;
+        } on NotKillTubeServerException {
+          return MTEndpointStatus.notKillTube;
         } on NoApiException {
-          // 404: a live HTTP server with no MeTube interface. An address
+          // 404: a live HTTP server with no Kill-Tube interface. An address
           // mistake, not a network one.
-          return MTEndpointStatus.notMeTube;
+          return MTEndpointStatus.notKillTube;
         } on MTApiException {
           return MTEndpointStatus.unreachable;
         } finally {

@@ -17,7 +17,7 @@ settings and library.
 
 | | |
 |---|---|
-| **MeTube-Lite-2.2.1.apk** | For family and friends. |
+| **Kill-Tube-Lite-2.2.1.apk** | For family and friends. |
 
 The details are in [CHANGELOG.md](https://example.org/CHANGELOG.md).
 
@@ -63,16 +63,16 @@ void main() {
     const mixed = '''
 ## Added
 
-- **MeTube Super: follow a channel, and its new videos arrive by
+- **Kill-Tube Super: follow a channel, and its new videos arrive by
   themselves.** Settings, Subscriptions.
-- **MeTube Lite finishes, at the next launch, the downloads it could not.**
+- **Kill-Tube Lite finishes, at the next launch, the downloads it could not.**
 - **The details show what a file really is.** Both apps.
 - **"View all" leaves full screen first**, instead of
-  opening it over a player still locked sideways. MeTube Super.
+  opening it over a player still locked sideways. Kill-Tube Super.
 
 ## Only in Super
 
-- **MeTube Super: cookies from the phone.**
+- **Kill-Tube Super: cookies from the phone.**
 
 ---
 
@@ -91,7 +91,7 @@ void main() {
 
     test('Lite leaves out what only Super has', () {
       final en = mtReleaseNotesFor(mixed, arabic: false, app: 'lite');
-      expect(en, contains('MeTube Lite finishes'));
+      expect(en, contains('Kill-Tube Lite finishes'));
       expect(en, contains('what a file really is'));
       expect(en, isNot(contains('follow a channel')));
       expect(en, isNot(contains('themselves')));
@@ -116,7 +116,7 @@ void main() {
       expect(en, contains('follow a channel'));
       expect(en, contains('View all'));
       expect(en, contains('cookies'));
-      expect(en, isNot(contains('MeTube Lite finishes')));
+      expect(en, isNot(contains('Kill-Tube Lite finishes')));
 
       final ar = mtReleaseNotesFor(mixed, arabic: true, app: 'super');
       expect(ar, contains('تابع قناة'));
@@ -127,7 +127,7 @@ void main() {
     test('without an app the notes are whole, as before', () {
       expect(
         mtReleaseNotesFor(mixed, arabic: false),
-        contains('MeTube Super: follow a channel'),
+        contains('Kill-Tube Super: follow a channel'),
       );
     });
   });

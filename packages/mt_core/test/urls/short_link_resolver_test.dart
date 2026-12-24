@@ -8,7 +8,7 @@ void main() {
   /// The report: a Reddit link downloads on the server but the app's
   /// counter never moves — Lite never pulls the file and never cleans the
   /// server, and Super shows a stuck card beside a clip already sitting in
-  /// the library. The cause is not the download: MeTube files an item under
+  /// the library. The cause is not the download: Kill-Tube files an item under
   /// the URL **yt-dlp ended at** and keys every list by it, so a task that
   /// asked for the short link is polling for a URL that does not exist on
   /// the server.
