@@ -140,6 +140,35 @@ class MTPalette {
     night: night,
   );
 
+  /// The same palette for Hazel's glass: cards become a faint veil of the
+  /// ink over the glow ground instead of a solid grey.
+  MTPalette withGlass() => MTPalette(
+    bg: bg,
+    card: ink.withValues(alpha: night ? 0.07 : 0.05),
+    cardAlt: ink.withValues(alpha: night ? 0.11 : 0.08),
+    ink: ink,
+    ink2: ink2,
+    ink3: ink3,
+    line: line,
+    line2: line2,
+    accent: accent,
+    accentDeep: accentDeep,
+    accentSoft: accentSoft,
+    accentInk: accentInk,
+    onAccent: onAccent,
+    offline: offline,
+    offlineSoft: offlineSoft,
+    offlineInk: offlineInk,
+    onServerSoft: onServerSoft,
+    onServerInk: onServerInk,
+    ok: ok,
+    err: err,
+    favorite: favorite,
+    favoriteSoft: favoriteSoft,
+    grainOpacity: grainOpacity,
+    night: night,
+  );
+
   static MTPalette of(MTVariant variant, Brightness brightness) =>
       switch ((variant, brightness)) {
         (MTVariant.superApp, Brightness.light) => superDay,

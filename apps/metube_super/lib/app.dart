@@ -19,6 +19,13 @@ class SuperApp extends ConsumerWidget {
     final materialYou = ref.watch(
       settingsProvider.select((s) => s.materialYou),
     );
+    final glass = ref.watch(settingsProvider.select((s) => s.glass));
+    final glassStyle = MTGlassStyle.fromKey(
+      ref.watch(settingsProvider.select((s) => s.glassStyle)),
+    );
+    final accent = MTAccent.byName(
+      ref.watch(settingsProvider.select((s) => s.accentName)),
+    );
     // It lives for the life of the app rather than of a screen: a network
     // change must be caught wherever the user is, including when the app
     // was in the background and comes back.
@@ -34,11 +41,15 @@ class SuperApp extends ConsumerWidget {
           MTVariant.superApp,
           Brightness.light,
           dynamicScheme: materialYou ? lightDynamic : null,
+          accent: accent,
+          glass: glass,
         ),
         darkTheme: mtTheme(
           MTVariant.superApp,
           Brightness.dark,
           dynamicScheme: materialYou ? darkDynamic : null,
+          accent: accent,
+          glass: glass,
         ),
         themeMode: themeMode,
         locale: localeCode == null ? null : Locale(localeCode),
@@ -50,8 +61,26 @@ class SuperApp extends ConsumerWidget {
         // Android imposes behind the three navigation buttons, which cuts
         // across
         // the colour of the bottom bar.
-        builder: (context, child) =>
-            MTSystemBars(child: child ?? const SizedBox.shrink()),
+        builder: (context, child) {
+          Widget body = MTSystemBars(child: child ?? const SizedBox.shrink());
+          if (glass) {
+            // The glow ground behind every screen; the theme makes the
+            // scaffolds transparent so it shows through.
+            final theme = Theme.of(context);
+            final dark = theme.brightness == Brightness.dark;
+            body = MTGlassBackground(
+              dark: dark,
+              palette: mtGlassPalette(
+                glassStyle,
+                dark: dark,
+                accent: theme.colorScheme.primary,
+                wallpaper: dark ? darkDynamic : lightDynamic,
+              ),
+              child: body,
+            );
+          }
+          return body;
+        },
       ),
     );
   }

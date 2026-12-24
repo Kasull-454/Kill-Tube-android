@@ -3027,6 +3027,174 @@ abstract class MTLocalizations {
   /// In en, this message translates to:
   /// **'The downloader Kill-Tube runs'**
   String get ytdlpCredit;
+
+  /// No description provided for @appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearance;
+
+  /// No description provided for @appearanceHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme, glass and accent colour'**
+  String get appearanceHelp;
+
+  /// No description provided for @suggestedLooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested looks'**
+  String get suggestedLooks;
+
+  /// No description provided for @lookKillTube.
+  ///
+  /// In en, this message translates to:
+  /// **'Kill-Tube'**
+  String get lookKillTube;
+
+  /// No description provided for @lookNebulaGlass.
+  ///
+  /// In en, this message translates to:
+  /// **'Nebula glass'**
+  String get lookNebulaGlass;
+
+  /// No description provided for @lookIndigoGlass.
+  ///
+  /// In en, this message translates to:
+  /// **'Indigo glass'**
+  String get lookIndigoGlass;
+
+  /// No description provided for @lookVividTeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Vivid teal'**
+  String get lookVividTeal;
+
+  /// No description provided for @lookMonoGlass.
+  ///
+  /// In en, this message translates to:
+  /// **'Mono glass'**
+  String get lookMonoGlass;
+
+  /// No description provided for @lookDaylight.
+  ///
+  /// In en, this message translates to:
+  /// **'Daylight'**
+  String get lookDaylight;
+
+  /// No description provided for @lookTealGlass.
+  ///
+  /// In en, this message translates to:
+  /// **'Teal glass'**
+  String get lookTealGlass;
+
+  /// No description provided for @glassEffect.
+  ///
+  /// In en, this message translates to:
+  /// **'Glass effect'**
+  String get glassEffect;
+
+  /// No description provided for @glassEffectHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Soft colour glows behind translucent surfaces'**
+  String get glassEffectHelp;
+
+  /// No description provided for @glassStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Glass style'**
+  String get glassStyle;
+
+  /// No description provided for @accentColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Accent colour'**
+  String get accentColor;
+
+  /// No description provided for @accentDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Kill-Tube (monochrome)'**
+  String get accentDefault;
+
+  /// No description provided for @accentMaterialYouNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Material You is on: the accent comes from the wallpaper'**
+  String get accentMaterialYouNote;
+
+  /// No description provided for @resetAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset appearance'**
+  String get resetAppearance;
+
+  /// No description provided for @navActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get navActivity;
+
+  /// No description provided for @activityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Download activity'**
+  String get activityTitle;
+
+  /// No description provided for @activityRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get activityRunning;
+
+  /// No description provided for @activityWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get activityWaiting;
+
+  /// No description provided for @activitySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get activitySaved;
+
+  /// No description provided for @activityFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get activityFailed;
+
+  /// No description provided for @activityEmptyRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is downloading'**
+  String get activityEmptyRunning;
+
+  /// No description provided for @activityEmptyWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is waiting'**
+  String get activityEmptyWaiting;
+
+  /// No description provided for @activityEmptySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing saved yet'**
+  String get activityEmptySaved;
+
+  /// No description provided for @activityEmptyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'No failed downloads'**
+  String get activityEmptyFailed;
+
+  /// No description provided for @activitySearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search activity…'**
+  String get activitySearch;
 }
 
 class _MTLocalizationsDelegate extends LocalizationsDelegate<MTLocalizations> {

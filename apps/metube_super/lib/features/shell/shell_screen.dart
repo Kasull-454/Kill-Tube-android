@@ -30,7 +30,7 @@ import '../update/update_state.dart';
 import '../update/whats_new_prompt.dart';
 import '../shared/notification_permission.dart';
 
-/// The shell: three bottom destinations plus the floating layer holding
+/// The shell: four bottom destinations plus the floating layer holding
 /// the smart add button, which appears in the library and the playlists
 /// and hides in settings.
 class ShellScreen extends ConsumerStatefulWidget {
@@ -268,7 +268,7 @@ class _ShellScreenState extends ConsumerState<ShellScreen>
           // visible, and there was no way to open the options instead of
           // downloading immediately. The bar shows the link and offers both
           // actions.
-          if (branch != 2 &&
+          if (branch != _settingsBranch &&
               clipboardUrl != null &&
               clipboardUrl != _dismissedClipboardUrl)
             MTClipboardBanner(
@@ -295,7 +295,7 @@ class _ShellScreenState extends ConsumerState<ShellScreen>
                   openAddSheet(context, ref, initialUrl: clipboardUrl),
               onDismiss: _dismissClipboard,
             ),
-          if (branch != 2)
+          if (branch != _settingsBranch)
             MTMiniPlayer(
               handler: ref.watch(audioHandlerProvider),
               artwork: artworkBuilderFor(ref),
@@ -323,6 +323,11 @@ class _ShellScreenState extends ConsumerState<ShellScreen>
             label: l10n.navPlaylists,
           ),
           NavigationDestination(
+            icon: const Icon(Icons.history_outlined),
+            selectedIcon: const Icon(Icons.history_rounded),
+            label: l10n.navActivity,
+          ),
+          NavigationDestination(
             icon: const Icon(Icons.settings_outlined),
             selectedIcon: const Icon(Icons.settings_rounded),
             label: l10n.navSettings,
@@ -330,6 +335,10 @@ class _ShellScreenState extends ConsumerState<ShellScreen>
         ],
       );
 }
+
+/// The settings tab's place in the shell (library, playlists, activity,
+/// settings): the clipboard bar and the mini player stay off it.
+const _settingsBranch = 3;
 
 /// The clipboard check, callable from the shell.
 final clipboardRefresherProvider = Provider<Future<void> Function()>(

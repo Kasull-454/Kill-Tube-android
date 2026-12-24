@@ -1744,4 +1744,89 @@ class MTLocalizationsAr extends MTLocalizations {
 
   @override
   String get ytdlpCredit => 'أداة التنزيل التي يشغّلها Kill-Tube';
+
+  @override
+  String get appearance => 'المظهر';
+
+  @override
+  String get appearanceHelp => 'السمة والزجاج ولون التمييز';
+
+  @override
+  String get suggestedLooks => 'مظاهر مقترحة';
+
+  @override
+  String get lookKillTube => 'Kill-Tube';
+
+  @override
+  String get lookNebulaGlass => 'زجاج سديمي';
+
+  @override
+  String get lookIndigoGlass => 'زجاج نيلي';
+
+  @override
+  String get lookVividTeal => 'أخضر مزرق زاهٍ';
+
+  @override
+  String get lookMonoGlass => 'زجاج أحادي';
+
+  @override
+  String get lookDaylight => 'ضوء النهار';
+
+  @override
+  String get lookTealGlass => 'زجاج أخضر مزرق';
+
+  @override
+  String get glassEffect => 'تأثير الزجاج';
+
+  @override
+  String get glassEffectHelp => 'توهّجات لونية ناعمة خلف أسطح شفافة';
+
+  @override
+  String get glassStyle => 'نمط الزجاج';
+
+  @override
+  String get accentColor => 'لون التمييز';
+
+  @override
+  String get accentDefault => 'Kill-Tube (أحادي اللون)';
+
+  @override
+  String get accentMaterialYouNote =>
+      'Material You مفعّل: لون التمييز يأتي من الخلفية';
+
+  @override
+  String get resetAppearance => 'إعادة ضبط المظهر';
+
+  @override
+  String get navActivity => 'النشاط';
+
+  @override
+  String get activityTitle => 'نشاط التنزيل';
+
+  @override
+  String get activityRunning => 'جارٍ';
+
+  @override
+  String get activityWaiting => 'بالانتظار';
+
+  @override
+  String get activitySaved => 'محفوظ';
+
+  @override
+  String get activityFailed => 'فشل';
+
+  @override
+  String get activityEmptyRunning => 'لا شيء قيد التنزيل';
+
+  @override
+  String get activityEmptyWaiting => 'لا شيء بالانتظار';
+
+  @override
+  String get activityEmptySaved => 'لم يُحفظ شيء بعد';
+
+  @override
+  String get activityEmptyFailed => 'لا تنزيلات فاشلة';
+
+  @override
+  String get activitySearch => 'ابحث في النشاط…';
 }

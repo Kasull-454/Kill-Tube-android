@@ -1727,4 +1727,90 @@ class MTLocalizationsIt extends MTLocalizations {
 
   @override
   String get ytdlpCredit => 'Il downloader usato da Kill-Tube';
+
+  @override
+  String get appearance => 'Aspetto';
+
+  @override
+  String get appearanceHelp => 'Tema, vetro e colore d\'accento';
+
+  @override
+  String get suggestedLooks => 'Look suggeriti';
+
+  @override
+  String get lookKillTube => 'Kill-Tube';
+
+  @override
+  String get lookNebulaGlass => 'Vetro nebula';
+
+  @override
+  String get lookIndigoGlass => 'Vetro indaco';
+
+  @override
+  String get lookVividTeal => 'Verde acqua vivo';
+
+  @override
+  String get lookMonoGlass => 'Vetro mono';
+
+  @override
+  String get lookDaylight => 'Luce del giorno';
+
+  @override
+  String get lookTealGlass => 'Vetro verde acqua';
+
+  @override
+  String get glassEffect => 'Effetto vetro';
+
+  @override
+  String get glassEffectHelp =>
+      'Bagliori di colore dietro superfici traslucide';
+
+  @override
+  String get glassStyle => 'Stile del vetro';
+
+  @override
+  String get accentColor => 'Colore d\'accento';
+
+  @override
+  String get accentDefault => 'Kill-Tube (monocromatico)';
+
+  @override
+  String get accentMaterialYouNote =>
+      'Material You è attivo: l\'accento viene dallo sfondo';
+
+  @override
+  String get resetAppearance => 'Ripristina l\'aspetto';
+
+  @override
+  String get navActivity => 'Attività';
+
+  @override
+  String get activityTitle => 'Attività download';
+
+  @override
+  String get activityRunning => 'In corso';
+
+  @override
+  String get activityWaiting => 'In attesa';
+
+  @override
+  String get activitySaved => 'Salvati';
+
+  @override
+  String get activityFailed => 'Falliti';
+
+  @override
+  String get activityEmptyRunning => 'Nessun download in corso';
+
+  @override
+  String get activityEmptyWaiting => 'Niente in attesa';
+
+  @override
+  String get activityEmptySaved => 'Ancora niente salvato';
+
+  @override
+  String get activityEmptyFailed => 'Nessun download fallito';
+
+  @override
+  String get activitySearch => 'Cerca nell\'attività…';
 }

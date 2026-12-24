@@ -1716,4 +1716,89 @@ class MTLocalizationsEn extends MTLocalizations {
 
   @override
   String get ytdlpCredit => 'The downloader Kill-Tube runs';
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get appearanceHelp => 'Theme, glass and accent colour';
+
+  @override
+  String get suggestedLooks => 'Suggested looks';
+
+  @override
+  String get lookKillTube => 'Kill-Tube';
+
+  @override
+  String get lookNebulaGlass => 'Nebula glass';
+
+  @override
+  String get lookIndigoGlass => 'Indigo glass';
+
+  @override
+  String get lookVividTeal => 'Vivid teal';
+
+  @override
+  String get lookMonoGlass => 'Mono glass';
+
+  @override
+  String get lookDaylight => 'Daylight';
+
+  @override
+  String get lookTealGlass => 'Teal glass';
+
+  @override
+  String get glassEffect => 'Glass effect';
+
+  @override
+  String get glassEffectHelp => 'Soft colour glows behind translucent surfaces';
+
+  @override
+  String get glassStyle => 'Glass style';
+
+  @override
+  String get accentColor => 'Accent colour';
+
+  @override
+  String get accentDefault => 'Kill-Tube (monochrome)';
+
+  @override
+  String get accentMaterialYouNote =>
+      'Material You is on: the accent comes from the wallpaper';
+
+  @override
+  String get resetAppearance => 'Reset appearance';
+
+  @override
+  String get navActivity => 'Activity';
+
+  @override
+  String get activityTitle => 'Download activity';
+
+  @override
+  String get activityRunning => 'Running';
+
+  @override
+  String get activityWaiting => 'Waiting';
+
+  @override
+  String get activitySaved => 'Saved';
+
+  @override
+  String get activityFailed => 'Failed';
+
+  @override
+  String get activityEmptyRunning => 'Nothing is downloading';
+
+  @override
+  String get activityEmptyWaiting => 'Nothing is waiting';
+
+  @override
+  String get activityEmptySaved => 'Nothing saved yet';
+
+  @override
+  String get activityEmptyFailed => 'No failed downloads';
+
+  @override
+  String get activitySearch => 'Search activity…';
 }

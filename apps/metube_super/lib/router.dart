@@ -9,7 +9,9 @@ import 'features/player/player_screen.dart';
 import 'features/player/reels_screen.dart';
 import 'features/playlists/playlist_details_screen.dart';
 import 'features/playlists/playlists_screen.dart';
+import 'features/activity/activity_screen.dart';
 import 'features/settings/about_screen.dart';
+import 'features/settings/appearance_screen.dart';
 import 'features/settings/backup_screen.dart';
 import 'features/settings/cookies_screen.dart';
 import 'features/settings/logs_screen.dart';
@@ -54,6 +56,14 @@ final router = GoRouter(
         StatefulShellBranch(
           routes: [
             GoRoute(
+              path: '/activity',
+              builder: (_, _) => const ActivityScreen(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
               path: '/settings',
               builder: (_, _) => const SettingsScreen(),
               routes: [
@@ -83,6 +93,10 @@ final router = GoRouter(
                   builder: (_, _) => const CookiesScreen(),
                 ),
                 GoRoute(path: 'about', builder: (_, _) => const AboutScreen()),
+                GoRoute(
+                  path: 'appearance',
+                  builder: (_, _) => const AppearanceScreen(),
+                ),
               ],
             ),
           ],

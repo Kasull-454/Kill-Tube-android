@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../tokens/tokens.dart';
 import '../widgets/mt_motion.dart';
+import 'glass.dart';
 
 /// Theme extension: carries the Wahaj palette to every widget through
 /// `MTThemeX.of(context)` instead of any literal colour (rule 5).
@@ -35,23 +36,54 @@ ThemeData mtTheme(
   MTVariant variant,
   Brightness brightness, {
   ColorScheme? dynamicScheme,
+  MTAccent? accent,
+  bool glass = false,
 }) {
-  final base = MTPalette.of(variant, brightness);
-  final p = dynamicScheme == null
-      ? base
-      : base.withAccent(
-          accent: dynamicScheme.primary,
-          onAccent: dynamicScheme.onPrimary,
-          accentSoft: dynamicScheme.primaryContainer,
-          accentInk: dynamicScheme.onPrimaryContainer,
-        );
   final isDark = brightness == Brightness.dark;
+  final base = MTPalette.of(variant, brightness);
+  // Material You wins over a chosen accent: it is the more specific wish.
+  final MTPalette tintedP;
+  if (dynamicScheme != null) {
+    tintedP = base.withAccent(
+      accent: dynamicScheme.primary,
+      onAccent: dynamicScheme.onPrimary,
+      accentSoft: dynamicScheme.primaryContainer,
+      accentInk: dynamicScheme.onPrimaryContainer,
+    );
+  } else if (accent != null) {
+    final a = isDark ? accent.dark : accent.light;
+    tintedP = base.withAccent(
+      accent: a,
+      onAccent: a.computeLuminance() > 0.45
+          ? const Color(0xFF1A1A1A)
+          : const Color(0xFFFFFFFF),
+      accentSoft: isDark ? accent.containerDark : accent.containerLight,
+      accentInk: isDark
+          ? Color.lerp(accent.dark, Colors.white, 0.35)!
+          : accent.light,
+    );
+  } else {
+    tintedP = base;
+  }
+  final p = glass ? tintedP.withGlass() : tintedP;
+  final tinted = dynamicScheme != null || accent != null;
 
   // The warm surface ladder, derived from bg to card to cardAlt at the
   // palette's own hue.
   // A neutral grey ladder from the ground up (Hazel's look: no hue in the
   // greys, so the thumbnails carry all the colour).
-  final (lowest, low, container, high, highest) = isDark
+  // Glass (Hazel): translucent surfaces over the glow ground, except the
+  // container sheets and dialogs sit on, which stays opaque.
+  final ink = isDark ? Colors.white : const Color(0xFF111113);
+  final (lowest, low, container, high, highest) = glass
+      ? (
+          ink.withValues(alpha: isDark ? 0.02 : 0.015),
+          ink.withValues(alpha: isDark ? 0.035 : 0.03),
+          isDark ? const Color(0xFF111318) : const Color(0xFFF2F2F3),
+          ink.withValues(alpha: isDark ? 0.085 : 0.065),
+          ink.withValues(alpha: isDark ? 0.11 : 0.085),
+        )
+      : isDark
       ? (
           const Color(0xFF000000),
           const Color(0xFF0E0E10),
@@ -119,7 +151,7 @@ ThemeData mtTheme(
     useMaterial3: true,
     brightness: brightness,
     colorScheme: scheme,
-    scaffoldBackgroundColor: p.bg,
+    scaffoldBackgroundColor: glass ? Colors.transparent : p.bg,
     fontFamily: 'packages/${MTType.package}/${MTType.body}',
     splashFactory: InkSparkle.splashFactory,
     // Screen transitions slide horizontally and respect the text direction,
@@ -141,7 +173,7 @@ ThemeData mtTheme(
       labelSmall: body(10.5, FontWeight.w500, color: p.ink3),
     ),
     appBarTheme: AppBarTheme(
-      backgroundColor: p.bg,
+      backgroundColor: glass ? Colors.transparent : p.bg,
       foregroundColor: p.ink,
       elevation: 0,
       scrolledUnderElevation: 0,
@@ -284,10 +316,10 @@ ThemeData mtTheme(
     ),
     // Hazel's bar: icons only, the current one sitting in a grey circle.
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: p.bg,
+      backgroundColor: glass ? ink.withValues(alpha: 0.04) : p.bg,
       // The current tab's circle takes the accent's soft tone, so Material
       // You shows there too; by default it is a neutral grey.
-      indicatorColor: dynamicScheme == null ? highest : p.accentSoft,
+      indicatorColor: tinted ? p.accentSoft : highest,
       indicatorShape: const CircleBorder(),
       labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
       height: 64,
@@ -297,7 +329,7 @@ ThemeData mtTheme(
       iconTheme: WidgetStateProperty.resolveWith(
         (states) => IconThemeData(
           color: states.contains(WidgetState.selected)
-              ? (dynamicScheme == null ? p.ink : p.accentInk)
+              ? (tinted ? p.accentInk : p.ink)
               : p.ink3,
         ),
       ),

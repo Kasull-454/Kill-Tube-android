@@ -291,31 +291,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 .setCompatiblePlayback,
           ),
           const SizedBox(height: MTSpace.lg),
-          Text(l10n.theme, style: Theme.of(context).textTheme.titleSmall),
-          const SizedBox(height: MTSpace.xs),
-          SegmentedButton<ThemeMode>(
-            segments: [
-              ButtonSegment(
-                value: ThemeMode.system,
-                label: Text(l10n.themeSystem),
-              ),
-              ButtonSegment(
-                value: ThemeMode.light,
-                label: Text(l10n.themeLight),
-              ),
-              ButtonSegment(value: ThemeMode.dark, label: Text(l10n.themeDark)),
-            ],
-            selected: {settings.themeMode},
-            onSelectionChanged: (selection) => ref
-                .read(settingsProvider.notifier)
-                .setThemeMode(selection.first),
-          ),
-          const SizedBox(height: MTSpace.sm),
-          _switchTile(
-            title: l10n.materialYou,
-            subtitle: l10n.materialYouHelp,
-            value: settings.materialYou,
-            onChanged: ref.read(settingsProvider.notifier).setMaterialYou,
+          _navTile(
+            Icons.palette_outlined,
+            l10n.appearance,
+            l10n.appearanceHelp,
+            '/settings/appearance',
           ),
           const SizedBox(height: MTSpace.lg),
           Text(l10n.language, style: Theme.of(context).textTheme.titleSmall),

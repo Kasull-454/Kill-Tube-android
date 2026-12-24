@@ -23,6 +23,9 @@ class SuperSettings {
     this.notifyArrivals = true,
     this.themeMode = ThemeMode.system,
     this.materialYou = false,
+    this.glass = false,
+    this.glassStyle = 'nebula',
+    this.accentName,
     this.localeCode,
   });
 
@@ -76,6 +79,16 @@ class SuperSettings {
   /// white. Off by default, for Kill-Tube's monochrome look.
   final bool materialYou;
 
+  /// Hazel's glass: soft colour glows behind translucent surfaces.
+  final bool glass;
+
+  /// The glass colour family, an [MTGlassStyle] name.
+  final String glassStyle;
+
+  /// One of Hazel's accent colours by name, or null for Kill-Tube's own
+  /// monochrome ink. Material You, when on, takes precedence.
+  final String? accentName;
+
   /// null means the system language (detected on first run).
   final String? localeCode;
 
@@ -111,6 +124,10 @@ class SuperSettings {
     bool? notifyArrivals,
     ThemeMode? themeMode,
     bool? materialYou,
+    bool? glass,
+    String? glassStyle,
+    String? accentName,
+    bool clearAccent = false,
     String? localeCode,
     bool clearCredentials = false,
 
@@ -133,6 +150,9 @@ class SuperSettings {
     notifyArrivals: notifyArrivals ?? this.notifyArrivals,
     themeMode: themeMode ?? this.themeMode,
     materialYou: materialYou ?? this.materialYou,
+    glass: glass ?? this.glass,
+    glassStyle: glassStyle ?? this.glassStyle,
+    accentName: clearAccent ? null : (accentName ?? this.accentName),
     localeCode: clearLocale ? null : (localeCode ?? this.localeCode),
   );
 
@@ -163,6 +183,9 @@ class SuperSettings {
         orElse: () => ThemeMode.system,
       ),
       materialYou: await store.getBool('material_you') ?? false,
+      glass: await store.getBool('glass') ?? false,
+      glassStyle: await store.getString('glass_style') ?? 'nebula',
+      accentName: await store.getString('accent_name'),
       localeCode: await store.getString('app_locale'),
     );
   }
@@ -259,6 +282,26 @@ class SettingsNotifier extends Notifier<SuperSettings> {
   Future<void> setMaterialYou(bool enabled) async {
     await _mutex.run(() => _store.setBool('material_you', enabled));
     state = state.copyWith(materialYou: enabled);
+  }
+
+  Future<void> setGlass(bool enabled) async {
+    await _mutex.run(() => _store.setBool('glass', enabled));
+    state = state.copyWith(glass: enabled);
+  }
+
+  Future<void> setGlassStyle(String style) async {
+    await _mutex.run(() => _store.setString('glass_style', style));
+    state = state.copyWith(glassStyle: style);
+  }
+
+  /// null goes back to Kill-Tube's monochrome ink.
+  Future<void> setAccent(String? name) async {
+    await _mutex.run(
+      () => name == null
+          ? _store.remove('accent_name')
+          : _store.setString('accent_name', name),
+    );
+    state = state.copyWith(accentName: name, clearAccent: name == null);
   }
 
   Future<void> setThemeMode(ThemeMode mode) async {
