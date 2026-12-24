@@ -42,7 +42,7 @@ streaming e file offline, iscrizioni ai canali, ricerca nelle trascrizioni, play
 ## Installazione
 
 L'APK firmato è nella [pagina delle release](https://github.com/Kasull-454/Kill-Tube-android/releases/latest)
-(`metube-super-v<versione>.apk`). Poi l'app si aggiorna da sola: **Impostazioni → Controlla aggiornamenti**.
+(`kill-tube-super-v<versione>.apk`). Poi l'app si aggiorna da sola: **Impostazioni → Controlla aggiornamenti**.
 
 La firma è diversa da quella di MeTube Super originale, quindi Android non lo installa sopra:
 **esporta prima il backup** dall'app originale (Impostazioni → Backup di tutti i dati), disinstallala, installa

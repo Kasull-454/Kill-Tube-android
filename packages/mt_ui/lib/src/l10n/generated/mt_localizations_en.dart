@@ -90,7 +90,7 @@ class MTLocalizationsEn extends MTLocalizations {
   String get alreadySubscribed => 'This channel is already followed';
 
   @override
-  String get appTitle => 'MeTube Super';
+  String get appTitle => 'Kill-Tube';
 
   @override
   String audioChannels(int count) {

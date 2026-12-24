@@ -28,7 +28,7 @@ class SuperApp extends ConsumerWidget {
     // then keeps its own accent even with the setting on.
     return DynamicColorBuilder(
       builder: (lightDynamic, darkDynamic) => MaterialApp.router(
-        title: 'MeTube Super',
+        title: 'Kill-Tube',
         debugShowCheckedModeBanner: false,
         theme: mtTheme(
           MTVariant.superApp,

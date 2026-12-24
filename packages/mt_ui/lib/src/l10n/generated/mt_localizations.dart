@@ -235,7 +235,7 @@ abstract class MTLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'MeTube Super'**
+  /// **'Kill-Tube'**
   String get appTitle;
 
   /// No description provided for @audioChannels.

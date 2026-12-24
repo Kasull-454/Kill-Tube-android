@@ -103,7 +103,7 @@ jobs:
         run: |
           tag="v$VERSION"
           # The name must contain "super": the app picks its own APK by it.
-          apk="metube-super-$tag.apk"
+          apk="kill-tube-super-$tag.apk"
           cp apps/metube_super/build/app/outputs/flutter-apk/app-release.apk "$apk"
           gh release create "$tag" "$apk" \
             --title "Kill-Tube $VERSION" \

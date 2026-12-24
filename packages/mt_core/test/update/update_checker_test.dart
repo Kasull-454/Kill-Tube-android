@@ -209,7 +209,8 @@ void main() {
   group("the fork's releases", () {
     List<Map<String, Object?>> forkApk(String tag) => [
       {
-        'name': 'metube-super-$tag.apk',
+        // The name release.yml gives it since the rename to Kill-Tube.
+        'name': 'kill-tube-super-$tag.apk',
         'browser_download_url': 'https://x/$tag.apk',
         'size': 66000000,
       },
@@ -234,6 +235,21 @@ void main() {
         isNull,
       );
     });
+
+    test(
+      'the Kill-Tube APK name still carries the marker older builds look for',
+      () async {
+        // v2.4.7 and earlier ship the 'super' marker: a name without it would
+        // leave them unable to update.
+        expect(
+          UpdateRelease.tryParse(
+            release(tag: 'v2.4.8', assets: forkApk('v2.4.8')),
+            assetMarker: 'super',
+          )?.apkUrl,
+          'https://x/v2.4.8.apk',
+        );
+      },
+    );
 
     test('an old build-N tag is ignored, not offered', () async {
       expect(

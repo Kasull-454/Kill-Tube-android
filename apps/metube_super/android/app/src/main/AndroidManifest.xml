@@ -28,7 +28,7 @@
     <!-- Android's automatic backup is enabled, but **without the secure-storage
          file** — see res/xml/backup_rules.xml for why. -->
     <application
-        android:label="MeTube Super"
+        android:label="Kill-Tube"
         android:name="${applicationName}"
         android:usesCleartextTraffic="true"
         android:allowBackup="true"
