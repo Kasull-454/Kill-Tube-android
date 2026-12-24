@@ -44,9 +44,14 @@ streaming e file offline, iscrizioni ai canali, ricerca nelle trascrizioni, play
 L'APK firmato è nella [pagina delle release](https://github.com/Kasull-454/Kill-Tube-android/releases/latest)
 (`kill-tube-super-v<versione>.apk`). Poi l'app si aggiorna da sola: **Impostazioni → Controlla aggiornamenti**.
 
-La firma è diversa da quella di MeTube Super originale, quindi Android non lo installa sopra:
-**esporta prima il backup** dall'app originale (Impostazioni → Backup di tutti i dati), disinstallala, installa
-Kill-Tube e ripristina il backup.
+Il pacchetto è `com.kasull.killtube`, diverso da MeTube Super (`com.yasir.metubesuper`): le due
+app si installano una accanto all'altra e non vanno in conflitto, nemmeno in uno store F-Droid.
+Per portare i dati da MeTube Super, esporta il backup (Impostazioni → Backup di tutti i dati) e
+ripristinalo in Kill-Tube; poi puoi disinstallare l'altra.
+
+Le versioni fino alla 2.4.8 usavano ancora `com.yasir.metubesuper`. Il loro controllo
+aggiornamenti installa la nuova versione come app separata: anche qui, backup, ripristino e poi
+disinstallazione della vecchia.
 
 Al primo avvio, in **Impostazioni**, inserisci l'indirizzo del server Kill-Tube.
 

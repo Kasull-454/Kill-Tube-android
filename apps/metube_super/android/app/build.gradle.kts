@@ -29,7 +29,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.yasir.metubesuper"
+        // Kill-Tube's own id, so it never collides with MeTube Super (in a
+        // store, or installed side by side). The namespace, the Kotlin package
+        // and the method channel names stay as they were: they are internal.
+        // res/xml/shortcuts.xml repeats this id in targetPackage: keep them equal.
+        applicationId = "com.kasull.killtube"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

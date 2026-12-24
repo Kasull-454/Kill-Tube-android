@@ -27,7 +27,7 @@
         android:shortcutLongLabel="@string/shortcut_paste_long">
         <intent
             android:action="com.yasir.metubesuper.SHORTCUT_PASTE"
-            android:targetPackage="com.yasir.metubesuper"
+            android:targetPackage="com.kasull.killtube"
             android:targetClass="com.yasir.metubesuper.MainActivity" />
         <categories android:name="android.shortcut.conversation" />
     </shortcut>
@@ -39,7 +39,7 @@
         android:shortcutLongLabel="@string/shortcut_shorts_long">
         <intent
             android:action="com.yasir.metubesuper.SHORTCUT_SHORTS"
-            android:targetPackage="com.yasir.metubesuper"
+            android:targetPackage="com.kasull.killtube"
             android:targetClass="com.yasir.metubesuper.MainActivity" />
         <categories android:name="android.shortcut.conversation" />
     </shortcut>
@@ -51,7 +51,7 @@
         android:shortcutLongLabel="@string/shortcut_audio_long">
         <intent
             android:action="com.yasir.metubesuper.SHORTCUT_AUDIO"
-            android:targetPackage="com.yasir.metubesuper"
+            android:targetPackage="com.kasull.killtube"
             android:targetClass="com.yasir.metubesuper.MainActivity" />
         <categories android:name="android.shortcut.conversation" />
     </shortcut>
