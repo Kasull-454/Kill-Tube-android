@@ -119,7 +119,7 @@ abstract final class MTConstants {
   ///
   /// Kill-Tube's fork: its own releases, so the app never offers the
   /// upstream build, which would replace the fork (and its server tags).
-  static const String updateRepo = 'Kasull-454/MeTube-android';
+  static const String updateRepo = 'Kasull-454/Kill-Tube-android';
 
   /// How often the automatic check runs. Checking at every launch floods
   /// GitHub for nothing, and releases arrive in weeks rather than hours.
