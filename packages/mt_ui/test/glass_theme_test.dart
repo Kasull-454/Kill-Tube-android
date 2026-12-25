@@ -45,6 +45,8 @@ void main() {
       expect(theme.colorScheme.surfaceContainerHigh.a, lessThan(1));
       // Sheets and dialogs still sit on something opaque.
       expect(theme.colorScheme.surfaceContainer.a, 1);
+      expect(theme.bottomSheetTheme.backgroundColor!.a, 1);
+      expect(theme.dialogTheme.backgroundColor!.a, 1);
     },
   );
 

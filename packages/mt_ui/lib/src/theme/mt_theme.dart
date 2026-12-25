@@ -285,8 +285,11 @@ ThemeData mtTheme(
         borderRadius: BorderRadius.circular(MTRadius.card),
       ),
     ),
+    // Under glass, sheets and dialogs stay opaque (Hazel paints them on a
+    // near-solid base): a translucent one shows the screen behind through
+    // its text.
     dialogTheme: DialogThemeData(
-      backgroundColor: p.card,
+      backgroundColor: glass ? container : p.card,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(MTRadius.cardLg),
@@ -335,7 +338,7 @@ ThemeData mtTheme(
       ),
     ),
     bottomSheetTheme: BottomSheetThemeData(
-      backgroundColor: isDark ? low : p.bg,
+      backgroundColor: glass ? container : (isDark ? low : p.bg),
       surfaceTintColor: Colors.transparent,
       // **One drag handle for all eighteen sheets** (review 2026-09-02: not
       // a single sheet had one). Setting it in the theme rather than in

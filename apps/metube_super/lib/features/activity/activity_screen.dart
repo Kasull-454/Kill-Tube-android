@@ -72,15 +72,44 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
   bool _searching = false;
   String _query = '';
   Timer? _poll;
+  bool _visible = false;
+
+  /// How often the history is read again while this tab is on screen:
+  /// often while something moves, rarely otherwise. **Only while visible**:
+  /// the shell keeps every tab alive, and a timer started in initState read
+  /// the whole history every 3 s from any tab (2.5 MB on a large library),
+  /// rebuilding the tags under a tag sheet as it was being edited.
+  static Duration pollInterval({required bool busy}) =>
+      busy ? const Duration(seconds: 3) : const Duration(seconds: 15);
 
   @override
-  void initState() {
-    super.initState();
-    // Progress only moves if the history is read again.
-    _poll = Timer.periodic(
-      const Duration(seconds: 3),
-      (_) => ref.invalidate(historyProvider),
-    );
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // go_router turns tickers off for the tabs not shown.
+    final visible = TickerMode.valuesOf(context).enabled;
+    if (visible == _visible) return;
+    _visible = visible;
+    if (visible) {
+      ref.invalidate(historyProvider);
+      _schedule();
+    } else {
+      _poll?.cancel();
+      _poll = null;
+    }
+  }
+
+  void _schedule() {
+    _poll?.cancel();
+    final lists = activityLists(ref.read(historyProvider).valueOrNull);
+    final busy =
+        lists[ActivityTab.running]!.isNotEmpty ||
+        lists[ActivityTab.waiting]!.isNotEmpty ||
+        ref.read(uploadsProvider).isNotEmpty;
+    _poll = Timer(pollInterval(busy: busy), () {
+      if (!mounted || !_visible) return;
+      ref.invalidate(historyProvider);
+      _schedule();
+    });
   }
 
   @override
